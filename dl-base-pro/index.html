@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DL BASE PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: práctico, de mostrador; un cajero contando al cierre o apertura.
+   IDEA: la gaveta de la caja registradora, con su base marcada arriba.
+   PICTURE: el medidor grande de la base (contado vs. meta) que cambia de color al cuadrar.
+   COLOUR and TYPE: crema y dorado de DL CUADRA PRO, teal de acento, verde/rojo solo para cuadre. Lexend.
+   LAYOUT: una columna de teléfono; medidor arriba, denominaciones, resultado fijo abajo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ec,#14110b);--card:light-dark(#ffffff,#1f1a11);--soft:light-dark(#f6efdc,#2a2316);
+--line:light-dark(#e6d39a,#4a3d1f);--gold:light-dark(#c9a233,#e0b947);--ink:light-dark(#1d1a14,#f3ecd9);
+--mute:light-dark(#6d6656,#b3a98f);--teal:light-dark(#0b8a99,#3cc4d3);--tealbg:light-dark(#e8f8fa,#10272a);
+--ok:light-dark(#178a4b,#4ed48a);--okbg:light-dark(#e4f6ea,#12291b);--bad:light-dark(#c03a2b,#ff7a6b);--badbg:light-dark(#fdeae7,#2e1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#0e2a4a,#0b8a99);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.brand{flex:1;line-height:1.15}.brand b{display:block;font-size:18px;font-weight:800}
+.brand small{color:var(--mute);font-size:13px}
+.hbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700;color:var(--gold);flex:none}
+h2{font-size:13px;font-weight:600;color:var(--mute);margin:22px 0 8px;letter-spacing:.02em}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+/* medidor */
+.meter{padding:18px;margin-top:16px}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big{font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.05;white-space:nowrap}
+.goal{color:var(--mute);font-size:15px;white-space:nowrap}
+.bar{height:16px;border-radius:9px;background:var(--soft);margin:14px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--gold);transition:width .35s,background .35s}
+.state{font-weight:700;font-size:17px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.state.ok{background:var(--okbg);color:var(--ok)}.state.bad{background:var(--badbg);color:var(--bad)}.state.over{background:var(--tealbg);color:var(--teal)}
+/* base */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1d1a14}
+.field{display:flex;align-items:center;gap:8px;margin-top:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+.field span{color:var(--mute);font-weight:600}
+.field input{flex:1;border:0;background:none;height:50px;font-size:18px;font-weight:700;outline:none}
+/* modo */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.tab{min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-weight:600;color:var(--mute);padding:6px}
+.tab.on{background:var(--soft);border-color:var(--gold);color:var(--ink);box-shadow:0 4px 12px rgba(201,162,51,.18)}
+.ghead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--tealbg);font-weight:600;font-size:17px}
+.ghead b{white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 10px 18px;border-top:1px solid var(--line)}
+.row .d{font-weight:700;font-size:18px;white-space:nowrap}
+.row .sub{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.pm{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--teal);font-size:22px;font-weight:700;line-height:1}
+.qty{width:58px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);text-align:center;font-size:18px;font-weight:700}
+.total{margin-top:10px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);width:100%;font-size:22px;font-weight:800;height:60px}
+textarea{width:100%;min-height:80px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px 14px;font-size:16px;resize:vertical}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;padding:0 12px}
+.btn.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+.hist li:first-child{border-top:0}
+.hist em{font-style:normal;font-weight:700;white-space:nowrap}
+.empty{padding:16px;color:var(--mute);font-size:14px}
+/* barra inferior */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.dock .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+.dock small{display:block;color:var(--mute);font-size:13px}
+.dock b{font-size:22px;white-space:nowrap}
+.pill{font-weight:700;padding:10px 14px;border-radius:12px;white-space:nowrap;background:var(--soft)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.over{background:var(--tealbg);color:var(--teal)}
+/* pie */
+footer{margin-top:34px;padding:24px 0;border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
+footer h3{color:var(--ink);font-size:16px;margin:0 0 4px}
+footer p{margin:6px 0 12px}
+footer a{color:var(--teal);font-weight:600}
+/* guía */
+.veil{position:fixed;inset:0;z-index:20;display:none}
+.veil.show{display:block}
+.hole{position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,8,4,.66);transition:all .3s;pointer-events:none}
+.tip{position:absolute;left:16px;right:16px;max-width:420px;margin:auto;background:var(--card);border:1.5px solid var(--gold);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.tip b{display:block;font-size:17px;margin-bottom:4px}
+.tip p{margin:0 0 12px;font-size:15px}
+.tip .tn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tip small{color:var(--mute)}
+.hidden{display:none}
+.aria{flex:none;width:50px;height:50px;border-radius:50%;background:#0e2a4a;display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 2px var(--gold)}
+.aria span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.aria svg{width:26px;height:26px}
+.dock .right{display:flex;align-items:center;gap:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">DL</div>
+  <div class="brand"><b>DL BASE PRO</b><small>Cuenta la base de tu caja</small></div>
+  <button class="hbtn" id="guideBtn" aria-label="Ver guía" title="Ver guía">?</button>
+</div></header>
+
+<main class="wrap">
+  <section class="box meter" id="gMeter">
+    <div class="mtop"><div class="big" id="mCount">$0</div><div class="goal">de <span id="mGoal">$100.000</span></div></div>
+    <div class="bar"><i id="mBar"></i></div>
+    <div class="state" id="mState">Empieza a contar</div>
+  </section>
+
+  <section id="gBase">
+    <h2>BASE DE LA CAJA</h2>
+    <div class="chips" id="chips"></div>
+    <label class="field"><span>Otra base $</span><input id="baseIn" inputmode="numeric" placeholder="100.000"></label>
+  </section>
+
+  <div class="tabs" id="gTabs">
+    <button class="tab on" data-m="count">Contar billetes y monedas</button>
+    <button class="tab" data-m="total">Escribir total</button>
+  </div>
+
+  <div id="countMode">
+    <h2>BILLETES</h2>
+    <section class="box" id="gBills"><div class="ghead">Billetes <b id="tBills">$0</b></div><div id="bills"></div></section>
+    <h2>MONEDAS</h2>
+    <section class="box"><div class="ghead">Monedas <b id="tCoins">$0</b></div><div id="coins"></div></section>
+  </div>
+  <div id="totalMode" class="hidden">
+    <h2>TOTAL CONTADO</h2>
+    <input class="total" id="totalIn" inputmode="numeric" placeholder="$0">
+  </div>
+
+  <h2>NOTA (OPCIONAL)</h2>
+  <textarea id="note" placeholder="Ej: apertura turno mañana, faltó cambio de $500"></textarea>
+
+  <div class="acts" id="gActs">
+    <button class="btn" id="clearBtn">Limpiar conteo</button>
+    <button class="btn main" id="saveBtn">Guardar conteo</button>
+  </div>
+  <a class="btn" id="shareBtn" style="display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
+
+  <h2>ÚLTIMOS CONTEOS</h2>
+  <section class="box"><ul class="hist" id="hist"></ul></section>
+
+  <footer>
+    <h3>DL COMPANY -TECHNOLOGY-</h3>
+    <p>DL BASE PRO es una herramienta de DL COMPANY -TECHNOLOGY-, empresa fundada por Lenin Alexander Benjumea Niño. Nació de un problema real de inventario en una bodega y supermercado mayorista, y hoy crea apps sencillas para que los negocios controlen su dinero y su operación desde el celular.</p>
+    <p><b style="color:var(--ink)">Visión:</b> que cada negocio, por pequeño que sea, tenga tecnología propia para trabajar con orden.</p>
+    <p><b style="color:var(--ink)">Qué hace esta app:</b> eliges la base de tu caja, cuentas billete por billete y moneda por moneda, y te dice al instante si cuadra, cuánto falta o cuánto sobra.</p>
+    <p>Contacto: <a href="mailto:d.l.company.2026@gmail.com">d.l.company.2026@gmail.com</a><br>© 2026 DL COMPANY -TECHNOLOGY-</p>
+  </footer>
+</main>
+
+<div class="dock"><div class="wrap">
+  <div><small>Contado</small><b id="dCount">$0</b></div>
+  <div class="right"><div class="pill" id="dPill">Base $100.000</div>
+  <a class="aria" id="ariaBtn" href="https://wa.me/573218641539?text=Hola%2C%20vengo%20de%20la%20app%20DL%20BASE%20PRO" target="_blank" rel="noopener" aria-label="Pregúntale a ARIA" title="Pregúntale a ARIA"><span><svg viewBox="0 0 24 24" fill="none" stroke="#e0b947" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></a></div>
+</div></div>
+
+<div class="veil" id="veil"><div class="hole" id="hole"></div>
+  <div class="tip" id="tip"><b id="tTitle"></b><p id="tText"></p>
+    <div class="tn"><small id="tStep"></small><div style="display:flex;gap:8px"><button class="btn" id="tSkip">Saltar</button><button class="btn main" id="tNext">Siguiente</button></div></div>
+  </div>
+</div>
+
+<script>
+{
+const BILLS=[100000,50000,20000,10000,5000,2000];
+const COINS=[1000,500,200,100,50];
+const PRESETS=[50000,100000,200000,300000,500000];
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const num=s=>parseInt(String(s).replace(/\D/g,''),10)||0;
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let st=load('dlbase_state',{base:100000,mode:'count',b:{},c:{},total:0,note:''});
+let hist=load('dlbase_hist',[]);
+
+const rowHTML=(v,g)=>`<div class="row"><div class="d">${fmt(v)}<span class="sub" id="s${g}${v}">$0</span></div>
+<div class="ctl"><button class="pm" data-g="${g}" data-v="${v}" data-s="-1" aria-label="Menos ${fmt(v)}">−</button>
+<input class="qty" inputmode="numeric" data-g="${g}" data-v="${v}" aria-label="Cantidad de ${fmt(v)}">
+<button class="pm" data-g="${g}" data-v="${v}" data-s="1" aria-label="Más ${fmt(v)}">+</button></div></div>`;
+$('bills').innerHTML=BILLS.map(v=>rowHTML(v,'b')).join('');
+$('coins').innerHTML=COINS.map(v=>rowHTML(v,'c')).join('');
+
+function counted(){
+  if(st.mode==='total')return st.total;
+  return sumG('b',BILLS)+sumG('c',COINS);
+}
+function sumG(g,arr){return arr.reduce((a,v)=>a+v*(st[g][v]||0),0)}
+
+function verdict(c){
+  const d=c-st.base;
+  if(c===0)return['','Empieza a contar','Base '+fmt(st.base)];
+  if(d===0)return['ok','✓ La base cuadra exacta','✓ Cuadra'];
+  if(d<0)return['bad','Faltan '+fmt(-d)+' para la base','Faltan '+fmt(-d)];
+  return['over','Sobran '+fmt(d)+' sobre la base','Sobran '+fmt(d)];
+}
+
+function render(){
+  document.querySelectorAll('.qty').forEach(i=>{const q=st[i.dataset.g][i.dataset.v]||0;if(document.activeElement!==i)i.value=q||'';$('s'+i.dataset.g+i.dataset.v).textContent=q?q+' × = '+fmt(q*i.dataset.v):'';});
+  $('tBills').textContent=fmt(sumG('b',BILLS));$('tCoins').textContent=fmt(sumG('c',COINS));
+  const c=counted(),[cls,msg,short]=verdict(c);
+  $('mCount').textContent=fmt(c);$('dCount').textContent=fmt(c);$('mGoal').textContent=fmt(st.base);
+  const pct=st.base?Math.min(100,c/st.base*100):0;
+  $('mBar').style.width=pct+'%';
+  $('mBar').style.background=cls==='ok'?'var(--ok)':cls==='over'?'var(--teal)':'var(--gold)';
+  $('mState').className='state '+cls;$('mState').textContent=msg;
+  $('dPill').className='pill '+cls;$('dPill').textContent=short;
+  $('chips').innerHTML=PRESETS.map(p=>`<button class="chip${p===st.base?' on':''}" data-p="${p}">${fmt(p)}</button>`).join('');
+  if(document.activeElement!==$('baseIn'))$('baseIn').value=PRESETS.includes(st.base)?'':st.base.toLocaleString('es-CO');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===st.mode));
+  $('countMode').classList.toggle('hidden',st.mode!=='count');$('totalMode').classList.toggle('hidden',st.mode!=='total');
+  if(document.activeElement!==$('totalIn'))$('totalIn').value=st.total?fmt(st.total):'';
+  if(document.activeElement!==$('note'))$('note').value=st.note;
+  $('shareBtn').href='https://wa.me/?text='+encodeURIComponent(summary());
+  $('hist').innerHTML=hist.length?hist.map(h=>{const el=document.createElement('span');el.textContent=h.note||'';return`<li><span>${h.date}<br><small style="color:var(--mute)">Base ${fmt(h.base)}${h.note?' · '+el.innerHTML:''}</small></span><em>${fmt(h.count)}<br><small style="color:${h.diff===0?'var(--ok)':h.diff<0?'var(--bad)':'var(--teal)'}">${h.diff===0?'Cuadró':h.diff<0?'Faltó '+fmt(-h.diff):'Sobró '+fmt(h.diff)}</small></em></li>`}).join(''):'<li class="empty">Aún no hay conteos guardados.</li>';
+  store('dlbase_state',st);
+}
+
+function summary(){
+  const c=counted(),d=c-st.base;
+  let t=`*Conteo de base - DL BASE PRO*\nBase: ${fmt(st.base)}\nContado: ${fmt(c)}\n`;
+  t+=d===0?'Resultado: CUADRA ✓':d<0?`Resultado: FALTAN ${fmt(-d)}`:`Resultado: SOBRAN ${fmt(d)}`;
+  if(st.mode==='count'){const lines=[...BILLS.map(v=>['b',v,'Billete']),...COINS.map(v=>['c',v,'Moneda'])].filter(([g,v])=>st[g][v]).map(([g,v,n])=>`${n} ${fmt(v)} x ${st[g][v]} = ${fmt(v*st[g][v])}`);if(lines.length)t+='\n\n'+lines.join('\n');}
+  if(st.note)t+='\n\nNota: '+st.note;
+  return t;
+}
+
+document.addEventListener('click',e=>{
+  const pm=e.target.closest('.pm');
+  if(pm){const g=pm.dataset.g,v=pm.dataset.v;st[g][v]=Math.max(0,(st[g][v]||0)+(+pm.dataset.s));render();return}
+  const ch=e.target.closest('.chip');if(ch){st.base=+ch.dataset.p;$('baseIn').value='';render();return}
+  const tb=e.target.closest('.tab');if(tb){st.mode=tb.dataset.m;render();}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.classList.contains('qty')){st[t.dataset.g][t.dataset.v]=num(t.value);render()}
+  else if(t.id==='baseIn'){const v=num(t.value);if(v){st.base=v;t.value=v.toLocaleString('es-CO')}render()}
+  else if(t.id==='totalIn'){st.total=num(t.value);t.value=st.total?fmt(st.total):'';render()}
+  else if(t.id==='note'){st.note=t.value;render()}
+});
+$('clearBtn').onclick=()=>{const b=$('clearBtn');if(b.dataset.c){st.b={};st.c={};st.total=0;st.note='';b.textContent='Limpiar conteo';delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{b.textContent='Limpiar conteo';delete b.dataset.c},3000)}};
+$('saveBtn').onclick=()=>{const c=counted();if(!c)return;const d=new Date();hist.unshift({date:d.toLocaleDateString('es-CO',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),base:st.base,count:c,diff:c-st.base,note:st.note});hist=hist.slice(0,15);store('dlbase_hist',hist);const b=$('saveBtn');b.textContent='✓ Guardado';setTimeout(()=>b.textContent='Guardar conteo',1500);render()};
+
+/* guía para usuarios nuevos */
+const STEPS=[
+ ['gMeter','Tu resultado al instante','Aquí ves cuánto llevas contado contra la base. Se pone verde cuando la caja cuadra.'],
+ ['gBase','Elige la base','Toca $100.000, $200.000… o escribe cualquier otra base para tu negocio.'],
+ ['gTabs','Cómo quieres contar','Cuenta billete por billete y moneda por moneda, o escribe el total si ya lo sabes.'],
+ ['gBills','Suma con + y −','Toca + por cada billete o escribe la cantidad directamente en el cuadro.'],
+ ['gActs','Guarda y comparte','Guarda el conteo en el historial o envía el resumen por WhatsApp al dueño.'],
+ ['ariaBtn','¿Tienes dudas?','Toca el botón de ARIA, nuestra asistente: te responde al instante cualquier pregunta sobre la app.'],
+ ['guideBtn','Vuelve a ver la guía','Toca el botón ? de arriba cuando quieras repasarla.']];
+let si=0;
+function showStep(){
+  const [id,ti,tx]=STEPS[si],el=$(id);
+  el.scrollIntoView({block:'center',behavior:'instant'});
+  setTimeout(()=>{const r=el.getBoundingClientRect(),h=$('hole'),p=6;
+    Object.assign(h.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
+    const tip=$('tip'),below=r.bottom+180<innerHeight;tip.style.top=below?r.bottom+16+'px':'';tip.style.bottom=below?'':(innerHeight-r.top+16)+'px';
+    if(!below&&r.top<200){tip.style.bottom='';tip.style.top=Math.max(16,innerHeight-200)+'px'}
+  },60);
+  $('tTitle').textContent=ti;$('tText').textContent=tx;$('tStep').textContent=(si+1)+' de '+STEPS.length;
+  $('tNext').textContent=si===STEPS.length-1?'Listo':'Siguiente';
+}
+function startGuide(){si=0;$('veil').classList.add('show');showStep()}
+function endGuide(){$('veil').classList.remove('show');store('dlbase_guide',1);scrollTo({top:0})}
+$('tNext').onclick=()=>{si++;si<STEPS.length?showStep():endGuide()};
+$('tSkip').onclick=endGuide;
+$('guideBtn').onclick=startGuide;
+addEventListener('resize',()=>{if($('veil').classList.contains('show'))showStep()});
+
+render();
+if(!load('dlbase_guide',0))setTimeout(startGuide,500);
+}
+</script>
+<script>window.DL_CHAT_APP='base';</script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
+</body>
+</html>
