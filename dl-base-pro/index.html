@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL BASE PRO">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22lbg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23173a6b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a1830%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22lgd%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffe08a%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23e3b341%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8780f%22/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id%3D%22lbill%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f6e3a6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d9b65c%22/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23lbg%29%22/%3E%0A%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23e3b341%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.5%22/%3E%0A%3Cg%20transform%3D%22rotate%28-14%2026%2026%29%22%3E%0A%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2234%22%20height%3D%2220%22%20rx%3D%223%22%20fill%3D%22url%28%23lbill%29%22/%3E%0A%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%2228%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23a8780f%22%20stroke-width%3D%221.3%22/%3E%0A%3Ccircle%20cx%3D%2226%22%20cy%3D%2225%22%20r%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23a8780f%22%20stroke-width%3D%221.3%22/%3E%0A%3C/g%3E%0A%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2215%22%20fill%3D%22%230a1830%22/%3E%0A%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2213%22%20fill%3D%22url%28%23lgd%29%22/%3E%0A%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23a8780f%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%221.6%201.4%22/%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%2245.5%22%20text-anchor%3D%22middle%22%20font-family%3D%22Lexend%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2215%22%20fill%3D%22%230a1830%22%3E%24%3C/text%3E%0A%3Cpath%20d%3D%22M30%2033a13%2013%200%200%201%209-6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%0A%3C/svg%3E">
 <title>DL BASE PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +108,11 @@ footer a{color:var(--teal);font-weight:600}
 .tip .tn{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tip small{color:var(--mute)}
 .hidden{display:none}
+.sheet{position:fixed;inset:0;z-index:25;background:rgba(5,10,22,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.show{display:flex}
+.sheet>div{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 20px 28px;border-top:2px solid var(--gold)}
+.sheet h3{margin:0 0 6px;font-size:19px}.sheet ol{margin:8px 0 16px;padding-left:20px}.sheet li{margin:6px 0}
+.sheet .btn{width:100%}
 .aria{flex:none;width:50px;height:50px;border-radius:50%;background:#0e2a4a;display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 2px var(--gold)}
 .aria span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}
 .aria svg{width:26px;height:26px}
@@ -133,6 +142,7 @@ footer a{color:var(--teal);font-weight:600}
 <path d="M30 33a13 13 0 0 1 9-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
 </svg></div>
   <div class="brand"><b>DL BASE PRO</b><small>Cuenta la base de tu caja</small></div>
+  <button class="hbtn hidden" id="instBtn" aria-label="Descargar la app en tu celular" title="Descargar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button>
   <button class="hbtn" id="modoBtn" aria-label="Cambiar a modo noche" title="Modo noche"></button>
   <button class="hbtn" id="guideBtn" aria-label="Ver guía" title="Ver guía">?</button>
 </div></header>
@@ -191,6 +201,13 @@ footer a{color:var(--teal);font-weight:600}
   <div><small>Contado</small><b id="dCount">$0</b></div>
   <div class="right"><div class="pill" id="dPill">Base $100.000</div>
   <a class="aria" id="ariaBtn" href="https://wa.me/573218641539?text=Hola%2C%20vengo%20de%20la%20app%20DL%20BASE%20PRO" target="_blank" rel="noopener" aria-label="Pregúntale a ARIA" title="Pregúntale a ARIA"><span><svg viewBox="0 0 24 24" fill="none" stroke="#e0b947" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span></a></div>
+</div></div>
+
+<div class="sheet" id="instSheet" role="dialog" aria-modal="true" aria-labelledby="instT"><div>
+  <h3 id="instT">Descarga DL BASE PRO</h3>
+  <p id="instTxt" style="margin:0;color:var(--mute)"></p>
+  <ol id="instPasos"></ol>
+  <button class="btn main" id="instCerrar">Entendido</button>
 </div></div>
 
 <div class="veil" id="veil"><div class="hole" id="hole"></div>
@@ -288,10 +305,12 @@ const STEPS=[
  ['gBills','Suma con + y −','Toca + por cada billete o escribe la cantidad directamente en el cuadro.'],
  ['gActs','Guarda y comparte','Guarda el conteo en el historial o envía el resumen por WhatsApp al dueño.'],
  ['ariaBtn','¿Tienes dudas?','Toca el botón de ARIA, nuestra asistente: te responde al instante cualquier pregunta sobre la app.'],
+ ['instBtn','Descarga la app','Toca esta flecha para instalar DL BASE PRO en tu celular y tenerla siempre a la mano.'],
  ['modoBtn','Modo noche','Con este botón cambias entre el tema claro y el modo noche.'],
  ['guideBtn','Vuelve a ver la guía','Toca el botón ? de arriba cuando quieras repasarla.']];
 let si=0;
 function showStep(){
+  if(!$(STEPS[si][0]).getClientRects().length){si++;return si<STEPS.length?showStep():endGuide()}
   const [id,ti,tx]=STEPS[si],el=$(id);
   el.scrollIntoView({block:'center',behavior:'instant'});
   setTimeout(()=>{const r=el.getBoundingClientRect(),h=$('hole'),p=6;
@@ -314,6 +333,27 @@ const LUNA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function aplicarModo(m){document.documentElement.dataset.modo=m;const b=$('modoBtn');b.innerHTML=m==='noche'?SOL:LUNA;b.title=m==='noche'?'Modo claro':'Modo noche';b.setAttribute('aria-label','Cambiar a '+b.title.toLowerCase());store('dlbase_modo',m);const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=m==='noche'?'#0b1a33':'#ffffff'}
 aplicarModo(load('dlbase_modo','claro'));
 $('modoBtn').onclick=()=>aplicarModo(document.documentElement.dataset.modo==='noche'?'claro':'noche');
+/* descarga / instalar en el celular */
+let promptInst=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!instalada())$('instBtn').classList.remove('hidden');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInst=e;if(!instalada())$('instBtn').classList.remove('hidden')});
+addEventListener('appinstalled',()=>{promptInst=null;$('instBtn').classList.add('hidden')});
+function verPasos(){
+  const ios=esIOS;
+  $('instTxt').textContent='Tenla en tu pantalla de inicio como una app más, y ábrela aunque no tengas internet.';
+  $('instPasos').innerHTML=(ios?['Toca el botón <b>Compartir</b> (el cuadro con la flecha hacia arriba) de Safari.','Elige <b>Agregar a inicio</b>.','Toca <b>Agregar</b>.']:['Toca el menú <b>⋮</b> de Chrome (arriba a la derecha).','Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.','Confirma con <b>Instalar</b>.']).map(t=>'<li>'+t+'</li>').join('');
+  $('instSheet').classList.add('show');
+}
+$('instBtn').onclick=async()=>{
+  if(promptInst){promptInst.prompt();const r=await promptInst.userChoice;promptInst=null;if(r.outcome==='accepted')$('instBtn').classList.add('hidden');}
+  else verPasos();
+};
+$('instCerrar').onclick=()=>$('instSheet').classList.remove('show');
+$('instSheet').onclick=e=>{if(e.target.id==='instSheet')$('instSheet').classList.remove('show')};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 render();
 if(!load('dlbase_guide',0))setTimeout(startGuide,500);
 }
