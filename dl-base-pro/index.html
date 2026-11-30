@@ -96,6 +96,9 @@ textarea{width:100%;min-height:80px;border-radius:14px;border:1.5px solid var(--
 /* pie */
 footer{margin-top:34px;padding:24px 0;border-top:1.5px solid var(--line);font-size:14px;color:var(--mute)}
 footer h3{color:var(--ink);font-size:16px;margin:0 0 4px}
+.marca{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.marca img{width:84px;height:84px;border-radius:18px;flex:none;box-shadow:0 0 0 1.5px var(--gold),0 6px 16px rgba(0,0,0,.25)}
+.marca small{display:block;color:var(--mute);font-size:13px}
 footer p{margin:6px 0 12px}
 footer a{color:var(--teal);font-weight:600}
 /* guía */
@@ -183,13 +186,13 @@ footer a{color:var(--teal);font-weight:600}
     <button class="btn" id="clearBtn">Limpiar conteo</button>
     <button class="btn main" id="saveBtn">Guardar conteo</button>
   </div>
-  <a class="btn" id="shareBtn" style="display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
+  <a class="btn" id="shareBtn" style="color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
 
   <h2>ÚLTIMOS CONTEOS</h2>
   <section class="box"><ul class="hist" id="hist"></ul></section>
 
   <footer>
-    <h3>DL COMPANY -TECHNOLOGY-</h3>
+    <div class="marca"><img src="../assets/dl-company.png" alt="Logo de DL COMPANY -TECHNOLOGY-" width="84" height="84" loading="lazy"><div><h3>DL COMPANY -TECHNOLOGY-</h3><small>Desarrolladores de DL BASE PRO</small></div></div>
     <p>DL BASE PRO es una herramienta de DL COMPANY -TECHNOLOGY-, empresa fundada por Lenin Alexander Benjumea Niño. Nació de un problema real de inventario en una bodega y supermercado mayorista, y hoy crea apps sencillas para que los negocios controlen su dinero y su operación desde el celular.</p>
     <p><b style="color:var(--ink)">Visión:</b> que cada negocio, por pequeño que sea, tenga tecnología propia para trabajar con orden.</p>
     <p><b style="color:var(--ink)">Qué hace esta app:</b> eliges la base de tu caja, cuentas billete por billete y moneda por moneda, y te dice al instante si cuadra, cuánto falta o cuánto sobra.</p>

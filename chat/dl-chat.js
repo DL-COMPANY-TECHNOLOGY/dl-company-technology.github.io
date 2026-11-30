@@ -657,7 +657,9 @@
       var t = norm(st.primero);
       if (!st.app) { var app = detectarApp(t.replace(/vengo de la pagina web/, '')); if (app) st.app = app; }
       resp = interpretar(t, true);
-    } else {
+    }
+    // Si solo saludó ("Hola, vengo de la app …") no hay nada que interpretar: mostrar el menú
+    if (!resp) {
       var m = menuPrincipal('');
       resp = r((st.app ? 'Estoy aquí para ayudarte con todo lo de *' + APPS[st.app].nombre + '* ' + APPS[st.app].icono + '.\n\n' : '') + m.texto, m.chips);
     }
@@ -872,7 +874,9 @@
     var a = st.app ? APPS[st.app] : null;
     var chips = st.origen === 'web' && !a
       ? [{ t: '📱 Ver nuestras apps', a: 'apps' }, CH.planes, { t: '✨ Quiero una app a la medida', a: 'medida' }, CH.soporte]
-      : [{ t: '🛠️ Tengo un problema', a: 'soporte' }, { t: '📘 Aprender a usar ' + (a ? a.nombre : 'la app'), a: 'guias' }, CH.planes, { t: '🔑 Problemas con mi plan o código', a: 'problema_plan' }];
+      : [{ t: '🛠️ Tengo un problema', a: 'soporte' }, { t: '📘 Aprender a usar ' + (a ? a.nombre : 'la app'), a: 'guias' }]
+        // Apps 100% gratis (sin planes de pago): no se muestran planes ni códigos
+        .concat(a && a.planes && !a.planes.some(function (p) { return p.p; }) ? [] : [CH.planes, { t: '🔑 Problemas con mi plan o código', a: 'problema_plan' }]);
     return r((prefijo ? prefijo + ' ' : '') + '¿En qué te puedo ayudar' + (a ? ' con *' + a.nombre + '*' : '') + '?', chips);
   }
 
@@ -1060,6 +1064,11 @@
     if (!st.app) { var app = detectarApp(t.replace(/vengo de la pagina web/, '')); if (app) st.app = app; }
     var cab = presentacion();
     var resp = interpretar(t, true);
+    // Si solo saludó ("Hola, vengo de la app …") no hay nada que interpretar: mostrar el menú
+    if (!resp) {
+      var m = menuPrincipal('');
+      resp = r((st.app ? 'Estoy aquí para ayudarte con todo lo de *' + APPS[st.app].nombre + '* ' + APPS[st.app].icono + '.\n\n' : 'Estoy aquí para ayudarte.\n\n') + m.texto, m.chips);
+    }
     resp.texto = cab + ' ' + resp.texto;
     return resp;
   }
