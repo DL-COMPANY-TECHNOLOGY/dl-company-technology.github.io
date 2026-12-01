@@ -767,6 +767,10 @@
       if (tab === 'ajustes' && $('#hoja').classList.contains('oculto')) pintar();
     });
   }
+  function fechaCorta(f) {
+    var m = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], p = String(f).split('-');
+    return Number(p[2]) + ' ' + m[Number(p[1]) - 1];
+  }
   function hora12(h) {
     var p = String(h || '').split(':'), n = Number(p[0]);
     return (n % 12 || 12) + ':' + (p[1] || '00') + (n < 12 ? ' a. m.' : ' p. m.');
@@ -781,10 +785,11 @@
           '<input type="time" data-rc="hora" value="' + esc(String(r.hora).slice(0, 5)) + '" style="max-width:140px">' +
           '<label style="display:flex;align-items:center;gap:6px;font-size:14px;margin-left:auto"><input type="checkbox" data-rc="activo"' + (r.activo ? ' checked' : '') + '> Activo</label></div>' +
           campo('Título', '<input type="text" data-rc="titulo" maxlength="80" value="' + esc(r.titulo) + '">') +
-          campo('Mensaje', '<textarea data-rc="mensaje" maxlength="600">' + esc(r.mensaje) + '</textarea>') +
+          campo('Mensaje', '<textarea data-rc="mensaje" maxlength="1500" rows="8">' + esc(r.mensaje) + '</textarea>') +
           '<div class="acciones"><button class="btn peq" data-ra="guardar">💾 Guardar</button><button class="btn peq" data-ra="probar">🔔 Probar ahora</button>' +
           '<button class="btn rojo peq" data-ra="borrar">🗑️</button></div>' +
-          '<small style="color:var(--sub)">' + (r.activo ? 'Llega todos los días a las ' + hora12(r.hora) : 'Apagado') + '</small></div>';
+          '<small style="color:var(--sub)">' + (!r.activo ? 'Apagado' : 'Llega todos los días a las ' + hora12(r.hora) +
+            (r.desde && r.hasta ? ' · del ' + fechaCorta(r.desde) + ' al ' + fechaCorta(r.hasta) : '')) + '</small></div>';
       }).join('') +
       '<div class="acciones"><button class="btn peq" data-ra="nuevo">＋ Agregar recordatorio</button></div></div>';
   }
