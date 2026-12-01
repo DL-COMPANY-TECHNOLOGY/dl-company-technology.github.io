@@ -412,6 +412,7 @@
     if (tab === 'pendientes') v.innerHTML = vistaPendientes();
     if (tab === 'ajustes') v.innerHTML = vistaAjustes();
     enlazar(v);
+    if (tab === 'ajustes') enlazarRecordatorios(v);
   }
   function nombreApp(k) { return k === '*' ? 'Todas las apps' : (draft.apps[k] ? draft.apps[k].nombre : k); }
 
@@ -739,6 +740,7 @@
   function vistaAjustes() {
     var g = draft.general;
     return '<h2>⚙️ Ajustes</h2><p class="ayuda">Configuración general del asistente.</p>' +
+      vistaRecordatorios() +
       interruptor('gActivo', 'Asistente activo', 'Si lo apagas, los botones de las apps abren WhatsApp directamente (sin asistente).', g.activo !== false, 'activo') +
       '<div class="bloque">' +
       campo('Nombre de la empresa <code>{empresa}</code>', '<input type="text" data-g="empresa" value="' + esc(g.empresa) + '">') +
@@ -754,6 +756,74 @@
       '<button class="btn peq" data-a="fabrica">⟲ Restaurar respuestas originales</button></div></div>' +
       '<div class="bloque"><small style="color:var(--sub)">Sesión: ' + esc(usuario.email) + '</small>' +
       '<div class="acciones"><button class="btn rojo peq" data-a="salir">Cerrar sesión</button></div></div>';
+  }
+
+  /* ---------------- recordatorios diarios de ARIA ---------------- */
+  // Notificaciones que ARIA te manda todos los días a la hora que elijas (hora de Colombia).
+  var recordatorios = null;
+  function cargarRecordatorios() {
+    return sb.from('chatbot_recordatorios').select('*').order('hora').then(function (r) {
+      recordatorios = r.data || [];
+      if (tab === 'ajustes' && $('#hoja').classList.contains('oculto')) pintar();
+    });
+  }
+  function hora12(h) {
+    var p = String(h || '').split(':'), n = Number(p[0]);
+    return (n % 12 || 12) + ':' + (p[1] || '00') + (n < 12 ? ' a. m.' : ' p. m.');
+  }
+  function vistaRecordatorios() {
+    if (recordatorios === null) { cargarRecordatorios(); return '<div class="bloque"><b>⏰ Recordatorios diarios</b><p class="ayuda">Cargando…</p></div>'; }
+    return '<div class="bloque" id="recs"><b>⏰ Recordatorios diarios</b>' +
+      '<p class="ayuda" style="margin:6px 0 12px">ARIA te manda esta notificación <b>todos los días</b> a la hora que pongas (hora de Colombia). Cambia el texto o la hora y toca <b>Guardar</b>.</p>' +
+      recordatorios.map(function (r) {
+        return '<div class="rec" data-rid="' + r.id + '" style="border:1px solid var(--borde,#26304a);border-radius:14px;padding:12px;margin-bottom:12px">' +
+          '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">' +
+          '<input type="time" data-rc="hora" value="' + esc(String(r.hora).slice(0, 5)) + '" style="max-width:140px">' +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:14px;margin-left:auto"><input type="checkbox" data-rc="activo"' + (r.activo ? ' checked' : '') + '> Activo</label></div>' +
+          campo('Título', '<input type="text" data-rc="titulo" maxlength="80" value="' + esc(r.titulo) + '">') +
+          campo('Mensaje', '<textarea data-rc="mensaje" maxlength="600">' + esc(r.mensaje) + '</textarea>') +
+          '<div class="acciones"><button class="btn peq" data-ra="guardar">💾 Guardar</button><button class="btn peq" data-ra="probar">🔔 Probar ahora</button>' +
+          '<button class="btn rojo peq" data-ra="borrar">🗑️</button></div>' +
+          '<small style="color:var(--sub)">' + (r.activo ? 'Llega todos los días a las ' + hora12(r.hora) : 'Apagado') + '</small></div>';
+      }).join('') +
+      '<div class="acciones"><button class="btn peq" data-ra="nuevo">＋ Agregar recordatorio</button></div></div>';
+  }
+  function enlazarRecordatorios(v) {
+    v.querySelectorAll('[data-ra]').forEach(function (b) {
+      b.onclick = async function () {
+        var a = b.dataset.ra, caja = b.closest('.rec'), id = caja && Number(caja.dataset.rid);
+        var val = function (k) { var el = caja.querySelector('[data-rc="' + k + '"]'); return el.type === 'checkbox' ? el.checked : el.value; };
+        try {
+          if (a === 'nuevo') {
+            var n = await sb.from('chatbot_recordatorios').insert({ hora: '08:00', titulo: '🔔 ARIA', mensaje: 'Escribe aquí tu mensaje.' });
+            if (n.error) throw n.error;
+            return cargarRecordatorios();
+          }
+          if (a === 'guardar') {
+            if (!val('hora')) return aviso('Pon la hora del recordatorio.', true);
+            if (!String(val('mensaje')).trim()) return aviso('Escribe el mensaje.', true);
+            var u = await sb.from('chatbot_recordatorios').update({ hora: val('hora'), titulo: String(val('titulo')).trim() || '🔔 ARIA', mensaje: String(val('mensaje')).trim(), activo: val('activo'), ultimo_envio: null }).eq('id', id);
+            if (u.error) throw u.error;
+            aviso('✅ Guardado. ' + (val('activo') ? 'Te llegará todos los días a las ' + hora12(val('hora')) + '.' : 'Quedó apagado.'));
+            return cargarRecordatorios();
+          }
+          if (a === 'probar') {
+            var ses = (await sb.auth.getSession()).data.session;
+            var r = await fetch(URL_PUSH, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ses.access_token },
+              body: JSON.stringify({ test: true, titulo: val('titulo'), mensaje: val('mensaje') }) });
+            var j = await r.json();
+            if (!(j.ok && j.sent)) { await revisarAvisos(true); return aviso('No llegó: revisa que los avisos estén activos en este celular y vuelve a probar.', true); }
+            return aviso('🔔 Enviado a tu celular');
+          }
+          if (a === 'borrar') {
+            if (!confirm('¿Borrar este recordatorio?')) return;
+            var d = await sb.from('chatbot_recordatorios').delete().eq('id', id);
+            if (d.error) throw d.error;
+            return cargarRecordatorios();
+          }
+        } catch (e) { aviso('No se pudo: ' + (e.message || e), true); }
+      };
+    });
   }
 
   /* ---------------- componentes ---------------- */
