@@ -313,6 +313,9 @@
     avisosActivos = false;
     try {
       if (Notification.permission !== 'granted') return;
+      // sin sesión el servidor no deja ver los registros: no tocar nada (si no, se dañaba el registro bueno)
+      var ses = (await sb.auth.getSession()).data.session;
+      if (!ses) { avisosActivos = antes; return; }
       var reg = await navigator.serviceWorker.getRegistration('./') || await navigator.serviceWorker.register('./sw.js', { scope: './' });
       await navigator.serviceWorker.ready;
       var sub = await reg.pushManager.getSubscription();
