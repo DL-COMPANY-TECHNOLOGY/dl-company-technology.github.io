@@ -767,7 +767,7 @@
       if (tab === 'ajustes' && $('#hoja').classList.contains('oculto')) pintar();
     });
   }
-  function fechaCorta(f) {
+  function fechaDia(f) {
     var m = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], p = String(f).split('-');
     return Number(p[2]) + ' ' + m[Number(p[1]) - 1];
   }
@@ -789,7 +789,7 @@
           '<div class="acciones"><button class="btn peq" data-ra="guardar">💾 Guardar</button><button class="btn peq" data-ra="probar">🔔 Probar ahora</button>' +
           '<button class="btn rojo peq" data-ra="borrar">🗑️</button></div>' +
           '<small style="color:var(--sub)">' + (!r.activo ? 'Apagado' : 'Llega todos los días a las ' + hora12(r.hora) +
-            (r.desde && r.hasta ? ' · del ' + fechaCorta(r.desde) + ' al ' + fechaCorta(r.hasta) : '')) + '</small></div>';
+            (r.desde && r.hasta ? ' · del ' + fechaDia(r.desde) + ' al ' + fechaDia(r.hasta) : '')) + '</small></div>';
       }).join('') +
       '<div class="acciones"><button class="btn peq" data-ra="nuevo">＋ Agregar recordatorio</button></div></div>';
   }
