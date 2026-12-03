@@ -10,7 +10,7 @@
  *   <script>window.DL_CHAT_APP='stock';</script>
  *   <script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
  *
- * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, arte
+ * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, arte
  * Respuestas, precios y planes se editan en la app de administración:
  *   https://dl-company-technology.github.io/chat/admin/
  * (lo de este archivo es solo la configuración de respaldo si no hay internet).
@@ -36,16 +36,17 @@
       nombre: 'DL FINANZAS', icono: '💰', url: WEB + 'dl-finanzas/',
       claves: ['dl finanzas', 'finanzas', 'gastos', 'presupuesto'],
       desc: 'Controla los ingresos, gastos y presupuesto de tu hogar: balance del mes, gastos por categoría, semáforo de presupuesto y tendencia de 6 meses.',
+      prueba: '🎁 Al crear tu cuenta tienes *30 días con toda la app gratis*. Después sigues gratis con 10 movimientos al mes, o compras *DL FINANZAS Completa* una sola vez.',
       planes: [
-        { id: 'gratis', n: 'Gratis', p: 0, inc: '15 movimientos al mes · datos en tu celular' },
-        { id: 'pro', n: 'Pro', p: 10000, antes: 20000, inc: 'Hasta 50 movimientos al mes · nube y sincronización · Excel y respaldos' },
-        { id: 'premium', n: 'Premium 👑', p: 20000, antes: 40000, inc: 'Movimientos ilimitados · toda la app · soporte prioritario con ARIA' },
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 10 movimientos al mes · resumen, balance y gráficas · datos en tu celular' },
+        { id: 'premium', n: 'Completa 👑', p: 20000, unico: true, usd: 7, inc: 'Movimientos ilimitados · nube en todos tus equipos · Excel y respaldos · tendencia de 6 meses · todas las actualizaciones' },
       ],
-      pago: PAGO_DEFECTO,
-      activar: 'Apenas confirmamos el pago, *activamos el plan directamente en tu cuenta* (con el correo con el que te registraste), sin perder tus datos.',
-      sinCodigo: true,
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en el menú *⋮ → Activar membresía*. Queda activa *para siempre*, sin mensualidades y sin perder tus datos.',
+      tarjeta: '🌎 *Desde cualquier país, con tarjeta:* paga *US$ 7* una sola vez desde la app en *Planes → 💳 Pagar US$ 7 con tarjeta*. Usa el *mismo correo de tu cuenta* y DL FINANZAS Completa *se activa sola* en unos minutos, sin códigos.',
+      sinAnual: true,
       login: 'Si te registraste con *Google*, toca *continúa con Google* en vez de escribir correo y contraseña.',
-      gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular. Para verlos en varios equipos necesitas el plan *Pro* o *Premium* (con nube).',
+      gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular. Con *DL FINANZAS Completa* quedan en la nube y los ves en todos tus equipos.',
     },
     stock: {
       nombre: 'DL STOCK PRO', icono: '📦', url: WEB + 'dl-stock-pro/',
@@ -54,11 +55,13 @@
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 100 productos · escáner, alertas y conteo · datos en tu celular' },
         { id: 'pro', n: 'Pro', p: 20000, antes: 40000, inc: 'Productos ilimitados · Excel, importar y etiquetas · pedido al proveedor' },
-        { id: 'premium', n: 'Premium 👑', p: 40000, antes: 80000, inc: 'Todo lo de Pro · nube y sincronización · varios celulares y computador' },
-        { id: 'empresarial', n: 'Empresarial 🏢', p: 80000, antes: 160000, inc: 'Todo lo de Premium · hasta 5 cajeros con usuario y contraseña' },
+        { id: 'premium', n: 'Premium 👑', p: 40000, antes: 80000, usd: 11, inc: 'Todo lo de Pro · nube y sincronización · varios celulares y computador' },
+        { id: 'empresarial', n: 'Empresarial 🏢', p: 80000, antes: 160000, inc: 'Todo lo de Premium · hasta 5 operarios con usuario y contraseña · supervisores' },
       ],
       pago: PAGO_DEFECTO,
-      activar: 'Te enviamos tu *código de activación*. Lo escribes en *👑 Planes y precios → Ingresar código de activación* y tu plan empieza de inmediato, sin perder tus datos.',
+      activar: 'Te enviamos tu *código de activación*. Lo escribes en *👑 Planes y precios → Activar con código* y tu plan empieza de inmediato, sin perder tus datos.',
+      tarjeta: '🌎 *Premium con tarjeta (cualquier país):* *US$ 11 al mes* desde la app en *👑 Planes → 💳 Pagar con tarjeta*. Primero inicia sesión con tu cuenta: el plan *se activa solo* y se renueva cada mes. Lo cancelas cuando quieras.',
+      tarjetaPlan: 'premium',
       login: 'Si eres *cajero*, ingresas con el *código de empresa* y tu usuario. Si olvidaste tu clave, toca *¿Olvidaste tu contraseña?* en el ingreso de cajero y el dueño te genera una clave temporal.',
       gratisLocal: 'En los planes *Gratis* y *Pro* los datos se guardan en ese celular. Para verlos en varios equipos necesitas *Premium* (con nube).',
     },
@@ -67,13 +70,15 @@
       claves: ['dl cuadra pro', 'dl cuadra', 'cuadra pro', 'cuadra', 'caja', 'cajero', 'ventas'],
       desc: 'Ventas e inventario diario para licoreras, tiendas, kioscos y negocios con caja: vendes con un toque, el inventario se descuenta solo y al final del día sabes cuánto debe haber en caja.',
       planes: [
-        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 15 productos · 3 días de historial · solo el dueño' },
-        { id: 'pro', n: 'Pro', p: 20000, antes: 40000, inc: 'Hasta 150 productos y 3 cajeros con PIN · escáner · ventas sin internet · 90 días de historial' },
-        { id: 'premium', n: 'Premium 💎', p: 40000, antes: 80000, inc: 'Productos y cajeros ilimitados · historial completo · soporte prioritario' },
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 15 productos · 3 días de historial · solo el dueño · fiado hasta 3 clientes' },
+        { id: 'pro', n: 'Pro', p: 20000, antes: 40000, inc: 'Hasta 150 productos y 3 cajeros con PIN · escáner · ganancia del día y ventas sin internet · Excel · 90 días de historial' },
+        { id: 'premium', n: 'Premium 💎', p: 40000, antes: 80000, usd: 11, inc: 'Productos y cajeros ilimitados · historial completo · fiado ilimitado · soporte prioritario' },
         { id: 'empresarial', n: 'Empresarial 🏢', p: 70000, antes: 140000, inc: 'Todo lo de Premium · varias sedes · reportes de todas las sedes juntas' },
       ],
       pago: PAGO_DEFECTO,
       activar: ACTIVAR_CODIGO_CUADRA,
+      tarjeta: '🌎 *Premium con tarjeta (cualquier país):* *US$ 11 al mes* desde la app en *Planes → 💳 Pagar con tarjeta*, ingresando como *dueño*. El plan *se activa solo* y se renueva cada mes. Lo cancelas cuando quieras.',
+      tarjetaPlan: 'premium',
       login: 'Si eres *cajero*, ingresas con el nombre de la empresa, el NIT, tu usuario y tu *PIN de 4 dígitos*. Si olvidaste el PIN, pídele al dueño que lo consulte o genere uno nuevo desde *Administración*.',
       gratisLocal: null,
     },
@@ -81,15 +86,63 @@
       nombre: 'DL COMANDA PRO', icono: '🍽️', url: WEB + 'dl-comanda-pro/',
       claves: ['dl comanda pro', 'dl comanda', 'comanda', 'restaurante', 'mesero', 'meseros', 'cocina', 'mesas'],
       desc: 'Pedidos para restaurantes y bares: el mesero toma el pedido por mesa desde el celular, la cocina lo recibe al instante y avisa cuando está listo, y la caja cobra y cuadra el día.',
+      prueba: '🎁 Al registrar tu restaurante tienes *3 días de Premium gratis*, y si compras Pro te regalamos *7 días de Premium*.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 5 mesas y 20 productos · 2 usuarios · 15 pedidos al día' },
-        { id: 'pro', n: 'Pro', p: 30000, antes: 60000, inc: 'Hasta 8 mesas, 80 productos y 4 usuarios · 50 pedidos al día · imprimir, dividir cuentas y caja' },
-        { id: 'premium', n: 'Premium ⭐', p: 50000, antes: 100000, inc: 'Todo ilimitado · estaciones cocina y bar · control de stock · soporte prioritario' },
+        { id: 'pro', n: 'Pro', p: 30000, antes: 60000, inc: 'Hasta 8 mesas, 80 productos y 4 usuarios · 50 pedidos al día · avisos, imprimir, dividir cuentas y caja' },
+        { id: 'premium', n: 'Premium ⭐', p: 50000, antes: 100000, usd: 13, inc: 'Todo ilimitado · estaciones cocina y bar · control de stock · soporte prioritario' },
       ],
       pago: PAGO_DEFECTO,
       activar: ACTIVAR_CODIGO_CUADRA,
+      tarjeta: '🌎 *Premium con tarjeta (cualquier país):* *US$ 13 al mes* desde la app en *Planes → 💳 Pagar con tarjeta*, ingresando como *dueño*. El plan *se activa solo* y se renueva cada mes. Lo cancelas cuando quieras.',
+      tarjetaPlan: 'premium',
       login: '*Meseros, cocina y caja:* pídele al dueño el nombre del restaurante, el NIT, tu usuario y tu PIN.',
       gratisLocal: null,
+    },
+    kids: {
+      nombre: 'DL KIDS', icono: '🧒', url: WEB + 'DL--KIDS/',
+      claves: ['dl kids', 'kids', 'ninos', 'hijos', 'misiones', 'estrellas', 'premios'],
+      desc: 'Convierte las tareas y deberes de tus hijos en un juego: misiones, estrellas y premios, sin peleas ni gritos.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: '1 hijo · hasta 3 misiones y 2 premios · 2 avatares · juegos básicos' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Hijos, misiones y premios ilimitados · todos los avatares y juegos · hasta 3 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre* en ese celular.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      sinAnual: true,
+      gratisLocal: 'Los datos se guardan en ese celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
+    },
+    fiados: {
+      nombre: 'DL FIADOS', icono: '📒', url: WEB + 'DL-fiados/',
+      claves: ['dl fiados', 'fiados', 'fiado', 'deudores', 'cobrar', 'cobros', 'me deben'],
+      desc: 'Anota los fiados de tus clientes, cóbrales por WhatsApp con un toque y sabe quién es buen pagador.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 10 clientes · fiados y abonos · cobros por WhatsApp · calificación de pagadores · datos en tu celular' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Clientes ilimitados · copia en la nube · reportes completos · mensajes sin publicidad · hasta 3 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      sinAnual: true,
+      gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular. Con *PRO* quedan en la nube y los recuperas si cambias de celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
+    },
+    despensa: {
+      nombre: 'DL DESPENSA', icono: '🥫', url: WEB + 'DL---Despensa/',
+      claves: ['dl despensa', 'despensa', 'mercado', 'lista del mercado', 'alacena', 'vencimiento'],
+      desc: 'Sabe qué hay en tu casa, qué se va a vencer y arma sola tu lista de mercado para compartir con la familia.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 30 productos · avisos de vencimiento · lista del mercado · últimas 3 compras' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Productos ilimitados · despensa en familia en vivo (la familia se une gratis) · historial y gasto por mes · hasta 5 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      sinAnual: true,
+      gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
     arte: {
       nombre: 'EL ARTE EN TUS MANOS', icono: '🧶', url: 'https://dimelolenin7-ui.github.io/el-arte-en-tus-manos-app/',
@@ -211,7 +264,17 @@
     {
       id: 'renovar', titulo: '🔄 ¿Mi plan se renueva solo? / Cancelar plan', apps: ['*'],
       claves: ['cancelar plan', 'cancelar', 'cancelar suscripcion', 'se renueva', 'renovacion', 'cobro automatico', 'debito automatico', 'vencio mi plan', 'se vencio', 'cuando vence', 'renovar'],
-      respuesta: 'Tranquilo: *no hay cobros automáticos* 🙌. Pagas el plan por el tiempo que elijas y, cuando se vence, pagas de nuevo solo si quieres seguir. No tienes que cancelar nada.\n\nPara renovarlo, es igual que comprarlo:\n\n{planes}',
+      respuesta: 'Así funciona tu plan en {app} 🔄:',
+      porApp: {
+        finanzas: '*DL FINANZAS Completa es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
+        kids: '*DL KIDS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
+        fiados: '*DL FIADOS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
+        despensa: '*DL DESPENSA PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
+        stock: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
+        cuadra: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
+        comanda: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
+        arte: 'Tranquilo: *no hay cobros automáticos* 🙌. Pagas el plan por el tiempo que elijas y, cuando se vence, pagas de nuevo solo si quieres seguir. No tienes que cancelar nada.',
+      },
       mostrarPlanes: true, preguntar: false,
     },
     {
@@ -238,7 +301,10 @@
         cuadra: '*Sí:* si se cae el internet sigue vendiendo. Las ventas se guardan en el celular y se envían solas cuando vuelve la conexión (desde el plan *Pro*).',
         stock: 'En los planes *Gratis* y *Pro* el inventario se guarda en tu celular, así que funciona sin internet. En *Premium* necesitas internet para sincronizar entre celulares.',
         comanda: 'Necesita internet: los pedidos viajan *en vivo* entre meseros, cocina y caja.',
-        finanzas: 'En el plan *Gratis* tus datos están en el celular. Con nube (*Pro* o *Premium*) necesitas internet para sincronizar.',
+        finanzas: 'En el plan *Gratis* tus datos están en el celular. Con *DL FINANZAS Completa* (nube) necesitas internet para sincronizar.',
+        kids: '*Sí:* DL KIDS funciona sin internet, los datos están en el celular.',
+        fiados: '*Sí:* anotas fiados y abonos sin internet. Para enviar cobros por WhatsApp y para la copia en la nube (*PRO*) necesitas conexión.',
+        despensa: '*Sí:* tu despensa funciona sin internet. La despensa en familia (*PRO*) necesita internet para sincronizar.',
         arte: 'Los videos de los cursos necesitan internet.',
       },
       preguntar: false,
@@ -264,12 +330,13 @@
     },
 
     {
-      id: 'metodos_pago', tipo: 'guia', titulo: '💳 Métodos de pago (Colombia)', apps: ['finanzas', 'stock', 'cuadra', 'comanda'],
+      id: 'metodos_pago', tipo: 'guia', titulo: '💳 Métodos de pago', apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa'],
       claves: ['metodos de pago', 'metodo de pago', 'medios de pago', 'como pago', 'como puedo pagar', 'como hago el pago', 'donde pago', 'a donde pago',
         'numero de nequi', 'nequi', 'pagar por nequi', 'pagar con nequi', 'bre b', 'llave', 'llave bre b', 'datos para pagar', 'datos de pago',
-        'consignar', 'consignacion', 'transferir', 'transferencia', 'numero para pagar', 'cuenta para pagar', 'a que cuenta'],
+        'consignar', 'consignacion', 'transferir', 'transferencia', 'numero para pagar', 'cuenta para pagar', 'a que cuenta',
+        'tarjeta', 'tarjeta de credito', 'tarjeta debito', 'pagar con tarjeta', 'pagar en dolares', 'desde otro pais', 'fuera de colombia', 'paypal'],
       respuesta: '💳 *Métodos de pago en Colombia*\n\n📱 *Nequi:* 3218641539\n🔑 *Bre-B (llave):* @NEQUILEN197\n\n*Después de pagar:*\n' +
-        '1. Toma una captura del *comprobante*.\n2. Envíala aquí con el botón 📎 y escribe el *correo de tu cuenta* y el plan que pagaste.\n3. {activar}',
+        '1. Toma una captura del *comprobante*.\n2. Envíala aquí con el botón 📎 y escribe el *correo de tu cuenta* y el plan que pagaste.\n3. {activar}{tarjeta}',
       whatsapp: true, preguntar: false,
     },
 
@@ -314,7 +381,7 @@
       respuesta: 'Para no perder nada al cambiar de celular 💾:',
       porApp: {
         stock: 'Toca *Copia → Descargar copia (.json)* y guárdala. En el celular nuevo abre la app y restaura esa copia (desde el plan *Pro*).\n\n💡 En *Premium* tu inventario está en la nube: solo ingresa con tu cuenta en el celular nuevo.',
-        finanzas: 'Abre el menú *☰ → Descargar respaldo* y guárdalo.\n\n💡 Con *Pro* o *Premium* tus datos están en la nube: solo ingresa con tu cuenta en el celular nuevo.',
+        finanzas: 'Abre el menú *☰ → Descargar respaldo* y guárdalo.\n\n💡 Con *DL FINANZAS Completa* tus datos están en la nube: solo ingresa con tu cuenta en el celular nuevo.',
       },
     },
     {
@@ -471,7 +538,7 @@
     {
       id: 'fin_excel', tipo: 'guia', titulo: '📊 Exportar a Excel', apps: ['finanzas'],
       claves: ['excel', 'exportar', 'descargar mis datos', 'reporte'],
-      respuesta: '📊 Abre el menú *☰ → Exportar a Excel* (desde el plan *Pro*). Ahí mismo puedes *Descargar respaldo*.',
+      respuesta: '📊 Abre el menú *☰ → Exportar a Excel* (incluido en *DL FINANZAS Completa* y durante tus 30 días de prueba). Ahí mismo puedes *Descargar respaldo*.',
     },
     {
       id: 'fin_nombre', tipo: 'guia', titulo: '👤 Cambiar mi nombre', apps: ['finanzas'],
@@ -523,7 +590,7 @@
     mensajeDespedida: '¡Con mucho gusto! 😊 Fue un placer ayudarte. Si necesitas algo más, aquí estoy.\n\n— *{empresa}*',
   };
 
-  var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda'], problemas: PROBLEMAS_DEF };
+  var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa'], problemas: PROBLEMAS_DEF };
   function copiar(o) { return JSON.parse(JSON.stringify(o)); }
 
   // Configuración activa (se reemplaza con la que guardas en la app de administración)
@@ -695,11 +762,14 @@
 
   function detectarPlan(t) {
     if (/(^|\s)(empresarial|empresa)(\s|$)/.test(t)) return 'empresarial';
-    if (/(^|\s)premium(\s|$)/.test(t)) return 'premium';
+    if (/(^|\s)(premium|completa)(\s|$)/.test(t)) return 'premium';
     if (/(^|\s)pro(\s|$)/.test(t.replace(/(dl stock|dl cuadra|dl comanda|stock|cuadra|comanda) pro/g, ''))) return 'pro';
     return null;
   }
-  function aplica(p, k) { return p.apps.indexOf('*') !== -1 || p.apps.indexOf(k) !== -1; }
+  function aplica(p, k) {
+    if (k && APPS[k] && APPS[k].omitir && APPS[k].omitir.indexOf(p.id) !== -1) return false; // p. ej. apps sin cuentas
+    return p.apps.indexOf('*') !== -1 || p.apps.indexOf(k) !== -1;
+  }
   function detectarProblema(t, k) {
     var mejor = null, mp = 0;
     PROBLEMAS.forEach(function (p) { if (k && !aplica(p, k)) return; var s = puntos(t, p.claves); if (s > mp) { mp = s; mejor = p; } });
@@ -707,9 +777,15 @@
   }
   function problemaPorId(id) { return PROBLEMAS.filter(function (p) { return p.id === id; })[0]; }
 
+  // ¿Se puede pagar ese plan con tarjeta? (tarjetaPlan limita a un plan, p. ej. solo Premium)
+  function conTarjeta(a, plan) { return !!a.tarjeta && (!a.tarjetaPlan || !plan || a.tarjetaPlan === plan.id); }
+  function hayLanzamiento(a) { return (a.planes || []).some(function (p) { return p.antes; }); }
+
   function textoPlanes(a, corto) {
     return a.planes.map(function (p) {
-      var precio = p.p ? '*' + dinero(p.p) + '*/mes' + (p.antes ? ' (antes ' + dinero(p.antes) + ')' : '') : '*$0*';
+      var precio = !p.p ? '*$0*'
+        : p.unico ? '*' + dinero(p.p) + '* una sola vez' + (p.usd ? ' · *US$ ' + p.usd + '* con tarjeta' : '')
+        : '*' + dinero(p.p) + '*/mes' + (p.antes ? ' (antes ' + dinero(p.antes) + ')' : '') + (p.usd ? ' · *US$ ' + p.usd + '*/mes con tarjeta' : '');
       return '• *' + p.n + '* — ' + precio + (corto ? '' : '\n   ' + p.inc);
     }).join(corto ? '\n' : '\n\n');
   }
@@ -904,25 +980,31 @@
     if (plan && plan.p) {
       var cuanto = anual && !a.sinAnual ? ' (anual)' : meses > 1 ? ' por ' + meses + ' meses' : '';
       nota('Quiere el plan ' + plan.n.replace(/[^\wÁÉÍÓÚáéíóúñ ]/g, '').trim() + ' de ' + a.nombre + cuanto);
-      var precio = anual && !a.sinAnual
+      var precio = plan.unico
+        ? '*' + dinero(plan.p) + '* una sola vez, *para siempre*' + (plan.usd ? ' (o *US$ ' + plan.usd + '* con tarjeta)' : '')
+        : anual && !a.sinAnual
         ? '*' + dinero(plan.p * 12) + '* por 14 meses (pagas 12, te regalamos 2)'
         : meses > 1
           ? '*' + dinero(plan.p * meses) + '* por ' + meses + ' meses (' + dinero(plan.p) + '/mes, 50% de lanzamiento)'
           : '*' + dinero(plan.p) + '*/mes' + (plan.antes ? ' (antes ' + dinero(plan.antes) + ', 50% de lanzamiento)' : '');
       return r('¡Excelente elección! 🎉\n\n*Plan ' + plan.n + ' de ' + a.nombre + '*\n' + precio + '\n✅ ' + plan.inc +
-        '\n\n*Así lo activas:*\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar,
+        '\n\n*En Colombia (Nequi o Bre-B):*\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar +
+        (conTarjeta(a, plan) ? '\n\n' + a.tarjeta : ''),
         [CH.pedido, CH.comprobante, { t: '📋 Ver todos los planes', a: 'planes_todos' }, CH.otra]);
     }
     nota('Preguntó por los planes de ' + a.nombre);
-    return r('*Planes de ' + a.nombre + '* 🚀 50% de descuento de lanzamiento\n\n' + textoPlanes(a) +
-      (a.sinAnual ? '' : '\n\n📅 Pago anual: *14 meses por el precio de 12*.') + '\n\n¿Cuál te interesa?',
+    return r('*Planes de ' + a.nombre + '*' + (hayLanzamiento(a) ? ' 🚀 50% de descuento de lanzamiento' : '') + '\n\n' +
+      (a.prueba ? a.prueba + '\n\n' : '') + textoPlanes(a) +
+      (a.sinAnual ? '' : '\n\n📅 Pago anual: *14 meses por el precio de 12*.') +
+      (a.tarjeta ? '\n\n' + a.tarjeta : '') + '\n\n¿Cuál te interesa?',
       a.planes.filter(function (p) { return p.p; }).map(function (p) { return { t: 'Quiero ' + p.n, a: 'plan:' + p.id }; }).concat([CH.otra]));
   }
 
   function comoActivar() {
     if (!st.app) return pedirApp('activar', '¿En cuál app quieres activar tu plan?');
     var a = APPS[st.app];
-    return r('*Cómo activar tu plan en ' + a.nombre + '* 🔑\n\n1. Elige tu plan y toca *📲 Pedir este plan*.\n2. ' + a.pago + '\n3. ' + a.activar,
+    return r('*Cómo activar tu plan en ' + a.nombre + '* 🔑\n\n*En Colombia (Nequi o Bre-B):*\n1. Elige tu plan y toca *📲 Pedir este plan*.\n2. ' + a.pago + '\n3. ' + a.activar +
+      (a.tarjeta ? '\n\n' + a.tarjeta : ''),
       [CH.planes, CH.comprobante, CH.otra]);
   }
 
@@ -932,6 +1014,7 @@
     nota('Tiene problemas para acceder a un plan o comprarlo');
     var a = APPS[st.app];
     var chips = [{ t: '🛒 Quiero comprar un plan', a: 'planes' }, { t: '🧾 Ya pagué y no tengo mi plan', a: 'pagado' }];
+    if (a.tarjeta) chips.splice(2, 0, { t: '💳 Pagué con tarjeta y no se activó', a: 'pago_tarjeta' });
     if (problemaPorId('metodos_pago') && aplica(problemaPorId('metodos_pago'), st.app)) chips.splice(1, 0, { t: '💳 ¿Cómo pago?', a: 'prob:metodos_pago' });
     if (!a.sinCodigo) chips.push({ t: '❌ Mi código no funciona', a: 'codigo_malo' });
     chips.push(CH.otra);
@@ -944,6 +1027,20 @@
     pedirAsesor(st);
     return r('¡Gracias por tu pago! 🙌\n\n1. Envía aquí la *foto del comprobante* con el botón 📎 (abajo, junto a donde escribes).\n2. Escribe el *correo* de tu cuenta' +
       (a ? ' de ' + a.nombre : '') + '.\n\nUn asesor lo verifica y te responde *aquí mismo*. ' + (a ? a.activar : ''), [{ t: '📎 Adjuntar comprobante', a: 'adjuntar' }]);
+  }
+
+  function pagoTarjeta() {
+    var a = st.app ? APPS[st.app] : null;
+    nota('Pagó con tarjeta y dice que no se activó');
+    st.modo = 'confirmar'; st.problema = { id: 'pago_tarjeta', titulo: 'Pago con tarjeta no activado' }; st.alternativa = true;
+    var unico = a && a.planes.some(function (p) { return p.unico; });
+    return r('Tranquilo, tu pago no se pierde 💳. Con tarjeta el plan se activa *solo* en 1 o 2 minutos. Revisa esto:\n\n' +
+      '1. *Cierra y vuelve a abrir* ' + (a ? a.nombre : 'la app') + '.\n' +
+      (st.app === 'finanzas' ? '2. Verifica que entraste con el *mismo correo* que usaste al pagar.\n'
+        : unico ? '2. Ábrela en el *mismo celular* desde el que pagaste: ahí se activa sola.\n'
+        : '2. Verifica que estás en la *misma cuenta de dueño* desde la que tocaste *Pagar con tarjeta*.\n') +
+      '3. Ten internet.\n\n¿Ya te aparece activo?',
+      [{ t: '✅ Sí, ya quedó', a: 'si' }, { t: '❌ No, sigue igual', a: 'no' }]);
   }
 
   function codigoMalo() {
@@ -996,6 +1093,7 @@
       .replace(/\{empresa\}/g, EMPRESA)
       .replace(/\{activar\}/g, a.activar || '')
       .replace(/\{pago\}/g, a.pago || '')
+      .replace(/\{tarjeta\}/g, a.tarjeta ? '\n\n' + a.tarjeta : '')
       .replace(/\{consejo_ingreso\}/g, a.login ? '\n\n💡 ' + a.login : '')
       .replace(/\{consejo_datos\}/g, a.gratisLocal ? '\n\n💡 ' + a.gratisLocal : '')
       .replace(/\{planes_detalle\}/g, a.planes && a.planes.length ? textoPlanes(a, false) : '')
@@ -1033,7 +1131,7 @@
   function infoApp(k) {
     st.app = k; var a = APPS[k];
     nota('Pidió información de ' + a.nombre);
-    return r(a.icono + ' *' + a.nombre + '*\n\n' + a.desc + '\n\nPuedes *probarla gratis* y activar un plan cuando quieras más funciones.',
+    return r(a.icono + ' *' + a.nombre + '*\n\n' + a.desc + '\n\n' + (a.prueba || 'Puedes *probarla gratis* y activar un plan cuando quieras más funciones.'),
       [{ t: '🚀 Probar gratis', a: 'abrir:' + a.url }, CH.planes, { t: '🙋 Tengo más preguntas', a: 'menu' }]);
   }
 
@@ -1079,6 +1177,10 @@
     var meses = detectarMeses(t);
     if (meses && st.app && !/cancel|renov|vence|vencio|reembols|devol|pague|pago realizado|comprobante|transferi|consigne/.test(t)) return verPlanes(planId, anual || meses === 12, meses);
 
+    if (/tarjeta|dodo/.test(t) && /(pague|pagado|pago|cobraron|cobro|descontaron|no se activo|no me activo)/.test(t) && !/como (pago|puedo pagar)|quiero pagar|puedo pagar/.test(t)) {
+      if (!st.app) return pedirApp('pago_tarjeta', '¿En cuál app pagaste con tarjeta?');
+      if (APPS[st.app].tarjeta) return pagoTarjeta();
+    }
     if (/(ya )?(realice|hice|pague|envie|transferi|consigne) (mi |el )?pago|ya pague|comprobante/.test(t)) return pagado();
     if (/problemas? para acceder a un plan|problema con (el|mi) plan|codigo no (sirve|funciona)|no me (llego|ha llegado) el codigo/.test(t)) return problemaPlan();
     if (/codigo/.test(t) && /(no (sirve|funciona|deja|acepta)|invalido|incorrecto)/.test(t)) { if (!st.app) return pedirApp('codigo_malo'); return codigoMalo(); }
@@ -1179,6 +1281,7 @@
     if (a === 'problema_plan') return problemaPlan();
     if (a === 'pagado') return pagado();
     if (a === 'codigo_malo') return codigoMalo();
+    if (a === 'pago_tarjeta') return pagoTarjeta();
     if (a === 'asesor') {
       if (st.pidioAsesor) return aAsesor('Pidió hablar con un asesor');
       st.pidioAsesor = true;
@@ -1211,6 +1314,7 @@
       if (sig === 'todo') return todo();
       if (sig === 'problema_plan') return problemaPlan();
       if (sig === 'codigo_malo') return codigoMalo();
+      if (sig === 'pago_tarjeta') return APPS[st.app].tarjeta ? pagoTarjeta() : pagado();
       if (sig === 'problema_pendiente' && st.pendiente) { var pp = problemaPorId(st.pendiente); st.pendiente = null; if (aplica(pp, st.app)) return resolver(pp); }
       return soporte();
     }

@@ -694,7 +694,7 @@
   /* ---------------- APPS Y PLANES ---------------- */
   function vistaApps() {
     var h = '<h2>📱 Apps y planes</h2><p class="ayuda">Lo que el asistente dice de cada app: descripción, precios y cómo se paga y activa el plan. ' +
-      'Los precios son mensuales, en pesos y sin puntos.</p>';
+      'Los precios van en pesos y sin puntos. Marca <b>Pago único</b> si el plan se paga una sola vez (para siempre); si no, es mensual. <b>US$ tarjeta</b> es el precio con tarjeta (déjalo vacío si ese plan no se paga con tarjeta).</p>';
     Object.keys(draft.apps).forEach(function (k) {
       var a = draft.apps[k], enMenu = draft.orden_apps.indexOf(k) !== -1;
       h += '<details class="app" data-k="' + k + '"><summary>' + esc(a.icono + ' ' + a.nombre) + '</summary><div class="cuerpo">' +
@@ -705,6 +705,8 @@
         campo('Palabras con las que el cliente nombra esta app (separadas por coma)', '<input type="text" data-f="claves" data-lista="1" value="' + esc((a.claves || []).join(', ')) + '">') +
         campo('Cómo se paga', '<textarea data-f="pago" style="min-height:70px">' + esc(a.pago) + '</textarea>') +
         campo('Cómo se activa el plan después de pagar', '<textarea data-f="activar" style="min-height:80px">' + esc(a.activar) + '</textarea>') +
+        campo('Pago con tarjeta (cualquier país) <code>{tarjeta}</code> — opcional', '<textarea data-f="tarjeta" style="min-height:80px">' + esc(a.tarjeta || '') + '</textarea>') +
+        campo('Prueba o regalo al empezar — opcional', '<textarea data-f="prueba" style="min-height:60px">' + esc(a.prueba || '') + '</textarea>') +
         campo('Consejo de ingreso <code>{consejo_ingreso}</code> — opcional', '<textarea data-f="login" style="min-height:70px">' + esc(a.login || '') + '</textarea>') +
         campo('Consejo de datos <code>{consejo_datos}</code> — opcional', '<textarea data-f="gratisLocal" style="min-height:70px">' + esc(a.gratisLocal || '') + '</textarea>') +
         interruptor('m_' + k, 'Mostrar en el menú de apps', 'En la lista de apps de la página web y del soporte.', enMenu, 'menu') +
@@ -715,6 +717,8 @@
           return '<div class="plan" data-j="' + j + '"><div class="fila"><input type="text" data-p="n" value="' + esc(p.n) + '" placeholder="Nombre" style="flex:1.3">' +
             '<input type="number" data-p="p" value="' + (p.p || 0) + '" placeholder="Precio" inputmode="numeric" style="flex:1">' +
             '<input type="number" data-p="antes" value="' + (p.antes || '') + '" placeholder="Antes" inputmode="numeric" style="flex:1"></div>' +
+            '<div class="fila" style="margin-top:7px;align-items:center"><label style="display:flex;gap:6px;align-items:center;margin:0;flex:1;font-weight:600"><input type="checkbox" data-p="unico"' + (p.unico ? ' checked' : '') + ' style="width:auto">Pago único</label>' +
+            '<input type="number" data-p="usd" value="' + (p.usd || '') + '" placeholder="US$ tarjeta" inputmode="decimal" style="flex:1"></div>' +
             '<div class="fila" style="margin-top:7px"><input type="text" data-p="inc" value="' + esc(p.inc) + '" placeholder="Qué incluye" style="flex:1">' +
             '<button class="btn rojo peq" data-a="quitarPlan" data-k="' + k + '" data-j="' + j + '">✕</button></div></div>';
         }).join('') + '</div><button class="btn peq" data-a="agregarPlan" data-k="' + k + '">＋ Agregar plan</button>' +
@@ -909,7 +913,9 @@
     v.querySelectorAll('.plan [data-p]').forEach(function (inp) {
       inp.addEventListener('input', function () {
         var k = inp.closest('details').dataset.k, j = Number(inp.closest('.plan').dataset.j), p = draft.apps[k].planes[j], f = inp.dataset.p;
-        if (f === 'p' || f === 'antes') { var n = Math.round(Number(inp.value) || 0); if (f === 'antes' && !n) delete p.antes; else p[f] = n; }
+        if (f === 'unico') { if (inp.checked) p.unico = true; else delete p.unico; }
+        else if (f === 'usd') { var u = Number(inp.value) || 0; if (u) p.usd = u; else delete p.usd; }
+        else if (f === 'p' || f === 'antes') { var n = Math.round(Number(inp.value) || 0); if (f === 'antes' && !n) delete p.antes; else p[f] = n; }
         else p[f] = inp.value;
         if (f === 'n') p.id = norm(inp.value).split(' ')[0] || ('plan' + j);
         marcar();
