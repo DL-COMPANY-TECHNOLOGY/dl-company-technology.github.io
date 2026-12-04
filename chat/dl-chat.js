@@ -10,7 +10,7 @@
  *   <script>window.DL_CHAT_APP='stock';</script>
  *   <script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
  *
- * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, arte
+ * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, arte
  * Respuestas, precios y planes se editan en la app de administración:
  *   https://dl-company-technology.github.io/chat/admin/
  * (lo de este archivo es solo la configuración de respaldo si no hay internet).
@@ -144,6 +144,21 @@
       gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular.',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
+    catalogo: {
+      nombre: 'DL CATÁLOGO', icono: '🛍️', url: WEB + 'DL-Catalogo/',
+      claves: ['dl catalogo', 'dl catálogo', 'catalogo', 'catálogo', 'menu', 'menú', 'pedidos por whatsapp', 'tienda en linea'],
+      desc: 'Tu catálogo en un enlace: tus clientes arman su pedido y te llega organizado por WhatsApp. También sirve como menú para restaurantes.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 15 productos con foto · tu enlace · pedidos ilimitados por WhatsApp · lleva el anuncio de DL CATÁLOGO' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Hasta 400 productos · catálogo sin anuncio · aviso destacado · productos destacados · hasta 3 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre* en tu catálogo.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* son *US$ 7* una sola vez. Escríbenos aquí y te enviamos el enlace de pago.',
+      sinAnual: true,
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador'], // no usa cuentas: entra con su enlace y clave
+    },
+
     arte: {
       nombre: 'EL ARTE EN TUS MANOS', icono: '🧶', url: 'https://dimelolenin7-ui.github.io/el-arte-en-tus-manos-app/',
       claves: ['el arte en tus manos', 'arte en tus manos', 'amigurumi', 'amigurumis', 'curso', 'cursos', 'academia'],
