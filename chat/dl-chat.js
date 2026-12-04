@@ -157,15 +157,21 @@
       tarjeta: '🌎 *Con tarjeta (cualquier país):* son *US$ 7* una sola vez. Escríbenos aquí y te enviamos el enlace de pago.',
       sinAnual: true,
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador'], // no usa cuentas: entra con su enlace y clave
-    },    base: {
+    },
+    base: {
       nombre: 'DL BASE PRO', icono: '💵', url: WEB + 'dl-base-pro/',
       claves: ['dl base pro', 'base pro', 'base de la caja', 'contar base', 'contar la base', 'cuadrar base'],
       desc: 'Cuenta la base de tu caja: eliges la base, cuentas billetes y monedas y sabes al instante si cuadra, cuánto falta o cuánto sobra.',
       planes: [
-        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Todas las funciones · sin límites · sin cuenta ni correo · 100% gratis' },
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Conteo de billetes y monedas · cualquier base · cuadre al instante · últimos 3 conteos' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Historial completo · faltantes y sobrantes del mes · historial a Excel · resumen sin publicidad · hasta 3 celulares · para siempre' },
       ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
-      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador', 'metodos_pago'], // app gratis sin cuentas
+      gratisLocal: 'Los conteos se guardan solo en ese celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
 
 

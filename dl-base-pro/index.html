@@ -123,6 +123,52 @@ footer a{color:var(--teal);font-weight:600}
 .aria span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}
 .aria svg{width:26px;height:26px}
 .dock .right{display:flex;align-items:center;gap:10px}
+/* plan PRO, hojas y panel */
+.planbox{padding:14px 16px;margin-top:22px;border:1.5px solid var(--heroLine)}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ptop b{display:block;font-size:16px}.ptop small{color:var(--mute);font-size:13px}
+.btn.sm{min-height:40px;font-size:14px;border-radius:12px;padding:0 12px;white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,#f3d27a,#c99a2e);border:0;color:#1c1a14;font-weight:700}
+.btn.wa{background:#1fa855;border:0;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.card{background:linear-gradient(135deg,#60a5fa,#8b5cf6);border:0;color:#fff;font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+.mgrid div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.mgrid b{display:block;font-size:18px}.mgrid small{color:var(--mute);font-size:12px}
+.lock{position:relative;margin-top:2px}.lock .blur{filter:blur(4px);opacity:.55;pointer-events:none}
+.lmsg{position:absolute;inset:12px 0 0;display:grid;place-items:center;text-align:center;font-size:14px;padding:0 10px}
+.ph{color:var(--mute);margin:0 0 12px;font-size:14.5px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:12px;font-size:13px}
+.plan.pro{border:2px solid var(--gold);background:var(--soft)}
+.plan h5{margin:0;font-size:15px}.plan .pr{font-size:22px;font-weight:800;margin:4px 0}
+.plan .pr small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}.plan .pr small.alt{color:var(--gold);font-weight:600}
+.plan ul{margin:6px 0 0;padding:0;list-style:none}.plan li{margin:4px 0}
+.fl{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
+.in{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.frow{display:flex;gap:8px}.frow .in{flex:1}
+.okbox{background:var(--okbg);color:var(--ok);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.pend{background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.sheet>div{max-height:92vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0b1a33;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.adm{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.admhead{background:linear-gradient(120deg,#0b1a33,#12305a);color:#fff;padding:12px 14px 4px}
+.admhead .top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:620px;margin:0 auto}
+.admhead .hbtn{color:#e3b341}
+.admhead .chips{max-width:620px;margin:8px auto 6px}.admhead .chip{min-height:38px;background:rgba(255,255,255,.1);border-color:transparent;color:#fff}.admhead .chip.on{background:#e3b341;color:#0b1a33}
+.admbody{flex:1;overflow:auto;padding:14px;max-width:620px;width:100%;margin:0 auto}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.acard h3{margin:0 0 8px;font-size:16px}
+.admbody .btn{width:100%}.admbody .cbtns .btn,.admbody .nrow .btn,.admbody .frow .btn{width:auto}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.kpi b{display:block;font-size:22px}.kpi small{color:var(--mute);font-size:12px}
+.kpi.g b{color:var(--ok)}.kpi.o b{color:#d97706}.kpi.r b{color:var(--bad)}
+.crow{padding:10px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:3px}.crow:first-child{border-top:0}
+.crow small{color:var(--mute);font-size:12.5px}
+.cbtns,.nrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.nrow b{flex:1;letter-spacing:1px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:8px;background:var(--soft);margin-right:4px}
+.tag.g{background:var(--okbg);color:var(--ok)}.tag.o{background:#fef3c7;color:#b45309}.tag.r{background:var(--badbg);color:var(--bad)}
+.vt{width:100%;border-collapse:collapse;font-size:13px}.vt th,.vt td{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -150,6 +196,7 @@ footer a{color:var(--teal);font-weight:600}
   <div class="brand"><b>DL BASE PRO</b><small>Cuenta la base de tu caja</small></div>
   <button class="hbtn hidden" id="instBtn" aria-label="Descargar la app en tu celular" title="Descargar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button>
   <button class="hbtn" id="modoBtn" aria-label="Cambiar a modo noche" title="Modo noche"></button>
+  <button class="hbtn" id="planBtn" aria-label="Ver planes" title="Planes">👑</button>
   <button class="hbtn" id="guideBtn" aria-label="Ver guía" title="Ver guía">?</button>
 </div></header>
 
@@ -191,11 +238,13 @@ footer a{color:var(--teal);font-weight:600}
   </div>
   <a class="btn" id="shareBtn" style="color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:10px;text-decoration:none" target="_blank" rel="noopener">Enviar resumen por WhatsApp</a>
 
+  <section class="box planbox" id="gPlan"></section>
+
   <h2>ÚLTIMOS CONTEOS</h2>
   <section class="box"><ul class="hist" id="hist"></ul></section>
 
   <footer>
-    <div class="marca"><img src="../assets/dl-company.png" alt="Logo de DL COMPANY -TECHNOLOGY-" width="84" height="84" loading="lazy"><div><h3>DL COMPANY -TECHNOLOGY-</h3><small>Desarrolladores de DL BASE PRO</small></div></div>
+    <div class="marca"><img id="dlfLogo" src="../assets/dl-company.png" alt="Logo de DL COMPANY -TECHNOLOGY-" width="84" height="84" loading="lazy"><div><h3>DL COMPANY -TECHNOLOGY-</h3><small>Desarrolladores de DL BASE PRO</small></div></div>
     <p>DL BASE PRO es una herramienta de DL COMPANY -TECHNOLOGY-, empresa fundada por Lenin Alexander Benjumea Niño. Nació de un problema real de inventario en una bodega y supermercado mayorista, y hoy crea apps sencillas para que los negocios controlen su dinero y su operación desde el celular.</p>
     <p><b style="color:var(--ink)">Visión:</b> que cada negocio, por pequeño que sea, tenga tecnología propia para trabajar con orden.</p>
     <p><b style="color:var(--ink)">Qué hace esta app:</b> eliges la base de tu caja, cuentas billete por billete y moneda por moneda, y te dice al instante si cuadra, cuánto falta o cuánto sobra.</p>
@@ -215,6 +264,14 @@ footer a{color:var(--teal);font-weight:600}
   <ol id="instPasos"></ol>
   <button class="btn main" id="instCerrar">Entendido</button>
 </div></div>
+
+<div class="sheet" id="pSheet" role="dialog" aria-modal="true"><div id="pBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<section class="adm" id="adm" aria-label="Panel de administrador">
+  <div class="admhead"><div class="top"><button class="hbtn" id="admClose" type="button" aria-label="Cerrar panel">✕</button><b>🛠️ Panel DL COMPANY · DL BASE PRO</b><button class="btn sm hidden" id="admSalir" type="button" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Salir</button></div>
+  <div class="chips" id="admTabs"><button class="chip" data-av="resumen">📊 Resumen</button><button class="chip" data-av="codigos">🎟️ Códigos</button><button class="chip" data-av="visitas">📈 Visitas</button></div></div>
+  <div class="admbody" id="admBody"></div>
+</section>
 
 <div class="veil" id="veil"><div class="hole" id="hole"></div>
   <div class="tip" id="tip"><button class="tvoz" id="tVoz" type="button" aria-label="Silenciar la guía">🔊</button><b id="tTitle"></b><p id="tText"></p>
@@ -276,6 +333,7 @@ function render(){
   if(document.activeElement!==$('note'))$('note').value=st.note;
   $('shareBtn').href='https://wa.me/?text='+encodeURIComponent(summary());
   $('hist').innerHTML=hist.length?hist.map(h=>{const el=document.createElement('span');el.textContent=h.note||'';return`<li><span>${h.date}<br><small style="color:var(--mute)">Base ${fmt(h.base)}${h.note?' · '+el.innerHTML:''}</small></span><em>${fmt(h.count)}<br><small style="color:${h.diff===0?'var(--ok)':h.diff<0?'var(--bad)':'var(--teal)'}">${h.diff===0?'Cuadró':h.diff<0?'Faltó '+fmt(-h.diff):'Sobró '+fmt(h.diff)}</small></em></li>`}).join(''):'<li class="empty">Aún no hay conteos guardados.</li>';
+  $('gPlan').innerHTML=planHTML();
   store('dlbase_state',st);
 }
 
@@ -285,6 +343,7 @@ function summary(){
   t+=d===0?'Resultado: CUADRA ✓':d<0?`Resultado: FALTAN ${fmt(-d)}`:`Resultado: SOBRAN ${fmt(d)}`;
   if(st.mode==='count'){const lines=[...BILLS.map(v=>['b',v,'Billete']),...COINS.map(v=>['c',v,'Moneda'])].filter(([g,v])=>st[g][v]).map(([g,v,n])=>`${n} ${fmt(v)} x ${st[g][v]} = ${fmt(v*st[g][v])}`);if(lines.length)t+='\n\n'+lines.join('\n');}
   if(st.note)t+='\n\nNota: '+st.note;
+  if(!esPro())t+='\n\n_Contado con DL BASE PRO_ '+URL_APP;
   return t;
 }
 
@@ -302,7 +361,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='note'){st.note=t.value;render()}
 });
 $('clearBtn').onclick=()=>{const b=$('clearBtn');if(b.dataset.c){st.b={};st.c={};st.total=0;st.note='';b.textContent='Limpiar conteo';delete b.dataset.c;render()}else{b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{b.textContent='Limpiar conteo';delete b.dataset.c},3000)}};
-$('saveBtn').onclick=()=>{const c=counted();if(!c)return;const d=new Date();hist.unshift({date:d.toLocaleDateString('es-CO',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),base:st.base,count:c,diff:c-st.base,note:st.note});hist=hist.slice(0,15);store('dlbase_hist',hist);const b=$('saveBtn');b.textContent='✓ Guardado';setTimeout(()=>b.textContent='Guardar conteo',1500);render()};
+$('saveBtn').onclick=()=>{const c=counted();if(!c)return;const d=new Date();hist.unshift({ts:Date.now(),date:d.toLocaleDateString('es-CO',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}),base:st.base,count:c,diff:c-st.base,note:st.note});const lleno=!esPro()&&hist.length>CFG.GRATIS.hist;hist=hist.slice(0,esPro()?1000:CFG.GRATIS.hist);store('dlbase_hist',hist);visita('activos',true);if(lleno)setTimeout(()=>toast('Plan Gratis: guardas los últimos '+CFG.GRATIS.hist+' conteos. Con 👑 PRO guardas todo.'),1600);const b=$('saveBtn');b.textContent='✓ Guardado';setTimeout(()=>b.textContent='Guardar conteo',1500);render()};
 
 /* guía para usuarios nuevos: lee cada paso en voz alta y avanza sola */
 const STEPS=[
@@ -312,10 +371,12 @@ const STEPS=[
  ['gTabs','Cómo quieres contar','Cuenta billete por billete y moneda por moneda, o escribe el total si ya lo sabes.'],
  ['gBills','Suma con más y menos','Toca más por cada billete o escribe la cantidad directamente en el cuadro. Abajo están las monedas.'],
  ['gActs','Guarda y comparte','Guarda el conteo en el historial o envía el resumen por WhatsApp al dueño.'],
+ ['gPlan','Plan gratis y PRO','Gratis cuentas todos los días y guardas tus últimos tres conteos. Con PRO, de pago único, guardas todo el historial, ves cuánto faltó y sobró en el mes y lo descargas en Excel.'],
  ['ariaBtn','¿Tienes dudas?','Toca el botón de ARIA, nuestra asistente: te responde al instante cualquier pregunta sobre la app.'],
  ['instBtn','Descarga la app','Toca esta flecha para instalar DL BASE PRO en tu celular y tenerla siempre a la mano.'],
  ['modoBtn','Modo noche','Con este botón cambias entre el tema claro y el modo noche.'],
- ['guideBtn','Vuelve a ver la guía','Toca el botón de ayuda de arriba cuando quieras repasarla. DL BASE PRO es gratis. ¡Listo para contar!']];
+ ['guideBtn','Vuelve a ver la guía','Toca el botón de ayuda de arriba cuando quieras repasarla.'],
+ ['planBtn','Pásate a PRO','Con la corona ves los planes: veinte mil pesos en Colombia por Nequi o llave Bre-B, o siete dólares con tarjeta desde otros países, una sola vez. ¡Listo para contar!']];
 const GV={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,on:load('dlbase_voz',true),voz:null,tok:0,t:null,bloq:false};
 function elegirVoz(){if(!GV.ok)return;const L=speechSynthesis.getVoices()||[];for(const p of['es-co','es-us','es-419','es-mx','es-es','es']){const v=L.find(x=>(x.lang||'').replace('_','-').toLowerCase().startsWith(p));if(v){GV.voz=v;return}}}
 if(GV.ok){elegirVoz();try{speechSynthesis.addEventListener('voiceschanged',elegirVoz)}catch(e){}}
@@ -394,8 +455,282 @@ $('instCerrar').onclick=()=>$('instSheet').classList.remove('show');
 $('instSheet').onclick=e=>{if(e.target.id==='instSheet')$('instSheet').classList.remove('show')};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+/* ===== PLAN PRO (pago único) · Nequi / Bre-B en Colombia y tarjeta (Dodo) en el resto ===== */
+const CFG={SUPABASE_URL:'https://bezuvyjchyyloatnwrad.supabase.co',SUPABASE_KEY:'sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7',WHATSAPP:'573218641539',
+  PRECIO_PRO:20000,   // Colombia (pesos, pago único)
+  PRECIO_USD:7,       // Resto de Latinoamérica (dólares, pago único)
+  // Enlace de pago de Dodo Payments para "DL BASE PRO". Si está vacío, el botón abre WhatsApp.
+  DODO_LINK:'',
+  GRATIS:{hist:3},MAX_CEL:3};
+const APP='DL BASE PRO',URL_APP='https://dl-company-technology.github.io/dl-base-pro/';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pesos=n=>Number(n||0).toLocaleString('es-CO');
+const EN_CO=(()=>{try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return tz==='America/Bogota'||/-CO$/i.test(navigator.language||'')}catch(e){return true}})();
+const PAISES=[['',[['🇨🇴','Colombia'],['🇺🇸','Estados Unidos']]],['Centroamérica',[['🇬🇹','Guatemala'],['🇧🇿','Belice'],['🇸🇻','El Salvador'],['🇭🇳','Honduras'],['🇳🇮','Nicaragua'],['🇨🇷','Costa Rica'],['🇵🇦','Panamá']]],['Norteamérica y Caribe',[['🇲🇽','México'],['🇩🇴','República Dominicana'],['🇵🇷','Puerto Rico']]],['Suramérica',[['🇻🇪','Venezuela'],['🇪🇨','Ecuador'],['🇵🇪','Perú'],['🇧🇴','Bolivia'],['🇨🇱','Chile'],['🇦🇷','Argentina'],['🇵🇾','Paraguay'],['🇺🇾','Uruguay']]],['Otro',[['🌎','Otro país']]]];
+const paisGuardado=()=>load('dlbase_pais',EN_CO?'Colombia':'Otro país');
+const waLink=m=>'https://wa.me/'+CFG.WHATSAPP+'?text='+encodeURIComponent(m);
+let PRO=load('dlbase_pro',null);
+const esPro=()=>!!PRO;
+const DEV=(()=>{let d=load('dlbase_dev','');if(!d||d.length<8){const a=new Uint8Array(12);crypto.getRandomValues(a);d=Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');store('dlbase_dev',d)}return d})();
+function guardarPro(p){PRO=p;store('dlbase_pro',p);render()}
+function toast(m){let t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2800)}
+async function rpc(fn,args,token){
+  const r=await fetch(CFG.SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY},token?{Authorization:'Bearer '+token}:{}),body:JSON.stringify(args)});
+  const t=await r.text();let j=null;try{j=JSON.parse(t)}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Error '+r.status));
+  return j;
+}
+/* hoja genérica */
+let alCerrar=null;
+function abrirHoja(html,montar,cerrar){$('pBody').innerHTML=html;$('pSheet').classList.add('show');alCerrar=cerrar||null;if(montar)montar($('pBody'))}
+function cerrarHoja(){$('pSheet').classList.remove('show');const f=alCerrar;alCerrar=null;if(f)f()}
+$('pSheet').onclick=e=>{if(e.target.id==='pSheet')cerrarHoja()};
+function avisar(t,m){return new Promise(ok=>abrirHoja(`<h3>${t}</h3><p class="ph">${m}</p><button class="btn main" data-x>Entendido</button>`,b=>{b.querySelector('[data-x]').onclick=()=>{cerrarHoja();ok()}}))}
+function confirmar(t,m,si){return new Promise(ok=>abrirHoja(`<h3>${t}</h3><p class="ph">${m}</p><div class="acts"><button class="btn" data-n>Cancelar</button><button class="btn main" data-y>${si||'Sí'}</button></div>`,b=>{b.querySelector('[data-n]').onclick=()=>{cerrarHoja();ok(false)};b.querySelector('[data-y]').onclick=()=>{cerrarHoja();ok(true)}}))}
+function pedirPro(m){abrirHoja(`<h3>👑 Función PRO</h3><p class="ph">${m}</p><div class="acts"><button class="btn" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,b=>{b.querySelector('[data-n]').onclick=cerrarHoja;b.querySelector('[data-y]').onclick=()=>{cerrarHoja();setTimeout(abrirPlanes,150)}})}
+function abrirPlanes(){
+  visita('intento');
+  const precio=EN_CO?`$${pesos(CFG.PRECIO_PRO)}<small>pago único · COP</small><small class="alt">🌎 Otros países: US$${CFG.PRECIO_USD}</small>`:`US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small class="alt">🇨🇴 Colombia: $${pesos(CFG.PRECIO_PRO)} COP</small>`;
+  const opt=x=>`<option value="${x[1]}" ${x[1]===paisGuardado()?'selected':''}>${x[0]} ${x[1]}${x[1]==='Colombia'?' (pago en pesos)':''}</option>`;
+  abrirHoja(`<h3>👑 Planes de DL BASE PRO</h3><p class="ph">Cuenta gratis todos los días. Pásate a PRO con un <b>pago único</b>, sin mensualidades.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>💵 Conteo de billetes y monedas</li><li>🎯 Cualquier base</li><li>✅ Cuadre al instante</li><li>🧾 Últimos ${CFG.GRATIS.hist} conteos</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${precio}</div><ul><li>♾️ Historial completo</li><li>📊 Faltantes y sobrantes del mes</li><li>📥 Historial a Excel</li><li>📤 Resumen sin publicidad</li><li>📱 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
+    </div>
+    ${PRO&&PRO.dueno?`<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>`:PRO?`<div class="okbox">✅ PRO activo en este celular · Código <b>${esc(PRO.codigo)}</b></div>`:`
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g=>g[0]?`<optgroup label="${g[0]}">${g[1].map(opt).join('')}</optgroup>`:g[1].map(opt).join('')).join('')}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
+    <label class="fl" for="codIn">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="frow"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none;width:auto">Activar</button></div>`}
+    <p class="ph" style="font-size:12px;margin-top:12px">Consulta la <a href="../legal.html#reembolsos" target="_blank" rel="noopener" style="color:var(--teal)">política de reembolsos</a>.</p>
+    <button class="btn" style="margin-top:8px" data-x>Cerrar</button>`,b=>{
+      b.querySelector('[data-x]').onclick=cerrarHoja;
+      const sel=b.querySelector('#paisPago');
+      if(sel){sel.onchange=()=>{store('dlbase_pais',sel.value);pintarPago(sel.value)};pintarPago(sel.value)}
+      const cb=b.querySelector('#codBtn');
+      if(cb)cb.onclick=async()=>{cb.disabled=true;cb.textContent='…';const ok=await canjearCodigo(b.querySelector('#codIn').value);if(!ok&&$('codBtn')){$('codBtn').disabled=false;$('codBtn').textContent='Activar'}};
+    });
+}
+function pintarPago(pais){
+  const box=$('pagoBox');if(!box)return;
+  if(pais==='Colombia'){
+    box.innerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${pesos(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${pesos(CFG.PRECIO_PRO)} COP</a>
+      <p class="ph" style="font-size:12.5px;margin-top:8px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+  }else{
+    box.innerHTML=`<button class="btn card" type="button" id="payDodo">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais!=='Otro país'?' desde '+esc(pais):''}</button>
+      <p class="ph" style="font-size:12.5px;margin-top:8px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+    $('payDodo').onclick=()=>{
+      if(CFG.DODO_LINK)window.open(CFG.DODO_LINK+(CFG.DODO_LINK.includes('?')?'&':'?')+'metadata_app=DL_BASE&metadata_ref='+pagoRef(true).ref+'&metadata_pais='+encodeURIComponent(pais)+'&redirect_url='+encodeURIComponent(URL_APP+'?pago=ok'),'_blank','noopener');
+      else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`),'_blank','noopener');
+    };
+  }
+}
+async function canjearCodigo(codigo){
+  codigo=String(codigo||'').toUpperCase().replace(/\s/g,'');
+  if(/^[A-Z0-9]{11}$/.test(codigo))codigo=codigo.slice(0,5)+'-'+codigo.slice(5);
+  if(!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo)){await avisar('⚠️ Código no válido','El código tiene este formato: <b>XXXXX-XXXXXX</b>. Revísalo e intenta de nuevo.');return false}
+  if(!navigator.onLine){await avisar('📶 Sin internet','Para activar PRO necesitas conexión a internet una sola vez.');return false}
+  try{
+    const r=await rpc('base_canjear',{p_codigo:codigo,p_dispositivo:DEV});
+    if(r&&r.ok){guardarPro({codigo,ts:Date.now(),check:Date.now()});cerrarHoja();try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}
+      abrirHoja(`<div style="text-align:center;font-size:56px">👑</div><h3 style="text-align:center">¡Ya tienes DL BASE PRO!</h3><p class="ph" style="text-align:center">Historial completo, faltantes y sobrantes del mes, historial a Excel y resúmenes sin publicidad.</p><button class="btn main" data-x>¡Listo!</button>`,b=>{b.querySelector('[data-x]').onclick=cerrarHoja});
+      return true}
+    await avisar('❌ No se pudo activar',esc((r&&r.msg)||'Código no válido.'));
+  }catch(e){await avisar('⚠️ Sin conexión','No pudimos validar el código. Revisa tu internet e intenta de nuevo.')}
+  return false;
+}
+async function revisarPro(){
+  if(!PRO||!navigator.onLine||Date.now()-(PRO.check||0)<3*864e5)return;
+  try{const ok=await rpc('base_verificar',{p_codigo:PRO.codigo,p_dispositivo:DEV});
+    if(ok===true){PRO.check=Date.now();store('dlbase_pro',PRO)}else if(ok===false){guardarPro(null);toast('Tu código PRO ya no está activo en este celular')}}catch(e){}
+}
+/* Pago con tarjeta (Dodo): antes de pagar se crea una referencia secreta en este celular; Dodo la
+   devuelve a la función de pagos, que crea el código PRO. La app lo pregunta y se activa sola. */
+const PAGO_REF_KEY='dl_pagoref_base';
+const borrarPagoRef=()=>{try{localStorage.removeItem(PAGO_REF_KEY)}catch(e){}};
+function pagoRef(nuevo){
+  let r=load(PAGO_REF_KEY,null);
+  if(nuevo&&(!r||!r.ref||Date.now()-r.ts>30*864e5)){const a=new Uint8Array(18);crypto.getRandomValues(a);r={ref:Array.from(a,b=>b.toString(16).padStart(2,'0')).join(''),ts:Date.now()};store(PAGO_REF_KEY,r)}
+  return r||{ref:''};
+}
+let buscandoPago=false;
+async function buscarPagoTarjeta(n){
+  const r=pagoRef(false);
+  if(!r.ref||buscandoPago||!navigator.onLine)return false;
+  if(PRO||Date.now()-r.ts>30*864e5){borrarPagoRef();return false}
+  buscandoPago=true;
+  try{for(let i=0;i<(n||1);i++){
+    if(i)await new Promise(ok=>setTimeout(ok,5000));
+    let j=null;try{j=await rpc('pago_tarjeta_codigo',{p_app:'base',p_ref:r.ref})}catch(e){}
+    if(j&&j.ok&&j.codigo){cerrarHoja();const ok=await canjearCodigo(j.codigo);if(ok){borrarPagoRef();setTimeout(()=>toast('💳 Pago recibido · Tu código: '+j.codigo),2800)}return ok}
+  }}finally{buscandoPago=false}
+  return false;
+}
+function revisarRegresoPago(){
+  let ok=false;try{ok=new URLSearchParams(location.search).get('pago')==='ok'}catch(e){}
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')buscarPagoTarjeta(3)});
+  if(!ok){setTimeout(()=>buscarPagoTarjeta(1),2500);return}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  setTimeout(async()=>{
+    abrirHoja(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3><p class="ph" style="text-align:center">Estamos confirmando tu pago para activar <b>DL BASE PRO</b> en este celular. Tarda unos segundos…</p>`);
+    if(await buscarPagoTarjeta(14))return;
+    if(PRO){cerrarHoja();return}
+    abrirHoja(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3><p class="ph" style="text-align:center">Tu pago aún se está confirmando. <b>DL BASE PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
+      <a class="btn wa" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL BASE PRO. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}) y no se activó solo. ¿Me ayudan?`)}">💬 Escribir por WhatsApp</a><button class="btn" data-x>Listo</button>`,b=>{b.querySelector('[data-x]').onclick=cerrarHoja});
+  },1200);
+}
+function visita(ev,porDia){
+  try{if(localStorage.getItem('dl_notrack')==='1')return;
+    const d=new Date(Date.now()-5*3600e3).toISOString().slice(0,10),k='dlbv_'+ev+(porDia?'_'+d:''),S=porDia?localStorage:sessionStorage;
+    if(S.getItem(k))return;S.setItem(k,'1');rpc('anotar_visita',{p_app:'base',p_evento:ev}).catch(()=>{})}catch(e){}
+}
+/* PRO: resumen del mes y exportar */
+function resumenMes(){
+  const m=new Date().getMonth(),y=new Date().getFullYear();
+  const del=hist.filter(h=>{const d=new Date(h.ts||0);return h.ts&&d.getMonth()===m&&d.getFullYear()===y});
+  const r={n:del.length,ok:0,falt:0,faltN:0,sob:0,sobN:0};
+  del.forEach(h=>{if(h.diff===0)r.ok++;else if(h.diff<0){r.faltN++;r.falt+=-h.diff}else{r.sobN++;r.sob+=h.diff}});
+  return r;
+}
+function planHTML(){
+  if(!esPro())return `<div class="ptop"><div><b>Plan Gratis</b><small>Guardas los últimos ${CFG.GRATIS.hist} conteos</small></div><button class="btn gold sm" id="planGo">👑 Ver planes</button></div>
+    <div class="lock"><div class="blur"><div class="mgrid"><div><b>12</b><small>conteos</small></div><div><b>9</b><small>cuadró</small></div><div><b>$8.500</b><small>faltó</small></div></div></div><div class="lmsg"><span>📊 Con <b>PRO</b> ves cuánto faltó y sobró en el mes</span></div></div>`;
+  const r=resumenMes(),mes=new Date().toLocaleDateString('es-CO',{month:'long'});
+  return `<div class="ptop"><div><b>${PRO.dueno?'👑 Plan ilimitado · DL COMPANY':'👑 Plan PRO'}</b><small>Historial completo · ${hist.length} conteo${hist.length===1?'':'s'}</small></div><button class="btn sm" id="planGo">Ver mi plan</button></div>
+    <div class="mgrid"><div><b>${r.n}</b><small>conteos de ${mes}</small></div><div><b style="color:var(--ok)">${r.ok}</b><small>cuadró</small></div><div><b style="color:var(--bad)">${fmt(r.falt)}</b><small>faltó (${r.faltN})</small></div><div><b style="color:var(--teal)">${fmt(r.sob)}</b><small>sobró (${r.sobN})</small></div></div>
+    <button class="btn sm" id="expBtn" style="width:100%;margin-top:10px">📥 Descargar historial (Excel)</button>`;
+}
+function exportar(){
+  if(!esPro())return pedirPro('Descarga todo tu historial de conteos para abrirlo en Excel con <b>PRO</b>.');
+  if(!hist.length)return toast('Aún no hay conteos guardados');
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const filas=[['Fecha','Base','Contado','Diferencia','Resultado','Nota'].map(q).join(';')].concat(hist.map(h=>[h.date,h.base,h.count,h.diff,h.diff===0?'Cuadró':h.diff<0?'Faltó':'Sobró',h.note||''].map(q).join(';')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+filas.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='DL-BASE-PRO-historial.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('#planGo,#planBtn,#expBtn');if(!t)return;if(t.id==='expBtn')exportar();else abrirPlanes()});
+
+/* ===== PANEL DE ADMINISTRADOR DL COMPANY =====
+   Se abre tocando 5 veces el logo de DL COMPANY del pie de página o con ?admin en el enlace. */
+let logoTaps=0,logoT=0;
+$('dlfLogo').addEventListener('click',()=>{if(Date.now()-logoT>1500)logoTaps=0;logoT=Date.now();if(++logoTaps>=5){logoTaps=0;abrirAdmin()}});
+function msgCodigo(c){return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL BASE PRO* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${URL_APP}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`}
+const telDe=n=>{const d=String(n||'').replace(/\D/g,''),m=d.match(/(?:57)?(3\d{9})/);return m?'57'+m[1]:''};
+const waA=(tel,m)=>'https://wa.me/'+(tel||'')+'?text='+encodeURIComponent(m);
+const fCorta=ts=>ts?new Date(ts).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'2-digit'}):'—';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ADMIN_EMAIL='d.l.company.2026@gmail.com';
+const ADM={ses:load('dlbase_adm_ses',null),vista:'resumen',codigos:null,filtro:'todos',busca:'',nuevos:[]};
+function guardarSes(j){ADM.ses={token:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000};store('dlbase_adm_ses',ADM.ses);try{localStorage.setItem('dl_notrack','1')}catch(e){}}
+function borrarSes(){ADM.ses=null;try{localStorage.removeItem('dlbase_adm_ses')}catch(e){}}
+async function authPost(grant,body){
+  const r=await fetch(CFG.SUPABASE_URL+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(/invalid/i.test(j.error_description||j.msg||j.error||'')?'Correo o contraseña incorrectos.':(j.error_description||j.msg||'No se pudo ingresar.'));
+  return j;
+}
+async function tokenAdmin(){
+  if(!ADM.ses)throw new Error('sesion');
+  if(Date.now()<ADM.ses.exp)return ADM.ses.token;
+  try{guardarSes(await authPost('refresh_token',{refresh_token:ADM.ses.refresh}));return ADM.ses.token}
+  catch(e){borrarSes();loginAdmin('Tu sesión se venció. Ingresa de nuevo.');throw new Error('sesion')}
+}
+async function admRpc(fn,args){
+  const j=await rpc(fn,Object.assign({p_clave:null},args||{}),await tokenAdmin());
+  if(j&&j.ok===false&&/Clave|Solo/.test(j.msg||'')){borrarSes();loginAdmin('Esta cuenta no es administradora de DL COMPANY.');throw new Error('sesion')}
+  return j;
+}
+async function activarProDueno(){try{const r=await rpc('base_admin_pro',{p_dispositivo:DEV},await tokenAdmin());if(r&&r.ok){const nuevo=!PRO||PRO.codigo!==r.codigo;guardarPro({codigo:r.codigo,ts:Date.now(),check:Date.now(),dueno:true});if(nuevo)toast('👑 Plan ilimitado de DL COMPANY activo en este celular')}}catch(e){}}
+function abrirAdmin(){if(guiaOn())endGuide();cerrarHoja();$('adm').classList.add('on');document.body.style.overflow='hidden';if(ADM.ses){pintarAdmin();activarProDueno()}else loginAdmin()}
+function cerrarAdmin(){$('adm').classList.remove('on');document.body.style.overflow='';render()}
+$('admClose').onclick=cerrarAdmin;
+function loginAdmin(msg){
+  $('admTabs').classList.add('hidden');$('admSalir').classList.add('hidden');
+  $('admBody').innerHTML=`<div class="acard" style="max-width:420px;margin:24px auto;text-align:center">
+    <img src="../assets/dl-company.png" alt="" style="width:86px;height:86px;border-radius:16px;margin:4px auto 10px;display:block">
+    <h3>🔐 Ingreso de administrador</h3><p class="ph">Solo para DL COMPANY -TECHNOLOGY-. Usa el mismo correo y contraseña de tu cuenta de DL COMANDA PRO.</p>
+    ${msg?`<div class="pend">${esc(msg)}</div>`:''}
+    <label class="fl" for="amEmail">Correo</label><input class="in" id="amEmail" type="email" autocomplete="username" value="${ADMIN_EMAIL}">
+    <label class="fl" for="amPass">Contraseña</label><input class="in" id="amPass" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+    <button class="btn main" id="amBtn" style="margin-top:12px">Ingresar</button></div>`;
+  const e=$('amEmail'),p=$('amPass'),b=$('amBtn');setTimeout(()=>p.focus(),200);
+  const entrar=async()=>{
+    if(!e.value.trim()||!p.value)return toast('Escribe tu correo y contraseña');
+    if(!navigator.onLine)return toast('📶 Necesitas internet');
+    b.disabled=true;b.textContent='Ingresando…';
+    try{guardarSes(await authPost('password',{email:e.value.trim().toLowerCase(),password:p.value}));ADM.resumen=await admRpc('base_admin_resumen');ADM.vista='resumen';await activarProDueno();pintarAdmin(true);toast('👋 Bienvenido, administrador')}
+    catch(er){if(er.message!=='sesion')loginAdmin(er.message||'Sin conexión')}
+  };
+  b.onclick=entrar;p.onkeydown=ev=>{if(ev.key==='Enter')entrar()};
+}
+$('admSalir').onclick=async()=>{$('adm').classList.remove('on');const ok=await confirmar('🚪 Cerrar sesión','Sales del panel de administrador en este celular. Tu plan ilimitado sigue activo.','Cerrar sesión');$('adm').classList.add('on');if(ok){borrarSes();ADM.codigos=null;loginAdmin()}};
+document.querySelectorAll('#admTabs [data-av]').forEach(b=>b.onclick=()=>{ADM.vista=b.dataset.av;pintarAdmin()});
+async function pintarAdmin(ya){
+  $('admTabs').classList.remove('hidden');$('admSalir').classList.remove('hidden');
+  document.querySelectorAll('#admTabs [data-av]').forEach(b=>b.classList.toggle('on',b.dataset.av===ADM.vista));
+  const body=$('admBody');body.innerHTML='<p class="ph" style="text-align:center;margin-top:30px">Cargando…</p>';
+  try{
+    if(ADM.vista==='resumen'){if(!ya||!ADM.resumen)ADM.resumen=await admRpc('base_admin_resumen');body.innerHTML=admResumen(ADM.resumen)}
+    else if(ADM.vista==='codigos'){const r=await admRpc('base_codigos_lista');ADM.codigos=r.codigos||[];body.innerHTML=admCodigos()}
+    else body.innerHTML=`<div class="acard">${await visitasHTML()}</div>`;
+    montarAdmin();
+  }catch(e){if(e.message!=='sesion'){body.innerHTML=`<div class="pend">⚠️ ${esc(e.message||'Sin conexión')}. <button class="btn sm" id="admReint">Reintentar</button></div>`;$('admReint').onclick=()=>pintarAdmin()}}
+}
+const tileA=(n,t,c)=>`<div class="kpi ${c||''}"><b>${n}</b><small>${t}</small></div>`;
+function admResumen(r){
+  const meses=r.por_mes||[],mx=Math.max(1,...meses.map(m=>m.n));
+  const nm=k=>new Date(k+'-15T12:00').toLocaleDateString('es-CO',{month:'short',year:'2-digit'});
+  return `<div class="acard" style="background:linear-gradient(135deg,#12305a,#0b1a33);color:#fff;border:0">
+      <div style="font-size:12.5px;font-weight:700;opacity:.9">💰 Ventas de DL BASE PRO (códigos activados)</div>
+      <div style="font-size:30px;font-weight:800;margin:2px 0;color:#e3b341">$${pesos(r.activados*CFG.PRECIO_PRO)}</div>
+      <div style="font-size:12.5px;opacity:.9">${r.activados} venta${r.activados===1?'':'s'} × $${pesos(CFG.PRECIO_PRO)} · valor estimado en pesos${r.tarjeta?` · ${r.tarjeta} con tarjeta`:''}${r.activados_hoy?` · <b>${r.activados_hoy} hoy</b>`:''}</div></div>
+    <button class="btn gold" id="admNuevo" style="margin-bottom:12px">➕ Generar código para un cliente</button>
+    <div class="kpis">${tileA(r.codigos,'🎟️ Códigos generados'+(r.generados_hoy?` · ${r.generados_hoy} hoy`:''))}${tileA(r.activados,'✅ Activados (clientes PRO)','g')}${tileA(r.sin_usar,'⏳ Entregados sin activar',r.sin_usar?'o':'')}${tileA(r.anulados,'⛔ Anulados',r.anulados?'r':'')}${tileA(r.celulares,'📲 Celulares con PRO')}</div>
+    <div class="acard"><h3>📅 Activaciones por mes</h3>${meses.length?meses.map(m=>`<div style="margin:6px 0"><small style="font-weight:700;color:var(--mute)">${nm(m.mes)}</small><b style="float:right">${m.n} · $${pesos(m.n*CFG.PRECIO_PRO)}</b><div class="bar" style="margin:6px 0"><i style="width:${m.n*100/mx}%"></i></div></div>`).join(''):'<p class="ph">Aún no hay códigos activados. Cuando un cliente active su código aparecerá aquí.</p>'}</div>
+    <div class="acard"><h3>🧾 Cómo vender un código</h3><p class="ph">1) El cliente te escribe por WhatsApp desde la app. 2) Te paga por <b>Nequi</b> o <b>llave Bre-B</b>. 3) Aquí tocas <b>Generar código</b>, pones su nombre y celular en la nota y tocas <b>Enviar</b>: se abre su chat con el mensaje listo. 4) Él lo escribe en <b>Activar membresía</b>. Con tarjeta (Dodo) el código se crea y se activa solo.</p></div>`;
+}
+function nuevosHTML(){return `<div class="okbox" style="margin-top:10px">✅ Código${ADM.nuevos.length>1?'s':''} listo${ADM.nuevos.length>1?'s':''}:${ADM.nuevos.map(c=>`<div class="nrow"><b>${c.c}</b><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.n),msgCodigo(c.c))}">📤 Enviar</a><button class="btn sm" data-cp="${c.c}">📋</button></div>`).join('')}</div>`}
+function admCodigos(){
+  const q=norm(ADM.busca),f=ADM.filtro,est=c=>!c.activo?'anulado':c.primer_uso?'activado':'sinusar';
+  const lista=(ADM.codigos||[]).filter(c=>(f==='todos'||est(c)===f)&&(!q||norm(c.codigo+' '+(c.nota||'')).includes(q)));
+  const n=k=>(ADM.codigos||[]).filter(c=>k==='todos'||est(c)===k).length;
+  return `<div class="acard"><h3>➕ Generar códigos</h3>
+      <div class="frow"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
+      <button class="btn gold" id="gBtn" style="margin-top:8px">🎟️ Generar</button><div id="gOut">${ADM.nuevos.length?nuevosHTML():''}</div></div>
+    <input class="in" id="cBusca" placeholder="🔎 Buscar por código, cliente o celular" value="${esc(ADM.busca)}">
+    <div class="chips" style="margin:10px 0">${[['todos','Todos'],['sinusar','⏳ Sin activar'],['activado','✅ Activados'],['anulado','⛔ Anulados']].map(([k,t])=>`<button class="chip ${f===k?'on':''}" data-cf="${k}">${t} · ${n(k)}</button>`).join('')}</div>
+    <div class="acard">${lista.length?lista.map(c=>`<div class="crow"><b style="letter-spacing:1px">${esc(c.codigo)}</b><small>${esc(c.nota||'sin nota')}</small>
+        <small>${est(c)==='anulado'?'<span class="tag r">⛔ Anulado</span>':est(c)==='activado'?`<span class="tag g">✅ Activado ${fCorta(c.primer_uso)}</span>`:'<span class="tag o">⏳ Sin activar</span>'}<span class="tag">📲 ${c.usos}/${c.max_dispositivos}</span> Creado ${fCorta(c.creado)}</small>
+        <div class="cbtns"><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota),msgCodigo(c.codigo))}">📤 Enviar</a><button class="btn sm" data-cp="${esc(c.codigo)}">📋</button><button class="btn sm" data-nt="${esc(c.codigo)}">✏️</button>${c.usos?`<button class="btn sm" data-lib="${esc(c.codigo)}">♻️ Liberar</button>`:''}<button class="btn sm" data-act="${esc(c.codigo)}|${c.activo?0:1}" ${c.activo?'style="color:var(--bad)"':''}>${c.activo?'⛔ Anular':'✔ Reactivar'}</button></div></div>`).join(''):'<p class="ph">No hay códigos con ese filtro.</p>'}</div>`;
+}
+async function visitasHTML(){
+  let rows=[];try{rows=await rpc('visitas_resumen',{p_app:'base',p_dias:14,p_clave:null},await tokenAdmin())||[]}catch(e){if(e.message==='sesion')throw e;return `<p class="ph">⚠️ ${esc(e.message)}</p>`}
+  const dias={};rows.forEach(r=>{(dias[r.dia]=dias[r.dia]||{})[r.evento]=r.n});
+  const tot=k=>rows.filter(r=>r.evento===k).reduce((a,r)=>a+r.n,0);
+  const ks=Object.keys(dias).sort().reverse();
+  return `<h3>📈 Visitas (últimos 14 días)</h3><div class="kpis">${tileA(tot('visitas'),'👀 Visitas')}${tileA(tot('activos'),'📲 Personas que contaron','g')}${tileA(tot('intento'),'👑 Abrieron planes','o')}</div>
+    ${ks.length?`<table class="vt"><tr><th>Día</th><th>Visitas</th><th>Contaron</th><th>Planes</th></tr>${ks.map(d=>`<tr><td>${new Date(d+'T12:00').toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'})}</td><td>${dias[d].visitas||0}</td><td>${dias[d].activos||0}</td><td>${dias[d].intento||0}</td></tr>`).join('')}</table>`:'<p class="ph">Aún no hay visitas registradas.</p>'}
+    <p class="ph" style="font-size:12px">No se cuentan las visitas de este celular (administrador).</p>`;
+}
+function montarAdmin(){
+  const B=$('admBody'),q=s=>B.querySelector(s);
+  if(q('#admNuevo'))q('#admNuevo').onclick=()=>{ADM.vista='codigos';pintarAdmin()};
+  if(q('#gBtn'))q('#gBtn').onclick=async()=>{const b=q('#gBtn');b.disabled=true;b.textContent='Generando…';
+    try{const nota=q('#gNota').value.trim(),r=await admRpc('base_generar',{p_cantidad:+q('#gCant').value||1,p_nota:nota});if(r&&r.ok){ADM.nuevos=(r.codigos||[]).map(c=>({c,n:nota}));pintarAdmin()}else toast((r&&r.msg)||'No se pudo')}catch(e){if(e.message!=='sesion')toast(e.message)}
+    b.disabled=false;b.textContent='🎟️ Generar'};
+  if(q('#cBusca'))q('#cBusca').oninput=e=>{ADM.busca=e.target.value;const p=e.target.selectionStart;B.innerHTML=admCodigos();montarAdmin();const i=$('cBusca');i.focus();i.setSelectionRange(p,p)};
+  B.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{ADM.filtro=b.dataset.cf;B.innerHTML=admCodigos();montarAdmin()});
+  B.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.cp);toast('📋 Código copiado')}catch(e){toast(b.dataset.cp)}});
+  B.querySelectorAll('[data-nt]').forEach(b=>b.onclick=async()=>{const c=(ADM.codigos||[]).find(x=>x.codigo===b.dataset.nt);const n=prompt('Nota del código (cliente y celular):',c?c.nota||'':'');if(n==null)return;try{await admRpc('base_nota',{p_codigo:b.dataset.nt,p_nota:n});pintarAdmin()}catch(e){}});
+  B.querySelectorAll('[data-lib]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Liberar los celulares de este código? El cliente podrá activarlo de nuevo en su celular nuevo.'))return;try{await admRpc('base_liberar',{p_codigo:b.dataset.lib});toast('♻️ Celulares liberados');pintarAdmin()}catch(e){}});
+  B.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const[c,a]=b.dataset.act.split('|');if(a==='0'&&!confirm('¿Anular este código? Se apaga PRO en los celulares que lo usan.'))return;try{await admRpc('base_desactivar',{p_codigo:c,p_activo:a==='1'});pintarAdmin()}catch(e){}});
+}
+
 render();
-if(!load('dlbase_guide',0))setTimeout(startGuide,500);
+visita('visitas',true);
+revisarPro();revisarRegresoPago();
+if(/[?&]admin\b/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(abrirAdmin,300)}
+else if(!load('dlbase_guide',0))setTimeout(startGuide,500);
 }
 </script>
 <script>window.DL_CHAT_APP='base';</script>
