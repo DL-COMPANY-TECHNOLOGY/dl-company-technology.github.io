@@ -10,7 +10,7 @@
  *   <script>window.DL_CHAT_APP='stock';</script>
  *   <script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
  *
- * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, arte
+ * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, base, arte
  * Respuestas, precios y planes se editan en la app de administración:
  *   https://dl-company-technology.github.io/chat/admin/
  * (lo de este archivo es solo la configuración de respaldo si no hay internet).
@@ -157,7 +157,17 @@
       tarjeta: '🌎 *Con tarjeta (cualquier país):* son *US$ 7* una sola vez. Escríbenos aquí y te enviamos el enlace de pago.',
       sinAnual: true,
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador'], // no usa cuentas: entra con su enlace y clave
+    },    base: {
+      nombre: 'DL BASE PRO', icono: '💵', url: WEB + 'dl-base-pro/',
+      claves: ['dl base pro', 'base pro', 'base de la caja', 'contar base', 'contar la base', 'cuadrar base'],
+      desc: 'Cuenta la base de tu caja: eliges la base, cuentas billetes y monedas y sabes al instante si cuadra, cuánto falta o cuánto sobra.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Todas las funciones · sin límites · sin cuenta ni correo · 100% gratis' },
+      ],
+      sinAnual: true,
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador', 'metodos_pago'], // app gratis sin cuentas
     },
+
 
     arte: {
       nombre: 'EL ARTE EN TUS MANOS', icono: '🧶', url: 'https://dimelolenin7-ui.github.io/el-arte-en-tus-manos-app/',
