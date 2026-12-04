@@ -37,6 +37,11 @@
     .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;font-weight:700}
     nav{display:flex;gap:22px;color:#c9d4e3;font-size:14px}
     nav a:hover{color:var(--cyan)}
+    nav{align-items:center}nav a{white-space:nowrap}
+    nav .dd{position:relative}nav .dd-m{display:none;position:absolute;top:100%;left:-14px;min-width:210px;padding:10px;margin-top:10px;background:#0b1220;border:1px solid #ffffff1f;border-radius:14px;box-shadow:0 20px 50px #000a;z-index:60}
+    nav .dd-m:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+    nav .dd:hover .dd-m,nav .dd:focus-within .dd-m{display:grid;gap:2px}
+    nav .dd-m a{padding:9px 12px;border-radius:9px}nav .dd-m a:hover{background:#ffffff0d}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:30px;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .15s,box-shadow .15s;cursor:pointer}
     .btn:hover{transform:translateY(-2px)}
     .btn-primary{background:linear-gradient(110deg,#1b6ff0,#3cc8f5);color:#fff;box-shadow:0 8px 24px #1b6ff044}
@@ -190,6 +195,9 @@
     .featured.kids{background:radial-gradient(ellipse at 85% 0,#ec489926,transparent 55%),radial-gradient(ellipse at 0 100%,#8b5cf61f,transparent 50%),var(--bg)}
     .featured.kids .eyebrow{color:#f9a8d4}
     .featured.kids .f-price{background:linear-gradient(160deg,#2a1033,#0b1118);border-color:#ec489955}
+    .featured.fiados{background:radial-gradient(ellipse at 85% 0,#2563eb26,transparent 55%),radial-gradient(ellipse at 0 100%,#10b9811f,transparent 50%),var(--bg)}
+    .featured.fiados .eyebrow{color:#93c5fd}
+    .featured.fiados .f-price{background:linear-gradient(160deg,#0b1a3a,#0b1118);border-color:#3b82f655}
     .featured.comanda{background:radial-gradient(ellipse at 85% 0,#e7b84a22,transparent 55%),var(--bg)}
     .featured.comanda .eyebrow{color:#f6dc85}
     .featured.comanda .f-price{background:linear-gradient(160deg,#2a2210,#0b1118);border-color:#e7b84a55}
@@ -206,7 +214,7 @@
   <div class="wrap nav">
     <a class="brand" href="#inicio"><img src="assets/dl-company.png" alt="Logo DL COMPANY"><span>DL COMPANY<small>-TECHNOLOGY-</small></span></a>
     <nav aria-label="Navegación principal">
-      <a href="#dl-finanzas">DL Finanzas</a><a href="#dl-stock-pro">DL Stock Pro</a><a href="#dl-cuadra-pro">DL Cuadra Pro</a><a href="#dl-comanda-pro">DL Comanda Pro</a><a href="#dl-kids">DL Kids</a><a href="#apps">Aplicaciones</a><a href="#proyectos">Proyectos</a><a href="#como-comprar">Cómo comprar</a><a href="#planes">Planes</a><a href="guias/">Guías</a><a href="#nosotros">Nosotros</a><a href="#aria">ARIA</a><a href="#contacto">Contacto</a>
+      <div class="dd"><a href="#apps" class="dd-t">Aplicaciones ▾</a><div class="dd-m"><a href="#dl-finanzas">DL Finanzas</a><a href="#dl-stock-pro">DL Stock Pro</a><a href="#dl-cuadra-pro">DL Cuadra Pro</a><a href="#dl-comanda-pro">DL Comanda Pro</a><a href="#dl-kids">DL Kids</a><a href="#dl-fiados">DL Fiados</a><a href="#apps">Ver todas las apps</a></div></div><a href="#proyectos">Proyectos</a><a href="#como-comprar">Cómo comprar</a><a href="#planes">Planes</a><a href="guias/">Guías</a><a href="#nosotros">Nosotros</a><a href="#aria">ARIA</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="btn btn-primary" href="#apps">Ver apps</a>
   </div>
@@ -521,6 +529,63 @@
     </div>
   </section>
 
+  <section class="featured fiados" id="dl-fiados">
+    <div class="wrap">
+      <div class="intro"><div class="eyebrow">⭐ App destacada · Ya disponible</div><h2>DL FIADOS: cobra lo que te deben.</h2><p class="muted">Bota el cuaderno de los fiados. Anota lo que te deben y los abonos, cobra por WhatsApp con un toque con tu Nequi o llave Bre-B y sabe quién es buen pagador y a quién no volverle a fiar. Ideal para tiendas, emprendedores y vendedores.</p></div>
+      <div class="f-banner"><img src="assets/fiados/portada.jpg" alt="DL FIADOS en el celular: lo que te deben, clientes y cobro por WhatsApp"></div>
+
+      <div class="f-video">
+        <div><div class="eyebrow">🎬 Mira la app en acción</div><h3>Así funciona DL FIADOS 🔊</h3><p class="muted">Un recorrido con voz y la app funcionando: anotar un fiado tocando los productos, cuánto te deben y a quién cobrarle hoy, la calificación de cada cliente, el mensaje de cobro por WhatsApp, los abonos, los reportes y los planes.</p><a class="btn btn-primary" href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">Probar gratis</a></div>
+        <video src="assets/fiados/video.mp4" poster="assets/fiados/video-poster.jpg" style="aspect-ratio:9/16" controls playsinline preload="none"></video>
+      </div>
+
+      <p class="g-hint">Desliza para ver la app por dentro →</p>
+      <div class="gallery">
+        <img src="assets/fiados/f1-inicio.jpg" alt="Lo que te deben y a quién cobrarle hoy" loading="lazy">
+        <img src="assets/fiados/f2-anotar.jpg" alt="Anotar un fiado tocando los productos" loading="lazy">
+        <img src="assets/fiados/f3-clientes.jpg" alt="Clientes con calificación automática" loading="lazy">
+        <img src="assets/fiados/f4-cliente.jpg" alt="Historial y saldo de cada cliente" loading="lazy">
+        <img src="assets/fiados/f5-cobrar.jpg" alt="Mensaje de cobro listo para WhatsApp" loading="lazy">
+        <img src="assets/fiados/f6-abono.jpg" alt="Abonos y recibo por WhatsApp" loading="lazy">
+        <img src="assets/fiados/f7-reportes.jpg" alt="Reportes de cobrado contra fiado" loading="lazy">
+        <img src="assets/fiados/f8-planes.jpg" alt="Planes de DL FIADOS" loading="lazy">
+      </div>
+
+      <div class="f-grid" style="margin-top:40px">
+        <div>
+          <div class="eyebrow">Todo lo que incluye</div>
+          <div class="f-list">
+            <div class="f-item"><b>📝 Anota fiados en segundos</b>Toca lo que se llevó y la fecha en que paga.</div>
+            <div class="f-item"><b>💵 Abonos</b>Pagan primero lo más viejo; recibo por WhatsApp.</div>
+            <div class="f-item"><b>📲 Cobra por WhatsApp</b>Mensaje listo en 3 tonos con tu Nequi o llave Bre-B.</div>
+            <div class="f-item"><b>🟢🟡🔴 Calificación</b>Buen pagador, regular o no fiar, automática.</div>
+            <div class="f-item"><b>⏰ Para cobrar hoy</b>Vencidos y los que pagan hoy, primero.</div>
+            <div class="f-item"><b>💳 Cupo máximo</b>Te avisa si el cliente se pasa.</div>
+            <div class="f-item"><b>🛒 Mis productos</b>Los que más fías, con su precio.</div>
+            <div class="f-item"><b>🔔 Aviso diario</b>Una notificación con los cobros del día.</div>
+            <div class="f-item"><b>📊 Reportes</b>Cobrado vs. fiado, mejores pagadores y no fiar.</div>
+            <div class="f-item"><b>☁️ Copia en la nube</b>Con PRO, recuperas todo si cambias de celular.</div>
+            <div class="f-item"><b>🌙 Tema claro y oscuro</b>A tu gusto.</div>
+            <div class="f-item"><b>📶 Sin internet</b>Sin cuenta ni correo, se instala como app.</div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow">Precio de lanzamiento</div>
+          <div class="f-price" style="margin-top:22px">
+            <span class="badge">👑 PAGO ÚNICO · SIN MENSUALIDADES</span>
+            <div class="row" style="margin-top:12px"><span>Gratis<br><small class="muted">Hasta 10 clientes · fiados, abonos y cobros por WhatsApp</small></span><b data-cop="0">$0</b></div>
+            <div class="row"><span>PRO 👑<br><small class="muted">Clientes ilimitados · nube · reportes completos · sin publicidad · hasta 3 celulares</small></span><b data-cop="20000" data-usd="7">$20.000</b></div>
+            <p class="note" style="margin:10px 0 18px">Pago único, para siempre. En Colombia $20.000 COP por Nequi o llave Bre-B; desde el resto de Latinoamérica US$7 con tarjeta. Si recuperas un solo fiado, ya se pagó sola.</p>
+            <div class="app-actions">
+              <a class="btn btn-primary" href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">Probar gratis</a>
+              <a class="btn btn-wa" href="https://wa.me/573218641539?text=Hola%20DL%20COMPANY%20%F0%9F%91%8B%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20comprar%20DL%20FIADOS%20PRO." target="_blank" rel="noopener">Comprar con ARIA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="catalog" id="apps">
     <div class="wrap">
       <div class="intro"><div class="eyebrow">Nuestras aplicaciones</div><h2>Elige la app que tu negocio necesita.</h2><p class="muted">Todas se pueden probar gratis. Cuando quieras más funciones, activas tu plan por WhatsApp y nosotros lo dejamos listo.</p><div class="curs" role="group" aria-label="Moneda"><button type="button" class="cur-btn on" data-cur="COP">🇨🇴 COP</button><button type="button" class="cur-btn" data-cur="USD">🇺🇸 USD</button></div></div>
@@ -618,10 +683,24 @@
           </div>
         </article>
 
-      </div>
-      <div class="soon" id="dl-fiados">
-        <div style="flex:1;min-width:250px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="assets/dl-fiados.png" alt="Logo DL FIADOS" style="width:60px;height:60px;border-radius:16px;flex:none"><div><span class="badge">🚀 PRÓXIMO LANZAMIENTO</span><div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:6px">Muy pronto</div></div></div><h3>DL FIADOS · Cobra lo que te deben</h3><p>Bota el cuaderno de los fiados: anota lo que te deben y los abonos, cobra por WhatsApp con un toque con tu Nequi o llave Bre-B y sabe quién es buen pagador y a quién no volverle a fiar. Ideal para tiendas, emprendedores y vendedores.</p></div>
-        <a class="btn btn-ghost" href="https://wa.me/573218641539?text=Hola%20DL%20COMPANY%20%F0%9F%91%8B%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20que%20me%20avisen%20cuando%20salga%20DL%20FIADOS." target="_blank" rel="noopener">🔔 Avísame cuando salga</a>
+        <article class="app" style="--accent:#2563eb">
+          <div class="app-head"><img src="assets/dl-fiados.png" alt="Logo DL FIADOS"><div><h3>DL FIADOS</h3><p class="for">Fiados y cobros · tiendas y emprendedores</p></div></div>
+          <p class="desc">Bota el cuaderno: anota fiados y abonos y cobra por WhatsApp con un toque.</p>
+          <ul>
+            <li>Fiados y abonos tocando los productos</li>
+            <li>Cobro por WhatsApp con tu Nequi o llave Bre-B</li>
+            <li>Calificación: buen pagador, regular o no fiar</li>
+            <li>Para cobrar hoy, cupo máximo y aviso diario</li>
+            <li>Reportes y copia en la nube</li>
+          </ul>
+          <div class="price-line"><small>PRO pago único</small><b data-cop="20000" data-usd="7">$20.000</b><span class="badge">SIN MENSUALIDADES</span></div>
+          <div class="app-actions">
+            <a class="btn btn-primary" href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">Probar gratis</a>
+            <a class="btn btn-ghost" href="app-fiados/">Ver detalles</a>
+            <a class="btn btn-wa" href="https://wa.me/573218641539?text=Hola%20DL%20COMPANY%20%F0%9F%91%8B%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20comprar%20DL%20FIADOS%20PRO." target="_blank" rel="noopener">Comprar</a>
+          </div>
+        </article>
+
       </div>
       <div class="soon" id="dl-despensa">
         <div style="flex:1;min-width:250px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><img src="assets/dl-despensa.svg" alt="Logo DL DESPENSA" style="width:60px;height:60px;border-radius:16px;flex:none"><div><span class="badge">🚀 PRÓXIMO LANZAMIENTO</span><div style="font-size:13px;font-weight:800;color:var(--gold);margin-top:6px">Muy pronto</div></div></div><h3>DL DESPENSA · El inventario de tu casa</h3><p>Sabe qué hay en tu casa, usa primero lo que se va a vencer y arma sola la lista del mercado con lo que se acabó. Compártela con tu familia por WhatsApp, controla el gasto del mes y deja de botar comida y plata.</p></div>
@@ -708,6 +787,7 @@
         
         <button class="tab" role="tab" aria-selected="false" data-set="comanda">DL COMANDA PRO</button>
         <button class="tab" role="tab" aria-selected="false" data-set="kids">DL KIDS</button>
+        <button class="tab" role="tab" aria-selected="false" data-set="fiados">DL FIADOS</button>
       </div>
 
       <div class="plan-set active" id="set-finanzas">
@@ -747,6 +827,13 @@
         <div class="plan-grid">
           <article class="plan"><div class="plan-label">GRATIS</div><div class="price" data-cop="0">$0</div><div class="per">para siempre</div><ul><li>1 hijo</li><li>3 misiones y 2 premios</li><li>Juegos básicos y videos</li></ul><a class="btn btn-ghost" href="https://dl-company-technology.github.io/DL--KIDS/" target="_blank" rel="noopener">Probar gratis</a></article>
           <article class="plan featured"><div class="plan-label">PRO 👑</div><div class="price" data-cop="20000" data-usd="7">$20.000</div><div class="per">pago único · sin mensualidades</div><ul><li>Hijos, misiones y premios ilimitados</li><li>Todos los juegos y avatares</li><li>Hasta 3 celulares por código</li></ul><a class="btn btn-wa" href="https://wa.me/573218641539?text=Hola%20DL%20COMPANY%20%F0%9F%91%8B%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20el%20plan%20PRO%20de%20DL%20KIDS." target="_blank" rel="noopener">Quiero PRO</a></article>
+        </div>
+      </div>
+
+      <div class="plan-set" id="set-fiados">
+        <div class="plan-grid">
+          <article class="plan"><div class="plan-label">GRATIS</div><div class="price" data-cop="0">$0</div><div class="per">para siempre</div><ul><li>Hasta 10 clientes</li><li>Fiados, abonos y cobros por WhatsApp</li><li>Calificación de pagadores</li><li>Datos en tu celular</li></ul><a class="btn btn-ghost" href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">Probar gratis</a></article>
+          <article class="plan featured"><div class="plan-label">PRO 👑</div><div class="price" data-cop="20000" data-usd="7">$20.000</div><div class="per">pago único · sin mensualidades</div><ul><li>Clientes ilimitados</li><li>Copia automática en la nube</li><li>Reportes completos</li><li>Mensajes sin publicidad</li><li>Hasta 3 celulares por código</li></ul><a class="btn btn-wa" href="https://wa.me/573218641539?text=Hola%20DL%20COMPANY%20%F0%9F%91%8B%20Vengo%20de%20la%20p%C3%A1gina%20web.%20Quiero%20el%20plan%20PRO%20de%20DL%20FIADOS." target="_blank" rel="noopener">Quiero PRO</a></article>
         </div>
       </div>
 
