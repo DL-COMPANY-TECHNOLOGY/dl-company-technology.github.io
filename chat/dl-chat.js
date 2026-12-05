@@ -174,7 +174,7 @@
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
     citas: {
-      nombre: 'DL CITAS PRO', icono: '📅', url: WEB + 'dl-citas-pro/',
+      nombre: 'DL CITAS PRO', icono: '📅', url: WEB + 'DL-Citas-Pro/',
       claves: ['dl citas pro', 'dl citas', 'citas pro', 'citas', 'agenda', 'agendar', 'pacientes', 'consultorio', 'recordatorios', 'inasistencias'],
       desc: 'La agenda de tu consultorio o negocio: agenda citas sin cruces, ten la ficha de cada paciente o cliente, confírmales y recuérdales por WhatsApp con un toque, sabe a quién le toca su control y cuánto facturas.',
       planes: [
