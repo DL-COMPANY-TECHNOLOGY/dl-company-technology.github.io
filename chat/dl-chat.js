@@ -751,6 +751,7 @@
   function continuarPrimero(prefijo) {
     st.modo = null;
     var resp;
+    if (st.irArranque) { st.irArranque = false; st.primero = ''; resp = st.irArranque === 'resumen' ? resumenArranque(true) : listaArranque(true); if (resp) { resp.texto = prefijo + resp.texto; return resp; } }
     if (st.primero) {
       var t = norm(st.primero);
       if (!st.app) { var app = detectarApp(t.replace(/vengo de la pagina web/, '')); if (app) st.app = app; }
@@ -984,6 +985,7 @@
       : [{ t: '🛠️ Tengo un problema', a: 'soporte' }, { t: '📘 Aprender a usar ' + (a ? a.nombre : 'la app'), a: 'guias' }]
         // Apps 100% gratis (sin planes de pago): no se muestran planes ni códigos
         .concat(a && a.planes && !a.planes.some(function (p) { return p.p; }) ? [] : [CH.planes, { t: '🔑 Problemas con mi plan o código', a: 'problema_plan' }]);
+    var ca = chipArranque(); if (ca) chips = [ca].concat(chips);
     return r((prefijo ? prefijo + ' ' : '') + '¿En qué te puedo ayudar' + (a ? ' con *' + a.nombre + '*' : '') + '?', chips);
   }
 
@@ -1304,6 +1306,10 @@
   // ----- botones (chips) -----
   function accion(a) {
     if (a === 'menu') { st.modo = null; return menuPrincipal(''); }
+    if (a === 'arranque') return listaArranque() || menuPrincipal('');
+    if (a === 'resumen') return resumenArranque() || menuPrincipal('');
+    if (a.indexOf('arr:') === 0) return pasoArranque(a.slice(4)) || menuPrincipal('');
+    if (a.indexOf('arr_ir:') === 0) { irArranque(a.slice(7)); return null; }
     if (a === 'sin_nombre') return continuarPrimero('Claro, no hay problema 😊. ');
     if (a === 'planes') return verPlanes(null);
     if (a === 'planes_todos') return verPlanes(null);
@@ -1428,6 +1434,7 @@
     'font-size:14px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.45);cursor:pointer;animation:e .25s ease-out}' +
     '.pastilla img{width:26px;height:26px;border-radius:50%}' +
     '.pastilla i{font-style:normal;background:#22c55e;color:#04210f;border-radius:10px;padding:1px 7px;font-size:12px}' +
+    '.pastilla .px{font-weight:900;opacity:.7;margin-left:2px;padding:0 2px}' +
     '.oculto{display:none!important}';
 
 
@@ -1448,7 +1455,7 @@
       '<input class="txt" placeholder="Escribe tu mensaje…" autocomplete="off" aria-label="Mensaje"><button aria-label="Enviar">➤</button>' +
       '<input class="archivo" type="file" accept="image/*,application/pdf" hidden></form>' +
       '<div class="pie">ARIA · asistente virtual de ' + EMPRESA + '</div></div></div>' +
-      '<button type="button" class="pastilla oculto"><img src="' + ARIA_LOGO + '" alt="">Tienes una respuesta <i>1</i></button>';
+      '<button type="button" class="pastilla oculto"><img src="' + ARIA_LOGO + '" alt=""><span class="pt">Tienes una respuesta</span> <i>1</i><b class="px oculto" title="Ahora no">✕</b></button>';
     document.body.appendChild(host);
     ui.cont = raiz.querySelector('.cont');
     ui.msgs = raiz.querySelector('.msgs');
@@ -1461,7 +1468,12 @@
 
     raiz.querySelector('.clip').onclick = function () { ui.archivo.click(); };
     ui.archivo.onchange = function () { var f = ui.archivo.files && ui.archivo.files[0]; ui.archivo.value = ''; if (f) enviarAdjunto(f); };
-    ui.pastilla.onclick = function () { ui.pastilla.classList.add('oculto'); abrir(); };
+    ui.pastilla.onclick = function (e) {
+      ui.pastilla.classList.add('oculto');
+      if (e && e.target && e.target.classList && e.target.classList.contains('px')) return; // la cerró
+      var acc = ui.pastillaAccion; ui.pastillaAccion = null;
+      if (acc) acc(); else abrir();
+    };
     raiz.querySelector('form').onsubmit = function (e) {
       e.preventDefault();
       var v = ui.input.value.trim(); if (!v || ocupado) return;
@@ -1624,8 +1636,7 @@
       if (!e) return;
       if (e.no_leidos > 0 && !abierto) {
         construir();
-        ui.pastilla.querySelector('i').textContent = e.no_leidos;
-        ui.pastilla.classList.remove('oculto');
+        pastilla('Tienes una respuesta', e.no_leidos, null);
       }
       if (e.estado !== 'humano') { try { localStorage.setItem(CLAVE_CONV, JSON.stringify({ id: loc.id, estado: e.estado, t: Date.now() })); } catch (x) {} }
     }).catch(function () {});
@@ -1840,6 +1851,153 @@
   // Al cargar la página: si el asesor respondió mientras el cliente no estaba, mostrar el aviso
   setTimeout(function () { revisarRespuestas(); programarLectura(); }, 2500);
 
+
+  /* =====================================================================
+   * ARRANQUE GUIADO: ARIA acompaña al dueño en sus primeros pasos
+   * ---------------------------------------------------------------------
+   * La app define una función que devuelve su estado actual:
+   *   window.DL_ARRANQUE = function () { return {
+   *     titulo: 'Tu inventario listo en 5 pasos',
+   *     pasos: [{ id, t, hecho, ayuda, ir: fn, irTexto, pro }],
+   *     resumen: { texto, acciones: [{ t, ir: fn }] }   // resultados de hoy
+   *   }; };   // devuelve null si no aplica (sin sesión, cajero, etc.)
+   * ARIA avisa los pasos pendientes, celebra cada paso cumplido y,
+   * cuando todo está listo, muestra el resumen del día.
+   * ===================================================================== */
+  var ARR = null, arrInicial = true, arrAvisoProgramado = false;
+  function hoyTxt() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function arrClave(k) { return 'dl_arr_' + (APP_ACTUAL || 'app') + '_' + k; }
+  function arrLeer(k) { try { return localStorage.getItem(arrClave(k)); } catch (e) { return null; } }
+  function arrGuardar(k, v) { try { localStorage.setItem(arrClave(k), v); } catch (e) {} }
+  function leerArranque() {
+    var f = window.DL_ARRANQUE;
+    if (typeof f !== 'function') { ARR = null; return null; }
+    try { ARR = f() || null; } catch (e) { ARR = null; }
+    if (ARR && !(ARR.pasos && ARR.pasos.length)) ARR.pasos = [];
+    return ARR;
+  }
+  function arrCuenta() {
+    var hechos = ARR.pasos.filter(function (p) { return p.hecho; }).length;
+    return { hechos: hechos, total: ARR.pasos.length, completo: hechos === ARR.pasos.length };
+  }
+  function arrPropio() { return !st || !st.app || st.app === APP_ACTUAL; }
+  function chipArranque() {
+    if (!arrPropio() || !leerArranque()) return null;
+    var c = arrCuenta();
+    if (c.total && !c.completo) return { t: '🚀 Mis primeros pasos (' + c.hechos + '/' + c.total + ')', a: 'arranque' };
+    if (ARR.resumen) return { t: '📊 Mi resumen de hoy', a: 'resumen' };
+    return null;
+  }
+  function barra(c) {
+    var n = 10, llenos = Math.round(c.hechos / Math.max(1, c.total) * n);
+    return new Array(llenos + 1).join('🟩') + new Array(n - llenos + 1).join('⬜');
+  }
+  function listaArranque(sinNombre) {
+    if (!leerArranque()) return null;
+    var c = arrCuenta();
+    if (!c.total) return resumenArranque();
+    var sig = null;
+    var lineas = ARR.pasos.map(function (p, i) {
+      if (!p.hecho && !sig) sig = p;
+      return (p.hecho ? '✅ ' : '⬜ ') + (i + 1) + '. ' + p.t + (p.pro && !p.hecho ? ' 👑' : '');
+    });
+    var conNom = st && st.nombre && !sinNombre;
+    var tx = (conNom ? st.nombre + ', ' : '') + (c.completo
+      ? (conNom ? '¡c' : '¡C') + 'ompletaste todos los primeros pasos! 🎉 Tu ' + (ARR.que || 'app') + ' ya está trabajando para ti.\n\n'
+      : (conNom ? 't' : 'T') + 'e acompaño a dejar todo listo para que la app empiece a ahorrarte tiempo y plata 💪\n\n') +
+      '*' + (ARR.titulo || 'Tus primeros pasos') + '* · ' + c.hechos + ' de ' + c.total + '\n' + barra(c) + '\n\n' + lineas.join('\n');
+    var chips = [];
+    if (sig) {
+      tx += '\n\n👉 *Sigue:* ' + sig.t;
+      chips.push({ t: '▶️ Hagámoslo: ' + recortar(sig.t, 26), a: 'arr:' + sig.id });
+    }
+    ARR.pasos.forEach(function (p) { if (!p.hecho && p !== sig) chips.push({ t: '⬜ ' + recortar(p.t, 30), a: 'arr:' + p.id }); });
+    if (c.completo && ARR.resumen) chips.push({ t: '📊 Mi resumen de hoy', a: 'resumen' });
+    chips.push({ t: '🙋 Tengo otra pregunta', a: 'menu' });
+    return r(tx, chips);
+  }
+  function recortar(t, n) { t = String(t); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+  function buscarPaso(id) { if (!leerArranque()) return null; for (var i = 0; i < ARR.pasos.length; i++) if (ARR.pasos[i].id === id) return ARR.pasos[i]; return null; }
+  function pasoArranque(id) {
+    var p = buscarPaso(id); if (!p) return null;
+    if (p.hecho) return r('✅ Ese paso ya lo tienes listo: *' + p.t + '*. ¡Bien hecho!', [{ t: '🚀 Ver mis pasos', a: 'arranque' }]);
+    var chips = [];
+    if (p.ir) chips.push({ t: '👉 ' + (p.irTexto || 'Llévame ahí'), a: 'arr_ir:' + p.id });
+    chips.push({ t: '🚀 Ver mis pasos', a: 'arranque' }, { t: '🛠️ No me funciona', a: 'soporte' });
+    return r('*' + p.t + '*' + (p.pro ? ' 👑 (plan PRO)' : '') + '\n\n' + (p.ayuda || '') +
+      '\n\nCuando lo hagas, lo marco solita como listo ✅ y te digo el siguiente.', chips);
+  }
+  function irArranque(id) {
+    var p = buscarPaso(id); if (!p || !p.ir) return;
+    cerrar();
+    setTimeout(function () { try { p.ir(); } catch (e) {} }, 320);
+  }
+  function resumenArranque(sinNombre) {
+    if (!leerArranque() || !ARR.resumen) return null;
+    var c = arrCuenta(), res = ARR.resumen, chips = [];
+    (res.acciones || []).forEach(function (x, i) { if (x && x.ir) chips.push({ t: x.t, a: 'arr_ir:res' + i }); });
+    if (c.total && !c.completo) chips.push({ t: '🚀 Mis primeros pasos (' + c.hechos + '/' + c.total + ')', a: 'arranque' });
+    chips.push({ t: '🙋 Tengo otra pregunta', a: 'menu' });
+    return r((st && st.nombre && !sinNombre ? st.nombre + ', a' : 'A') + 'sí va tu negocio hoy 📊\n\n' + res.texto, chips);
+  }
+  // Las acciones del resumen se buscan como pasos "res0", "res1"…
+  var buscarPasoBase = buscarPaso;
+  buscarPaso = function (id) {
+    if (/^res\d+$/.test(id)) { if (!leerArranque() || !ARR.resumen) return null; var x = (ARR.resumen.acciones || [])[+id.slice(3)]; return x ? { id: id, t: x.t, ir: x.ir } : null; }
+    return buscarPasoBase(id);
+  };
+  function pastilla(texto, numero, alTocar, descartable) {
+    construir();
+    ui.pastilla.querySelector('.pt').textContent = texto;
+    var i = ui.pastilla.querySelector('i'); i.textContent = numero == null ? '' : numero; i.classList.toggle('oculto', numero == null || numero === '');
+    ui.pastilla.querySelector('.px').classList.toggle('oculto', !descartable);
+    ui.pastillaAccion = alTocar || null;
+    ui.pastilla.classList.remove('oculto');
+  }
+  function abrirArranque(que) {
+    abrir();
+    if (st && st.modo === 'nombre') { st.irArranque = que; return; }
+    (function esperarLibre(n) {
+      if (ocupado && n < 40) return setTimeout(function () { esperarLibre(n + 1); }, 150);
+      if (!abierto) return;
+      enviarUsuario(que === 'resumen' ? '📊 Mi resumen de hoy' : '🚀 Mis primeros pasos', function () { return accion(que); });
+    })(0);
+  }
+  function guiaVisible() {
+    var g = document.getElementById('guideCard') || document.querySelector('.guide-card');
+    return !!(g && g.offsetParent !== null);
+  }
+  function revisarArranque() {
+    if (configFija || !leerArranque()) return;
+    var c = arrCuenta();
+    var antes = (arrLeer('hechos') || '').split(',').filter(Boolean);
+    var ahora = ARR.pasos.filter(function (p) { return p.hecho; }).map(function (p) { return p.id; });
+    arrGuardar('hechos', ahora.join(','));
+    var nuevos = arrInicial ? [] : ahora.filter(function (id) { return antes.indexOf(id) < 0; });
+    arrInicial = false;
+    if (abierto) return;
+    // Celebrar un paso recién cumplido
+    if (nuevos.length && c.total) {
+      pastilla(c.completo ? '🎉 ¡Todo listo! Mira tu resumen' : '✅ ¡Paso listo! Vas ' + c.hechos + ' de ' + c.total, null,
+        function () { abrirArranque(c.completo && ARR.resumen ? 'resumen' : 'arranque'); }, true);
+      return;
+    }
+    // Aviso una vez al día: pasos pendientes o resumen del día
+    if (arrAvisoProgramado || arrLeer('aviso') === hoyTxt()) return;
+    var hayPend = c.total && !c.completo;
+    if (!hayPend && !ARR.resumen) return;
+    arrAvisoProgramado = true;
+    setTimeout(function () {
+      if (abierto || guiaVisible() || !leerArranque()) { arrAvisoProgramado = false; return; }
+      var c2 = arrCuenta(), pend = c2.total && !c2.completo;
+      if (!pend && !ARR.resumen) return;
+      arrGuardar('aviso', hoyTxt());
+      pastilla(pend ? '🚀 Te ayudo a arrancar' : '📊 Tu resumen de hoy', pend ? c2.hechos + '/' + c2.total : null,
+        function () { abrirArranque(pend ? 'arranque' : 'resumen'); }, true);
+    }, 6000);
+  }
+  setTimeout(function () { revisarArranque(); setInterval(function () { if (document.visibilityState === 'visible') revisarArranque(); }, 4000); }, 3000);
+
   window.DLChat = {
     abrir: function (texto) { abrir(texto || undefined); },
     // Abrir como si el cliente viniera de una app (web, finanzas, stock, cuadra, comanda, arte)
@@ -1849,7 +2007,10 @@
     defecto: function () { return copiar(DEFECTO); },
     config: function () { return copiar(CFG); },
     cerrar: cerrar,
-    version: '2.1.0',
+    // Arranque guiado: abrir la lista de pasos o el resumen del día
+    arranque: function () { abrirArranque('arranque'); },
+    resumen: function () { abrirArranque('resumen'); },
+    version: '2.2.0',
     // Para pruebas: simula una conversación sin interfaz
     _probar: function (texto, app) {
       var prev = APP_ACTUAL; APP_ACTUAL = app || APP_ACTUAL;
