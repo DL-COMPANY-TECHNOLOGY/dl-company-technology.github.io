@@ -622,6 +622,16 @@
   };
 
   var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa'], problemas: PROBLEMAS_DEF };
+  // Enlaces de pago de Wompi (tarjeta, PSE, Nequi, Bancolombia) por app y plan, en pesos.
+  // Mensuales = 1 mes. Van aquí (no en la configuración editable) para que siempre estén.
+  var WOMPI = {
+    finanzas: { premium: 'OV4adr' }, kids: { pro: 'Bf44BK' }, fiados: { pro: 'DQ1pHX' },
+    despensa: { pro: 'atHfMN' }, catalogo: { pro: 'cXJRY6' }, base: { pro: 'pGDc7Z' },
+    stock: { pro: 'bmUfSf', premium: 'femFnL', empresarial: 'jZOS1H' },
+    cuadra: { pro: '5iLz8i', premium: 'uf7iUS', empresarial: 'muzsXQ' },
+    comanda: { pro: 'H2WIKH', premium: 'eGslQ7' }
+  };
+  function wompiDe(app, plan) { var x = WOMPI[app] && WOMPI[app][plan]; return x ? 'https://checkout.wompi.co/l/' + x : ''; }
   function copiar(o) { return JSON.parse(JSON.stringify(o)); }
 
   // Configuración activa (se reemplaza con la que guardas en la app de administración)
@@ -1020,10 +1030,14 @@
         : meses > 1
           ? '*' + dinero(plan.p * meses) + '* por ' + meses + ' meses (' + dinero(plan.p) + '/mes, 50% de lanzamiento)'
           : '*' + dinero(plan.p) + '*/mes' + (plan.antes ? ' (antes ' + dinero(plan.antes) + ', 50% de lanzamiento)' : '');
+      var wl = !(anual && !a.sinAnual) && !(meses > 1) ? wompiDe(st.app, plan.id) : '';
+      var chipsPlan = [CH.pedido, CH.comprobante, { t: '📋 Ver todos los planes', a: 'planes_todos' }, CH.otra];
+      if (wl) chipsPlan.unshift({ t: '💳 Pagar con Wompi', a: 'abrir:' + wl });
       return r('¡Excelente elección! 🎉\n\n*Plan ' + plan.n + ' de ' + a.nombre + '*\n' + precio + '\n✅ ' + plan.inc +
-        '\n\n*En Colombia (Nequi o Bre-B):*\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar +
+        (wl ? '\n\n*Paga en línea con Wompi* (tarjeta, PSE, Nequi o Bancolombia): toca *💳 Pagar con Wompi*, paga *' + dinero(plan.p) + '* y envíame aquí el comprobante con el botón 📎.' : '') +
+        '\n\n*' + (wl ? 'O por ' : 'En Colombia (') + 'Nequi o Bre-B' + (wl ? ':*' : '):*') + '\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar +
         (conTarjeta(a, plan) ? '\n\n' + a.tarjeta : ''),
-        [CH.pedido, CH.comprobante, { t: '📋 Ver todos los planes', a: 'planes_todos' }, CH.otra]);
+        chipsPlan);
     }
     nota('Preguntó por los planes de ' + a.nombre);
     return r('*Planes de ' + a.nombre + '*' + (hayLanzamiento(a) ? ' 🚀 50% de descuento de lanzamiento' : '') + '\n\n' +
@@ -1037,6 +1051,7 @@
     if (!st.app) return pedirApp('activar', '¿En cuál app quieres activar tu plan?');
     var a = APPS[st.app];
     return r('*Cómo activar tu plan en ' + a.nombre + '* 🔑\n\n*En Colombia (Nequi o Bre-B):*\n1. Elige tu plan y toca *📲 Pedir este plan*.\n2. ' + a.pago + '\n3. ' + a.activar +
+      (WOMPI[st.app] ? '\n\n💳 También puedes pagar en línea con *Wompi* (tarjeta, PSE, Nequi o Bancolombia): elige tu plan y toca *Pagar con Wompi*.' : '') +
       (a.tarjeta ? '\n\n' + a.tarjeta : ''),
       [CH.planes, CH.comprobante, CH.otra]);
   }
@@ -2011,7 +2026,7 @@
     // Arranque guiado: abrir la lista de pasos o el resumen del día
     arranque: function () { abrirArranque('arranque'); },
     resumen: function () { abrirArranque('resumen'); },
-    version: '2.2.0',
+    version: '2.3.0',
     // Para pruebas: simula una conversación sin interfaz
     _probar: function (texto, app) {
       var prev = APP_ACTUAL; APP_ACTUAL = app || APP_ACTUAL;
