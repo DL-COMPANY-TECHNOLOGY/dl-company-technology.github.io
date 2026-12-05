@@ -1034,7 +1034,7 @@
       var chipsPlan = [CH.pedido, CH.comprobante, { t: '📋 Ver todos los planes', a: 'planes_todos' }, CH.otra];
       if (wl) chipsPlan.unshift({ t: '💳 Pagar con Wompi', a: 'abrir:' + wl });
       return r('¡Excelente elección! 🎉\n\n*Plan ' + plan.n + ' de ' + a.nombre + '*\n' + precio + '\n✅ ' + plan.inc +
-        (wl ? '\n\n*Paga en línea con Wompi* (tarjeta, PSE, Nequi o Bancolombia): toca *💳 Pagar con Wompi*, paga *' + dinero(plan.p) + '* y envíame aquí el comprobante con el botón 📎.' : '') +
+        (wl ? '\n\n*Paga en línea con Wompi* (tarjeta, PSE, Nequi o Bancolombia): toca *💳 Pagar con Wompi*, paga *' + dinero(plan.p) + '* y envíame aquí el comprobante con el botón 📎.\nℹ️ En Wompi el pago aparece a nombre de *DL inventario inteligente*: es nuestra cuenta oficial, puedes pagar con confianza.' : '') +
         '\n\n*' + (wl ? 'O por ' : 'En Colombia (') + 'Nequi o Bre-B' + (wl ? ':*' : '):*') + '\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar +
         (conTarjeta(a, plan) ? '\n\n' + a.tarjeta : ''),
         chipsPlan);
@@ -2026,7 +2026,7 @@
     // Arranque guiado: abrir la lista de pasos o el resumen del día
     arranque: function () { abrirArranque('arranque'); },
     resumen: function () { abrirArranque('resumen'); },
-    version: '2.3.0',
+    version: '2.3.1',
     // Para pruebas: simula una conversación sin interfaz
     _probar: function (texto, app) {
       var prev = APP_ACTUAL; APP_ACTUAL = app || APP_ACTUAL;
