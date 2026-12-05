@@ -10,7 +10,7 @@
  *   <script>window.DL_CHAT_APP='stock';</script>
  *   <script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
  *
- * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, base, arte
+ * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, base, citas, arte
  * Respuestas, precios y planes se editan en la app de administración:
  *   https://dl-company-technology.github.io/chat/admin/
  * (lo de este archivo es solo la configuración de respaldo si no hay internet).
@@ -171,6 +171,21 @@
       tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       gratisLocal: 'Los conteos se guardan solo en ese celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
+    },
+    citas: {
+      nombre: 'DL CITAS PRO', icono: '📅', url: WEB + 'dl-citas-pro/',
+      claves: ['dl citas pro', 'dl citas', 'citas pro', 'citas', 'agenda', 'agendar', 'pacientes', 'consultorio', 'recordatorios', 'inasistencias'],
+      desc: 'La agenda de tu consultorio o negocio: agenda citas sin cruces, ten la ficha de cada paciente o cliente, confírmales y recuérdales por WhatsApp con un toque, sabe a quién le toca su control y cuánto facturas.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 30 pacientes o clientes · agenda y horarios libres · recordatorios por WhatsApp · notas de atención · 1 profesional · datos en tu celular' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Pacientes o clientes ilimitados · hasta 10 profesionales con su agenda · copia en la nube · reportes de 6 meses · mensajes sin publicidad · hasta 3 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*, sin perder tu agenda.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* en la app toca *👑 Ver planes → 💳 Pagar con tarjeta* y te enviamos el enlace de pago de *US$ 7*, una sola vez.',
+      sinAnual: true,
+      gratisLocal: 'En el plan *Gratis* la agenda se guarda solo en ese celular. Con *PRO* queda en la nube y la usas en hasta 3 celulares (por ejemplo recepción y consultorio).',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
 
