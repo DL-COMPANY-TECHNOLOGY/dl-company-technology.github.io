@@ -60,7 +60,7 @@
       ],
       pago: PAGO_DEFECTO,
       activar: 'Te enviamos tu *código de activación*. Lo escribes en *👑 Planes y precios → Activar con código* y tu plan empieza de inmediato, sin perder tus datos.',
-      tarjeta: '🌎 *Premium con tarjeta (cualquier país):* *US$ 11 al mes* desde la app en *👑 Planes → 💳 Pagar con tarjeta*. Primero inicia sesión con tu cuenta: el plan *se activa solo* y se renueva cada mes. Lo cancelas cuando quieras.',
+      tarjeta: '🌎 *Premium con tarjeta (cualquier país):* *US$ 11 al mes* desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Primero inicia sesión con tu cuenta: el plan *se activa solo* y se renueva cada mes. Lo cancelas cuando quieras.',
       tarjetaPlan: 'premium',
       login: 'Si eres *cajero*, ingresas con el *código de empresa* y tu usuario. Si olvidaste tu clave, toca *¿Olvidaste tu contraseña?* en el ingreso de cajero y el dueño te genera una clave temporal.',
       gratisLocal: 'En los planes *Gratis* y *Pro* los datos se guardan en ese celular. Para verlos en varios equipos necesitas *Premium* (con nube).',
@@ -154,7 +154,7 @@
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
       activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre* en tu catálogo.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* son *US$ 7* una sola vez. Escríbenos aquí y te enviamos el enlace de pago.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador'], // no usa cuentas: entra con su enlace y clave
     },

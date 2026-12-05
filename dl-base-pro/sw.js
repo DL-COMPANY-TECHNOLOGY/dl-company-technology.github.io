@@ -1,5 +1,5 @@
 // Service worker de DL BASE PRO: permite instalarla y abrirla sin internet.
-var CACHE = 'dl-base-pro-v4-pro';
+var CACHE = 'dl-base-pro-v5-dodo';
 var ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); }));
