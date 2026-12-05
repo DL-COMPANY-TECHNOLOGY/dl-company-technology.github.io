@@ -1281,6 +1281,21 @@
       return procesarTexto(texto);
     }
 
+    // Solo un saludo ("Hola", "Buenas tardes", "Hola, vengo de la app DL BASE PRO"): saludar y mostrar el menú
+    var resto = t.replace(/vengo de (la )?(pagina web|app|aplicacion)/g, ' ');
+    Object.keys(APPS).forEach(function (k) { resto = resto.split(norm(APPS[k].nombre)).join(' '); });
+    resto = resto.replace(/\b(hola|holi|ola|buenas|buenos|buen|dias|dia|tardes|noches|que tal|saludos|dl company|technology|tecnology|como estas|como esta|un saludo)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!resto) {
+      if (!st.app) { var ap = detectarApp(t); if (ap) st.app = ap; }
+      return menuPrincipal(saludo() + (st.nombre ? ', *' + st.nombre + '*' : '') + ' 👋.');
+    }
+
+    // Arranque guiado: "¿cómo empiezo?", "mis primeros pasos", "¿cómo va mi negocio hoy?"
+    if (arrPropio() && leerArranque()) {
+      if (/(primeros pasos|como empiezo|como empezar|por donde empiezo|por donde comienzo|que hago primero|como arranco|arrancar)/.test(t)) { var la = listaArranque(); if (la) return la; }
+      if (/(resumen|como voy|como va mi negocio|como va el negocio|como vamos|como me fue|cuanto llevo|cuanto vendi)/.test(t) && ARR.resumen) { var rs = resumenArranque(); if (rs) return rs; }
+    }
+
     if (st.modo === 'detalles') {
       nota('Detalles: ' + texto.slice(0, 300));
       return r('¡Anotado! ✍️ Si quieres agregar algo más, escríbelo. Cuando termines toca *📨 Enviar a un asesor* y te respondemos aquí mismo.', [{ t: '📨 Enviar a un asesor', a: 'asesor_si' }]);
@@ -2026,7 +2041,7 @@
     // Arranque guiado: abrir la lista de pasos o el resumen del día
     arranque: function () { abrirArranque('arranque'); },
     resumen: function () { abrirArranque('resumen'); },
-    version: '2.3.1',
+    version: '2.4.0',
     // Para pruebas: simula una conversación sin interfaz
     _probar: function (texto, app) {
       var prev = APP_ACTUAL; APP_ACTUAL = app || APP_ACTUAL;
