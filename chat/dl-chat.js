@@ -1859,7 +1859,8 @@
    *   window.DL_ARRANQUE = function () { return {
    *     titulo: 'Tu inventario listo en 5 pasos',
    *     pasos: [{ id, t, hecho, ayuda, ir: fn, irTexto, pro }],
-   *     resumen: { texto, acciones: [{ t, ir: fn }] }   // resultados de hoy
+   *     resumen: { texto, acciones: [{ t, ir: fn }] },  // resultados de hoy
+   *     avisoResumen: false   // opcional: no avisar el resumen (la app ya tiene el suyo)
    *   }; };   // devuelve null si no aplica (sin sesión, cajero, etc.)
    * ARIA avisa los pasos pendientes, celebra cada paso cumplido y,
    * cuando todo está listo, muestra el resumen del día.
@@ -1985,12 +1986,12 @@
     // Aviso una vez al día: pasos pendientes o resumen del día
     if (arrAvisoProgramado || arrLeer('aviso') === hoyTxt()) return;
     var hayPend = c.total && !c.completo;
-    if (!hayPend && !ARR.resumen) return;
+    if (!hayPend && (!ARR.resumen || ARR.avisoResumen === false)) return; // la app ya muestra su propio resumen
     arrAvisoProgramado = true;
     setTimeout(function () {
       if (abierto || guiaVisible() || !leerArranque()) { arrAvisoProgramado = false; return; }
       var c2 = arrCuenta(), pend = c2.total && !c2.completo;
-      if (!pend && !ARR.resumen) return;
+      if (!pend && (!ARR.resumen || ARR.avisoResumen === false)) return;
       arrGuardar('aviso', hoyTxt());
       pastilla(pend ? '🚀 Te ayudo a arrancar' : '📊 Tu resumen de hoy', pend ? c2.hechos + '/' + c2.total : null,
         function () { abrirArranque(pend ? 'arranque' : 'resumen'); }, true);
