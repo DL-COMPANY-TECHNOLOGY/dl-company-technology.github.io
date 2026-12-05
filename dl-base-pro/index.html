@@ -726,6 +726,40 @@ function montarAdmin(){
   B.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{const[c,a]=b.dataset.act.split('|');if(a==='0'&&!confirm('¿Anular este código? Se apaga PRO en los celulares que lo usan.'))return;try{await admRpc('base_desactivar',{p_codigo:c,p_activo:a==='1'});pintarAdmin()}catch(e){}});
 }
 
+/* ARIA: arranque guiado (primeros pasos y resumen de los conteos) */
+const arrM=k=>store('dlbase_arr_'+k,1),arrT=k=>!!load('dlbase_arr_'+k,0);
+document.addEventListener('click',e=>{if(e.target.closest('.chip'))arrM('base');if(e.target.closest('#shareBtn'))arrM('wa')},true);
+document.addEventListener('input',e=>{if(e.target.id==='baseIn'&&num(e.target.value))arrM('base')},true);
+const arrVer=id=>()=>{const b=$(id);if(b){b.scrollIntoView({block:'center',behavior:'smooth'});if(b.tagName==='INPUT')setTimeout(()=>b.focus(),400)}};
+window.DL_ARRANQUE=function(){
+  if($('veil').classList.contains('show')||$('adm')&&$('adm').classList.contains('on'))return null;
+  const dias=new Set(hist.map(h=>new Date(h.ts).toDateString())).size;
+  const pasos=[
+    {id:'base',t:'Elige la base de tu caja',hecho:arrT('base')||st.base!==100000,irTexto:'Elegir mi base',ir:arrVer('baseIn'),
+      ayuda:'Arriba toca la base que dejas en la caja (*$100.000, $200.000…*) o escribe la tuya. Es la plata con la que abres para dar vueltas.'},
+    {id:'contar',t:'Cuenta billetes y monedas',hecho:counted()>0||hist.length>0,irTexto:'Empezar a contar',ir:arrVer('saveBtn'),
+      ayuda:'Con *+* y *−* (o escribiendo) pon cuántos billetes y monedas hay de cada valor. La app suma sola y te dice al instante si *cuadra, falta o sobra*.'},
+    {id:'guardar',t:'Guarda tu conteo',hecho:hist.length>0,irTexto:'Ir a Guardar conteo',ir:arrVer('saveBtn'),
+      ayuda:'Toca *Guardar conteo*: queda en tu historial con la hora y el resultado. Así tienes prueba de cómo dejaste la caja cada día.'},
+    {id:'wa',t:'Envía el resumen por WhatsApp',hecho:arrT('wa'),irTexto:'Enviar el resumen',ir:arrVer('shareBtn'),
+      ayuda:'Manda el conteo al dueño, al socio o al cajero del siguiente turno con un toque: sale con el detalle de billetes y el resultado. Cero discusiones por plata.'},
+    {id:'habito',t:'Cuenta la base 3 días distintos',hecho:dias>=3,irTexto:'Contar hoy',ir:arrVer('saveBtn'),
+      ayuda:'Cuenta al abrir y al cerrar todos los días. Con la constancia ves si la caja se descuadra seguido y a qué hora pasa.'+(dias&&dias<3?'\n\nVas con *'+dias+'* de 3 días.':'')}
+  ];
+  let resumen=null;
+  if(hist.length){
+    const hoyK=new Date().toDateString(),deHoy=hist.filter(h=>new Date(h.ts).toDateString()===hoyK),u=hist[0],l=[];
+    const res=d=>d===0?'✅ cuadró exacto':d<0?'⚠️ faltaron '+fmt(-d):'➕ sobraron '+fmt(d);
+    l.push('🕐 Último conteo ('+u.date+'): '+res(u.diff));
+    l.push('📋 Hoy: *'+deHoy.length+'* conteo(s)'+(deHoy.length?' · '+deHoy.filter(h=>h.diff===0).length+' cuadraron':''));
+    const m=new Date(),mes=hist.filter(h=>{const d=new Date(h.ts);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()});
+    const falt=mes.filter(h=>h.diff<0);
+    if(mes.length)l.push('📅 Este mes: *'+mes.length+'* conteo(s), *'+falt.length+'* con faltante'+(falt.length?' ('+fmt(-falt.reduce((a,h)=>a+h.diff,0))+' en total)':''));
+    resumen={texto:l.join('\n'),acciones:[{t:'🧮 Hacer un conteo',ir:arrVer('saveBtn')}]};
+  }
+  return {titulo:'Tu caja cuadrada en 5 pasos',que:'base',pasos,resumen};
+};
+
 render();
 visita('visitas',true);
 revisarPro();revisarRegresoPago();
@@ -734,6 +768,6 @@ else if(!load('dlbase_guide',0))setTimeout(startGuide,500);
 }
 </script>
 <script>window.DL_CHAT_APP='base';</script>
-<script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
+<script src="https://dl-company-technology.github.io/chat/dl-chat.js?v=3" async></script>
 </body>
 </html>
