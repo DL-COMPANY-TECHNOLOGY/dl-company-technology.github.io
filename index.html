@@ -97,6 +97,16 @@
     .soon h3{margin:4px 0;font-size:20px}
     .soon p{margin:0;color:var(--muted);font-size:14px}
 
+    .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .pain{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+    .pain:hover{border-color:var(--cyan);transform:translateY(-2px)}
+    .pain q{font-size:16px;font-weight:700;color:var(--white);quotes:"“" "”"}
+    .pain span{font-size:14px;color:var(--muted)}
+    .pain b{font-size:13px;color:var(--cyan);margin-top:auto}
+    .promise{font-size:15px;font-weight:800;color:var(--white);margin:0 0 10px}
+    .anchor{max-width:720px;margin:-18px 0 30px;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(231,184,74,.07);border-radius:0 12px 12px 0;color:var(--silver);font-size:15px}
+    @media(max-width:900px){.pains{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.pains{grid-template-columns:1fr}}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
     .step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,#1b6ff0,#3cc8f5);margin-bottom:14px}
@@ -260,10 +270,10 @@
     <div class="wrap hero-grid">
       <div>
         <span class="tag">🇨🇴 APPS HECHAS PARA NEGOCIOS REALES</span>
-        <h1>Deja de perder plata <span class="grad">en tu negocio.</span></h1>
-        <p class="lead">Sabe cuánto vendiste, cuánto ganaste y qué te falta, sin cuadernos ni cuentas a mano. Nuestras apps nacieron en una bodega de verdad y hoy ayudan a tiendas, restaurantes y hogares a tener el control desde el celular.</p>
+        <h1>Duerme tranquilo: <span class="grad">tu negocio, bajo control.</span></h1>
+        <p class="lead">Se acabó la duda de si la caja cuadra, si te robaron mercancía o a dónde se fue la plata. Nuestras apps nacieron en una bodega de verdad, donde el inventario nunca cuadraba, y hoy le dan esa tranquilidad a tiendas, restaurantes y hogares desde el celular.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#dl-finanzas">Explorar aplicaciones ↓</a>
+          <a class="btn btn-primary" href="#te-pasa">¿Qué te quita el sueño? ↓</a>
           <a class="btn btn-ghost" href="#como-comprar">¿Cómo comprar?</a>
         </div>
         <div class="stats">
@@ -273,6 +283,23 @@
         </div>
       </div>
       <div class="hero-logo"><img src="assets/dl-company.png" alt="DL COMPANY TECHNOLOGY"><p>SOLUCIONES QUE SIMPLIFICAN TU DÍA</p></div>
+    </div>
+  </section>
+
+  <section id="te-pasa">
+    <div class="wrap">
+      <div class="intro"><div class="eyebrow">¿Te suena familiar?</div><h2>Toca lo que te pasa y te mostramos la salida.</h2><p class="muted">No vendemos aplicaciones: vendemos noches tranquilas, plata que no se pierde y tiempo para lo que importa.</p></div>
+      <div class="pains">
+        <a class="pain" href="#dl-cuadra-pro"><q>Al final del día la caja no cuadra y no sé por qué.</q><span>Sabes cuánto debe haber, al peso, y el cierre te llega por WhatsApp.</span><b>DL CUADRA PRO →</b></a>
+        <a class="pain" href="#dl-stock-pro"><q>Se me vence la mercancía o me quedo sin lo que más se vende.</q><span>Te avisa qué se vence y te arma el pedido justo al proveedor.</span><b>DL STOCK PRO →</b></a>
+        <a class="pain" href="#dl-fiados"><q>Me deben plata y me da pena cobrar.</q><span>Cobras con un toque por WhatsApp, con tu Nequi o llave Bre-B.</span><b>DL FIADOS →</b></a>
+        <a class="pain" href="#dl-comanda-pro"><q>En la cocina se pierden los pedidos y el cliente se aburre esperando.</q><span>La comanda llega al instante y el mesero sabe cuándo está listo.</span><b>DL COMANDA PRO →</b></a>
+        <a class="pain" href="#dl-finanzas"><q>Gano bien, pero a fin de mes no sé a dónde se fue la plata.</q><span>Ves en qué se va cada peso y te avisa antes de pasarte.</span><b>DL FINANZAS →</b></a>
+        <a class="pain" href="#dl-citas-pro"><q>Los pacientes se olvidan de la cita y me dejan la silla vacía.</q><span>Confirmas y recuerdas cada cita por WhatsApp con un toque.</span><b>DL CITAS PRO →</b></a>
+        <a class="pain" href="#dl-catalogo"><q>Contesto pedidos por WhatsApp todo el día y se me revuelven.</q><span>Tus clientes piden solos desde un enlace y te llega organizado.</span><b>DL CATÁLOGO →</b></a>
+        <a class="pain" href="#dl-kids"><q>Cada noche es una pelea para que los niños hagan sus tareas.</q><span>Las tareas se vuelven misiones con estrellas y premios.</span><b>DL KIDS →</b></a>
+        <a class="pain" href="#dl-despensa"><q>Boto comida vencida y en el mercado compro repetido.</q><span>Sabes qué hay en casa y la lista del mercado se arma sola.</span><b>DL DESPENSA →</b></a>
+      </div>
     </div>
   </section>
 
@@ -856,6 +883,7 @@
 
         <article class="app" style="--accent:#25c58a">
           <div class="app-head"><img src="assets/finanzas.svg" alt="Logo DL FINANZAS"><div><h3>DL FINANZAS</h3><p class="for">Finanzas del hogar · personas y familias</p></div></div>
+          <p class="promise">Llega a fin de mes con plata, no con dudas.</p>
           <p class="desc">Controla tus ingresos, gastos y presupuesto mensual, y descubre en qué se te va la plata.</p>
           <ul>
             <li>Balance mensual y tasa de ahorro</li>
@@ -875,6 +903,7 @@
 
         <article class="app" style="--accent:#2f8cff">
           <div class="app-head"><img src="assets/stock-pro.png" alt="Logo DL STOCK PRO"><div><h3>DL STOCK PRO</h3><p class="for">Inventario inteligente · tiendas, minimercados, bodegas</p></div></div>
+          <p class="promise">Sabes qué tienes, qué se vence y qué falta, sin contar a mano.</p>
           <p class="desc">Controla tus productos, vencimientos y pedidos a proveedores con escáner de código de barras.</p>
           <ul>
             <li>Escáner de códigos y lectura de etiquetas con foto</li>
@@ -893,6 +922,7 @@
 
         <article class="app" style="--accent:#e7b84a">
           <div class="app-head"><img src="assets/cuadra-pro.svg" alt="Logo DL CUADRA PRO"><div><h3>DL CUADRA PRO</h3><p class="for">Ventas + inventario diario · licoreras, tiendas, kioscos</p></div></div>
+          <p class="promise">Cierra el día tranquilo: la caja cuadra al peso.</p>
           <p class="desc">Cuadra tu caja, todos los días. Vende con un toque y descuenta del inventario automáticamente.</p>
           <ul>
             <li>Punto de venta táctil: efectivo o QR, calcula vueltas</li>
@@ -911,6 +941,7 @@
 
         <article class="app" style="--accent:#ff7a3d">
           <div class="app-head"><img src="assets/comanda-pro.svg?v=2" alt="Logo DL COMANDA PRO"><div><h3>DL COMANDA PRO</h3><p class="for">Pedidos en vivo · restaurantes y bares</p></div></div>
+          <p class="promise">Clientes que comen a tiempo y vuelven.</p>
           <p class="desc">Del mesero a la cocina en un toque. Pedido tomado, plato a tiempo.</p>
           <ul>
             <li>El mesero toma el pedido por mesa desde el celular</li>
@@ -930,6 +961,7 @@
 
         <article class="app" style="--accent:#ec4899">
           <div class="app-head"><img src="assets/dl-kids.png" alt="Logo DL KIDS"><div><h3>DL KIDS</h3><p class="for">Hábitos y recompensas · niños de 2 a 12 años</p></div></div>
+          <p class="promise">Hijos con buenos hábitos, casa sin gritos.</p>
           <p class="desc">Tareas sin peleas: misiones, estrellas y premios, con juegos de aprendizaje y videos seguros.</p>
           <ul>
             <li>Misiones de mañana, tarde y noche</li>
@@ -948,6 +980,7 @@
 
         <article class="app" style="--accent:#2563eb">
           <div class="app-head"><img src="assets/dl-fiados.png" alt="Logo DL FIADOS"><div><h3>DL FIADOS</h3><p class="for">Fiados y cobros · tiendas y emprendedores</p></div></div>
+          <p class="promise">Recupera tu plata sin pasar la pena de cobrar.</p>
           <p class="desc">Bota el cuaderno: anota fiados y abonos y cobra por WhatsApp con un toque.</p>
           <ul>
             <li>Fiados y abonos tocando los productos</li>
@@ -966,6 +999,7 @@
 
         <article class="app" style="--accent:#16a34a">
           <div class="app-head"><img src="assets/dl-despensa.png" alt="Logo DL DESPENSA"><div><h3>DL DESPENSA</h3><p class="for">Inventario del hogar · lista del mercado</p></div></div>
+          <p class="promise">Ni comida botada ni compras repetidas.</p>
           <p class="desc">Sabe qué hay en casa, usa primero lo que se vence y arma sola la lista del mercado.</p>
           <ul>
             <li>Despensa por lugares con cantidades</li>
@@ -984,6 +1018,7 @@
 
         <article class="app" style="--accent:#9333ea">
           <div class="app-head"><img src="assets/dl-catalogo.png" alt="Logo DL CATÁLOGO"><div><h3>DL CATÁLOGO</h3><p class="for">Catálogo y pedidos por WhatsApp · tiendas y restaurantes</p></div></div>
+          <p class="promise">Tus clientes piden solos y a ti te llega todo en orden.</p>
           <p class="desc">Tu catálogo en un enlace: tus clientes arman su pedido y te llega organizado por WhatsApp.</p>
           <ul>
             <li>Productos con foto, ofertas y categorías</li>
@@ -1002,6 +1037,7 @@
 
         <article class="app" style="--accent:#d4af37">
           <div class="app-head"><img src="assets/dl-base-pro.png" alt="Logo DL BASE PRO"><div><h3>DL BASE PRO</h3><p class="for">Base de la caja · tiendas y restaurantes</p></div></div>
+          <p class="promise">Entregas y recibes turno sin discusiones.</p>
           <p class="desc">Cuenta billetes y monedas y sabe al instante si la base de tu caja cuadra.</p>
           <ul>
             <li>Bases rápidas o la que uses</li>
@@ -1020,6 +1056,7 @@
 
         <article class="app" style="--accent:#0891b2">
           <div class="app-head"><img src="assets/dl-citas.png" alt="Logo DL CITAS PRO"><div><h3>DL CITAS PRO</h3><p class="for">Agenda de citas · consultorios y negocios</p></div></div>
+          <p class="promise">Agenda llena, cero sillas vacías.</p>
           <p class="desc">Agenda sin cruces, ficha de pacientes y recordatorios por WhatsApp para que no te dejen la silla vacía.</p>
           <ul>
             <li>Agenda por bloques y horas libres</li>
@@ -1086,9 +1123,9 @@
 
   <section id="como-comprar">
     <div class="wrap">
-      <div class="intro"><div class="eyebrow">Cómo comprar</div><h2>Empieza hoy en tres pasos.</h2></div>
+      <div class="intro"><div class="eyebrow">Cómo comprar</div><h2>Empieza hoy, sin riesgo, en tres pasos.</h2></div>
       <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Pruébala gratis</h3><p>Abre la app desde el botón “Probar gratis”, crea tu cuenta e instálala en tu celular desde el navegador.</p></div>
+        <div class="step"><div class="n">1</div><h3>Pruébala gratis</h3><p>Abre la app desde el botón “Probar gratis”, crea tu cuenta e instálala en tu celular desde el navegador. Úsala y compruébalo tú mismo antes de pagar.</p></div>
         <div class="step"><div class="n">2</div><h3>Escríbele a ARIA</h3><p>Toca cualquier botón de compra: ARIA, nuestra asistente, te muestra los planes y los datos para el pago.</p></div>
         <div class="step"><div class="n">3</div><h3>Activamos tu plan</h3><p>Apenas confirmamos el pago, activamos tu plan o te enviamos un código de activación para escribirlo en la app. Sin perder tus datos.</p></div>
       </div>
@@ -1097,7 +1134,8 @@
 
   <section class="plans" id="planes">
     <div class="wrap">
-      <div class="intro"><div class="eyebrow">Planes y precios</div><h2>Paga solo por lo que necesitas.</h2><p class="muted">Algunas apps son de pago único y otras mensuales. Elige tu moneda:</p><div class="curs" role="group" aria-label="Moneda"><button type="button" class="cur-btn on" data-cur="COP">🇨🇴 COP</button><button type="button" class="cur-btn" data-cur="USD">🇺🇸 USD</button></div></div>
+      <div class="intro"><div class="eyebrow">Planes y precios</div><h2>Cuesta menos que lo que hoy se te pierde.</h2><p class="muted">Algunas apps son de pago único y otras mensuales. Elige tu moneda:</p><div class="curs" role="group" aria-label="Moneda"><button type="button" class="cur-btn on" data-cur="COP">🇨🇴 COP</button><button type="button" class="cur-btn" data-cur="USD">🇺🇸 USD</button></div></div>
+      <p class="anchor">💡 Piénsalo así: un solo producto vencido, un fiado que no se cobró o un descuadre de caja suele costar más que el plan. La app se paga sola desde el primer mes.</p>
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" aria-selected="true" data-set="finanzas">DL FINANZAS</button>
         <button class="tab" role="tab" aria-selected="false" data-set="stock">DL STOCK PRO</button>
@@ -1195,7 +1233,7 @@
 
   <section class="story" id="nosotros">
     <div class="wrap story-grid">
-      <div><div class="eyebrow">Sobre nosotros</div><h2>Una idea nacida de una necesidad real.</h2><p>Todo empezó con un problema de inventario en una bodega - supermercado mayorista donde trabajaba nuestro CEO y fundador, <b style="color:#fff">Lenin Alexander Benjumea Niño</b>. Para organizar mejor los productos creó su propia aplicación, y descubrió que la misma solución podía ayudar a otros compañeros y negocios.</p><p>De ahí nació DL COMPANY -TECHNOLOGY-: convertir los problemas del día a día de tiendas, restaurantes y hogares en herramientas digitales sencillas.</p></div>
+      <div><div class="eyebrow">Sobre nosotros</div><h2>Sabemos lo que se siente, porque lo vivimos.</h2><p>Todo empezó en una bodega - supermercado mayorista donde trabajaba nuestro CEO y fundador, <b style="color:#fff">Lenin Alexander Benjumea Niño</b>. El inventario se llevaba en cuadernos, los conteos nunca cuadraban y siempre quedaba la duda de dónde estaba la diferencia. Cansado de esa angustia, creó su propia aplicación, y descubrió que la misma solución podía ayudar a otros compañeros y negocios.</p><p>De ahí nació DL COMPANY -TECHNOLOGY-: convertir los problemas del día a día de tiendas, restaurantes y hogares en herramientas digitales sencillas.</p></div>
       <div class="quote"><div class="eyebrow">Nuestro propósito</div><h3>Transformamos problemas reales en soluciones tecnológicas.</h3><p class="muted"><b style="color:#fff">Misión:</b> desarrollar aplicaciones intuitivas y confiables que resuelvan necesidades cotidianas de personas y negocios.</p><p class="muted"><b style="color:#fff">Visión:</b> ser reconocidos en Colombia por crear soluciones digitales que aporten valor real.</p></div>
     </div>
   </section>
