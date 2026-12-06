@@ -1085,12 +1085,23 @@
     return r('Claro que sí, te ayudo con tu plan de *' + a.nombre + '* 👑. ¿Qué pasó?', chips);
   }
 
-  function pagado() {
+  function pagado(txt) {
     var a = st.app ? APPS[st.app] : null;
+    txt = String(txt || '');
+    var correo = (txt.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i) || [])[0] || '';
+    var t = norm(txt);
+    // ¿ya dijo qué plan pagó? (en el mensaje de la app a veces queda vacío: "Plan y periodo que pagué:")
+    var plan = /\b(pro|premium|empresarial|completa|mensual|anual|1 mes|un mes|meses|ano|semana|unico)\b/.test(t.replace(/plan y periodo que pague/g, ''));
+    var dijoAdjunto = /adjunt|te envio el comprobante|aqui esta el comprobante/.test(t);
     nota('Dice que ya realizó el pago');
+    if (correo) nota('Correo: ' + correo.toLowerCase());
     pedirAsesor(st);
-    return r('¡Gracias por tu pago! 🙌\n\n1. Envía aquí la *foto del comprobante* con el botón 📎 (abajo, junto a donde escribes).\n2. Escribe el *correo* de tu cuenta' +
-      (a ? ' de ' + a.nombre : '') + '.\n\nUn asesor lo verifica y te responde *aquí mismo*. ' + (a ? a.activar : ''), [{ t: '📎 Adjuntar comprobante', a: 'adjuntar' }]);
+    var pasos = [], n = 1;
+    pasos.push(n++ + '. ' + (dijoAdjunto ? '📎 *Todavía no me llega la foto del comprobante.* Tócala con el botón 📎 (abajo, junto a donde escribes) y elige la imagen.' : 'Envía aquí la *foto del comprobante* con el botón 📎 (abajo, junto a donde escribes).'));
+    if (!correo) pasos.push(n++ + '. Escribe el *correo* de tu cuenta' + (a ? ' de ' + a.nombre : '') + '.');
+    if (!plan) pasos.push(n++ + '. Dime qué *plan* pagaste y por *cuánto tiempo*.');
+    return r('¡Gracias por tu pago! 🙌' + (correo ? '\n\n✅ Anoté tu correo: *' + correo.toLowerCase() + '*' : '') + '\n\n' + pasos.join('\n') +
+      '\n\nUn asesor lo verifica y te responde *aquí mismo*. ' + (a ? a.activar : ''), [{ t: '📎 Adjuntar comprobante', a: 'adjuntar' }]);
   }
 
   function pagoTarjeta() {
@@ -1221,6 +1232,7 @@
 
   // ----- primer mensaje (lo que traía el botón) -----
   function interpretarPrimero(texto) {
+    textoCrudo = String(texto || '');
     var t = norm(texto);
     // La app de origen manda: si el cliente viene de una app, no se cambia.
     if (!st.app) { var app = detectarApp(t.replace(/vengo de la pagina web/, '')); if (app) st.app = app; }
@@ -1235,6 +1247,7 @@
     return resp;
   }
 
+  var textoCrudo = ''; // lo último que escribió el cliente, sin normalizar (para sacar el correo)
   function interpretar(t, primero) {
     var planId = detectarPlan(t);
     var anual = /anual|14 meses/.test(t);
@@ -1245,7 +1258,7 @@
       if (!st.app) return pedirApp('pago_tarjeta', '¿En cuál app pagaste con tarjeta?');
       if (APPS[st.app].tarjeta) return pagoTarjeta();
     }
-    if (/(ya )?(realice|hice|pague|envie|transferi|consigne) (mi |el )?pago|ya pague|comprobante/.test(t)) return pagado();
+    if (/(ya )?(realice|hice|pague|envie|transferi|consigne) (mi |el )?pago|ya pague|comprobante/.test(t)) return pagado(textoCrudo);
     if (/problemas? para acceder a un plan|problema con (el|mi) plan|codigo no (sirve|funciona)|no me (llego|ha llegado) el codigo/.test(t)) return problemaPlan();
     if (/codigo/.test(t) && /(no (sirve|funciona|deja|acepta)|invalido|incorrecto)/.test(t)) { if (!st.app) return pedirApp('codigo_malo'); return codigoMalo(); }
     if (/(^|\s)(asesor|humano|una persona|hablar con alguien|agente)(\s|$)/.test(t)) return accion('asesor');
@@ -1280,6 +1293,7 @@
 
   // ----- cada mensaje escrito por el cliente -----
   function procesarTexto(texto) {
+    textoCrudo = String(texto || '');
     var t = norm(texto);
     if (!t) return null;
     if (st.estado === 'humano') {
@@ -1649,6 +1663,7 @@
         s2.vistos[m.id] = 1;
         if (todo) burbuja(m.texto || (m.adjunto ? '📎 Adjunto' : ''), m.de === 'cliente' ? 'yo' : m.de === 'admin' ? 'asesor' : 'bot', { historial: true });
         else if (m.de === 'admin') { burbuja(m.texto, 'asesor', { historial: true }); pintarChips([]); }
+        else if (m.de === 'asistente' && String(m.texto || '').charAt(0) === '\u2063') burbuja(m.texto.slice(1), 'bot', { historial: true });
       });
       if (res.estado && res.estado !== s2.estado) {
         s2.estado = res.estado; // 'resuelta' se guarda tal cual para no volver a preguntar
@@ -2057,7 +2072,7 @@
     // Arranque guiado: abrir la lista de pasos o el resumen del día
     arranque: function () { abrirArranque('arranque'); },
     resumen: function () { abrirArranque('resumen'); },
-    version: '2.4.0',
+    version: '2.5.0',
     // Para pruebas: simula una conversación sin interfaz
     _probar: function (texto, app) {
       var prev = APP_ACTUAL; APP_ACTUAL = app || APP_ACTUAL;

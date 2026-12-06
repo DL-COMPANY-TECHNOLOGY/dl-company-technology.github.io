@@ -306,13 +306,13 @@
   // Si Google venció el registro (o se borraron los datos del navegador), se renueva solo.
   var ultimaRevisionAvisos = 0;
   async function revisarAvisos(forzar) {
-    if (!avisosPosibles()) { avisosActivos = false; return; }
+    if (!avisosPosibles()) { avisosActivos = false; avisosRevisados = true; return; }
     if (!forzar && Date.now() - ultimaRevisionAvisos < 5 * 60000) return;
     ultimaRevisionAvisos = Date.now();
     var antes = avisosActivos;
     avisosActivos = false;
     try {
-      if (Notification.permission !== 'granted') return;
+      if (Notification.permission !== 'granted') throw 'sin permiso';
       // sin sesión el servidor no deja ver los registros: no tocar nada (si no, se dañaba el registro bueno)
       var ses = (await sb.auth.getSession()).data.session;
       if (!ses) { avisosActivos = antes; return; }
@@ -329,7 +329,8 @@
       var u = await sb.from('chatbot_push_admin').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0, 200) });
       avisosActivos = !u.error;
     } catch (e) {}
-    if (antes !== avisosActivos && tab === 'chats' && !chatAbierto) pintar();
+    var primera = !avisosRevisados; avisosRevisados = true;
+    if ((primera || antes !== avisosActivos) && !chatAbierto) pintar();
   }
   async function activarAvisos() {
     if (!avisosPosibles()) { aviso('Este navegador no permite avisos. Usa Chrome en Android.', true); return; }
@@ -407,13 +408,26 @@
   document.querySelectorAll('nav button').forEach(function (b) {
     b.onclick = function () { irA(b.dataset.t); if (b.dataset.t === 'chats') cargarChats().then(function () { if (tab === 'chats' && !chatAbierto) pintar(); }); };
   });
+  // Aviso grande y en todas las pestañas cuando las notificaciones están apagadas en este celular
+  var avisosRevisados = false;
+  function bloqueAvisos() {
+    if (avisosActivos || !avisosRevisados) return '';
+    var negado = window.Notification && Notification.permission === 'denied';
+    return '<div style="background:#3b0d12;border:1px solid #ef4444;border-radius:14px;padding:12px 14px;margin-bottom:12px">' +
+      '<b style="color:#fecaca">⚠️ Los avisos están APAGADOS en este celular</b>' +
+      '<p style="margin:6px 0 10px;color:#fecaca;font-size:14px">No te vas a enterar cuando un cliente te necesite o te escriba.</p>' +
+      (negado
+        ? '<p style="margin:0;color:#fde68a;font-size:14px">Chrome tiene bloqueadas las notificaciones de ARIA. Toca el <b>candado 🔒</b> junto a la dirección (o mantén presionado el ícono de ARIA → <b>Información de la app</b>) → <b>Notificaciones</b> → <b>Permitir</b>, y vuelve a abrir ARIA.</p>'
+        : '<button class="btn oro" data-a="activarAvisos" style="width:100%">🔔 Activar avisos en este celular</button>') +
+      '</div>';
+  }
   function pintar() {
     var v = $('#vista');
-    if (tab === 'chats') v.innerHTML = vistaChats();
-    if (tab === 'respuestas') v.innerHTML = vistaRespuestas();
-    if (tab === 'apps') v.innerHTML = vistaApps();
-    if (tab === 'pendientes') v.innerHTML = vistaPendientes();
-    if (tab === 'ajustes') v.innerHTML = vistaAjustes();
+    if (tab === 'chats') v.innerHTML = bloqueAvisos() + vistaChats();
+    if (tab === 'respuestas') v.innerHTML = bloqueAvisos() + vistaRespuestas();
+    if (tab === 'apps') v.innerHTML = bloqueAvisos() + vistaApps();
+    if (tab === 'pendientes') v.innerHTML = bloqueAvisos() + vistaPendientes();
+    if (tab === 'ajustes') v.innerHTML = bloqueAvisos() + vistaAjustes();
     enlazar(v);
     if (tab === 'ajustes') enlazarRecordatorios(v);
   }
@@ -456,9 +470,7 @@
     var nec = convs.filter(function (c) { return c.estado === 'humano'; }).length;
     var h = bloqueInstalar() + '<h2>💬 Chats</h2><p class="ayuda">Todas las conversaciones del asistente. Las que dicen <b>Te necesita</b> esperan tu respuesta; ' +
       'puedes entrar a cualquiera y escribirle al cliente: le llega en el mismo chat de la app.</p>';
-    h += avisosActivos
-      ? '<div class="fila" style="margin-bottom:10px"><small style="color:var(--sub);flex:1">🔔 Avisos activos en este celular</small><button class="btn peq" data-a="probarAviso">Probar aviso</button></div>'
-      : '<button class="btn oro" data-a="activarAvisos" style="width:100%;margin-bottom:12px">🔔 Recibir un aviso cuando un cliente me necesite</button>';
+    if (avisosActivos) h += '<div class="fila" style="margin-bottom:10px"><small style="color:var(--sub);flex:1">🔔 Avisos activos en este celular</small><button class="btn peq" data-a="probarAviso">Probar aviso</button></div>';
     h += '<div class="chips" style="margin-bottom:12px">' +
       [['necesitan', '👨‍💻 Te necesitan (' + nec + ')'], ['todas', 'Todas'], ['resueltas', '✅ Resueltas']].map(function (x) {
         return '<button type="button" class="chip' + (filtroChats === x[0] ? ' on' : '') + '" data-fchats="' + x[0] + '">' + x[1] + '</button>';
