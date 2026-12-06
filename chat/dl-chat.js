@@ -183,7 +183,7 @@
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
       activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *un mes* desde ese día; cada mes que renuevas se suma al *mismo código*.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* en la app toca *👑 Ver planes → 💳 Suscribirme con tarjeta* y te enviamos el enlace de pago de *US$ 7 al mes*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* *US$ 7 al mes* desde la app en *👑 Ver planes → 💳 Suscribirme con tarjeta*. Al volver a la app, PRO *se activa solo* y se renueva cada mes sin que tengas que escribirnos. Lo cancelas cuando quieras.',
       sinAnual: true,
       gratisLocal: 'En el plan *Gratis* la agenda se guarda solo en ese celular. Con *PRO* queda en la nube y la usas en hasta 3 celulares (por ejemplo recepción y consultorio).',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
@@ -315,7 +315,7 @@
         finanzas: '*DL FINANZAS Completa es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         kids: '*DL KIDS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         fiados: '*DL FIADOS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
-        citas: '*DL CITAS PRO* es una *suscripción mensual* de *$20.000* (o *US$ 7*): cada mes que pagas se le suma al *mismo código*, no tienes que escribir nada nuevo. *No hay cobros automáticos* por Nequi o Bre-B: si no renuevas, al vencer (con 3 días de gracia) la app vuelve al plan Gratis *sin borrar tu agenda*, y tu copia en la nube te espera para cuando renueves. Para renovar, en la app toca *👑 Ver planes → 🔄 Renovar mi PRO*.',
+        citas: '*DL CITAS PRO* es una *suscripción mensual* de *$20.000* (o *US$ 7*).\n\n*Pagando por Nequi o Bre-B* no hay cobros automáticos: cada mes que pagas se le suma al *mismo código*. Si no renuevas, al vencer (con 3 días de gracia) la app vuelve al plan Gratis *sin borrar tu agenda*. Para renovar, en la app toca *👑 Ver planes → 🔄 Renovar mi PRO*.\n\n*Si pagaste con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*.',
         despensa: '*DL DESPENSA PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         stock: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
         cuadra: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
