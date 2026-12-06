@@ -637,6 +637,33 @@
     mensajeDespedida: '¡Con mucho gusto! 😊 Fue un placer ayudarte. Si necesitas algo más, aquí estoy.\n\n— *{empresa}*',
   };
 
+  // NEUROVENTAS: ARIA le vende a la mente, no a la gente. Primero el dolor y la promesa
+  // (tranquilidad, plata, tiempo), después las funciones y el precio.
+  var NEURO = {
+    stock:    { dolor: '📦 Se me vence o se me pierde mercancía', promesa: 'Duerme tranquilo: sabes qué tienes, qué se vence y qué falta, sin contar a mano.', ancla: 'Un solo producto vencido o perdido suele costar más que el plan del mes.' },
+    cuadra:   { dolor: '💵 La caja no me cuadra', promesa: 'Cierra el día tranquilo: sabes cuánto debe haber en caja, al peso.', ancla: 'Un solo descuadre de caja suele costar más que el plan del mes.' },
+    fiados:   { dolor: '🙈 Me deben plata y me da pena cobrar', promesa: 'Recupera la plata que te deben sin pasar la pena de cobrar cara a cara.', ancla: 'Con recuperar un solo fiado, la app ya se pagó sola.' },
+    comanda:  { dolor: '🍽️ Se pierden pedidos en la cocina', promesa: 'Clientes que comen a tiempo y vuelven: cero comandas perdidas.', ancla: 'Un plato equivocado o una mesa que se va molesta cuesta más que el plan del mes.' },
+    finanzas: { dolor: '💸 No sé a dónde se va mi plata', promesa: 'Llega a fin de mes con plata, no con dudas.', ancla: 'Con detectar un solo gasto hormiga, la app se paga sola, y la pagas una sola vez.' },
+    citas:    { dolor: '📅 Me dejan la silla vacía', promesa: 'Agenda llena y cero sillas vacías: tus pacientes llegan porque se acuerdan.', ancla: 'Una sola cita perdida vale más que el plan.' },
+    catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó, y la pagas una sola vez.' },
+    base:     { dolor: '🧮 Contar la base me toma mucho', promesa: 'Entregas y recibes turno sin discusiones: la base cuadrada en un minuto.', ancla: 'Un solo billete mal contado cuesta más que la app, y la pagas una sola vez.' },
+    kids:     { dolor: '😤 Peleo con mis hijos por las tareas', promesa: 'Hijos con buenos hábitos y una casa sin gritos.', ancla: 'Cuesta menos que una salida en familia, y la pagas una sola vez.' },
+    despensa: { dolor: '🥫 Boto comida y compro repetido', promesa: 'Ni comida botada ni compras repetidas: tu casa surtida y tu bolsillo cuidado.', ancla: 'Con lo que dejas de botar en un mes, la app se paga sola, y la pagas una sola vez.' },
+  };
+  // Los textos de NEURO son el valor por defecto: se editan en la administración (Apps y planes).
+  // Un campo vacío en la administración apaga ese texto para esa app.
+  var CAMPOS_NEURO = ['dolor', 'promesa', 'ancla'];
+  function completarNeuro(apps) {
+    Object.keys(apps || {}).forEach(function (k) {
+      var a = apps[k], n = NEURO[k]; if (!a || !n) return;
+      CAMPOS_NEURO.forEach(function (f) { if (!(f in a)) a[f] = n[f]; });
+    });
+    return apps;
+  }
+  completarNeuro(APPS_DEF);
+  function neuro(k) { return (APPS && APPS[k]) || {}; }
+
   var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa'], problemas: PROBLEMAS_DEF };
   // Enlaces de pago de Wompi (tarjeta, PSE, Nequi, Bancolombia) por app y plan, en pesos.
   // Mensuales = 1 mes. Van aquí (no en la configuración editable) para que siempre estén.
@@ -658,7 +685,7 @@
     CFG = {
       version: 1,
       general: Object.assign(base.general, c.general || {}),
-      apps: c.apps && Object.keys(c.apps).length ? c.apps : base.apps,
+      apps: completarNeuro(c.apps && Object.keys(c.apps).length ? c.apps : base.apps),
       orden_apps: c.orden_apps && c.orden_apps.length ? c.orden_apps : base.orden_apps,
       problemas: Array.isArray(c.problemas) ? c.problemas : base.problemas,
     };
@@ -1003,22 +1030,6 @@
   };
 
   function r(texto, chips) { return { texto: texto, chips: chips || [] }; }
-
-  // NEUROVENTAS: ARIA le vende a la mente, no a la gente. Primero el dolor y la promesa
-  // (tranquilidad, plata, tiempo), después las funciones y el precio.
-  var NEURO = {
-    stock:    { dolor: '📦 Se me vence o se me pierde mercancía', promesa: 'Duerme tranquilo: sabes qué tienes, qué se vence y qué falta, sin contar a mano.', ancla: 'Un solo producto vencido o perdido suele costar más que el plan del mes.' },
-    cuadra:   { dolor: '💵 La caja no me cuadra', promesa: 'Cierra el día tranquilo: sabes cuánto debe haber en caja, al peso.', ancla: 'Un solo descuadre de caja suele costar más que el plan del mes.' },
-    fiados:   { dolor: '🙈 Me deben plata y me da pena cobrar', promesa: 'Recupera la plata que te deben sin pasar la pena de cobrar cara a cara.', ancla: 'Con recuperar un solo fiado, la app ya se pagó sola.' },
-    comanda:  { dolor: '🍽️ Se pierden pedidos en la cocina', promesa: 'Clientes que comen a tiempo y vuelven: cero comandas perdidas.', ancla: 'Un plato equivocado o una mesa que se va molesta cuesta más que el plan del mes.' },
-    finanzas: { dolor: '💸 No sé a dónde se va mi plata', promesa: 'Llega a fin de mes con plata, no con dudas.', ancla: 'Con detectar un solo gasto hormiga, la app se paga sola, y la pagas una sola vez.' },
-    citas:    { dolor: '📅 Me dejan la silla vacía', promesa: 'Agenda llena y cero sillas vacías: tus pacientes llegan porque se acuerdan.', ancla: 'Una sola cita perdida vale más que el plan.' },
-    catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó, y la pagas una sola vez.' },
-    base:     { dolor: '🧮 Contar la base me toma mucho', promesa: 'Entregas y recibes turno sin discusiones: la base cuadrada en un minuto.', ancla: 'Un solo billete mal contado cuesta más que la app, y la pagas una sola vez.' },
-    kids:     { dolor: '😤 Peleo con mis hijos por las tareas', promesa: 'Hijos con buenos hábitos y una casa sin gritos.', ancla: 'Cuesta menos que una salida en familia, y la pagas una sola vez.' },
-    despensa: { dolor: '🥫 Boto comida y compro repetido', promesa: 'Ni comida botada ni compras repetidas: tu casa surtida y tu bolsillo cuidado.', ancla: 'Con lo que dejas de botar en un mes, la app se paga sola, y la pagas una sola vez.' },
-  };
-  function neuro(k) { return NEURO[k] || {}; }
 
   function menuPrincipal(prefijo) {
     var a = st.app ? APPS[st.app] : null;
@@ -1411,9 +1422,10 @@
     if (a === 'todo') return todo();
     if (a === 'medida') return aLaMedida();
     if (a === 'apps') {
-      var dolores = Object.keys(NEURO).filter(function (k) { return APPS[k]; });
+      var dolores = Object.keys(NEURO).concat(Object.keys(APPS)).filter(function (k, i, l) { return l.indexOf(k) === i && APPS[k] && APPS[k].dolor; });
+      if (!dolores.length) return accion('apps_lista');
       return r('Cuéntame, ¿qué es lo que más te preocupa hoy? 🤔\n\nToca lo que te pasa y te muestro cómo dejar de sufrirlo 👇',
-        dolores.map(function (k) { return { t: NEURO[k].dolor, a: 'info:' + k }; }).concat([{ t: '📱 Ver todas las apps', a: 'apps_lista' }]));
+        dolores.map(function (k) { return { t: APPS[k].dolor, a: 'info:' + k }; }).concat([{ t: '📱 Ver todas las apps', a: 'apps_lista' }]));
     }
     if (a === 'apps_lista') return r('Estas son nuestras apps 📱. Todas se pueden *probar gratis*:',
       ORDEN_APPS.map(function (k) { return { t: APPS[k].icono + ' ' + APPS[k].nombre, a: 'info:' + k }; }).concat([{ t: '🩺 Control de pacientes (pronto)', a: 'pacientes' }]));

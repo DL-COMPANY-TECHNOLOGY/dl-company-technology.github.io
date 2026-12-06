@@ -224,7 +224,10 @@
     var c = (r.data && r.data.config) || base;
     // completar campos que falten
     c.general = Object.assign(base.general, c.general || {});
-    c.apps = c.apps || base.apps; c.orden_apps = c.orden_apps || base.orden_apps; c.problemas = c.problemas || base.problemas;
+    c.apps = c.apps || base.apps;
+    // textos de neuroventas que aún no estén guardados en la nube
+    Object.keys(c.apps).forEach(function (k) { var b = base.apps[k]; if (!b) return; ['dolor', 'promesa', 'ancla'].forEach(function (f) { if (!(f in c.apps[k]) && b[f]) c.apps[k][f] = b[f]; }); });
+    c.orden_apps = c.orden_apps || base.orden_apps; c.problemas = c.problemas || base.problemas;
     guardado = copiar(c); draft = copiar(c); limpio();
     await cargarPendientes();
     await cargarChats();
@@ -713,6 +716,11 @@
         '<div class="fila"><div class="campo" style="width:70px"><label>Ícono</label><input type="text" data-f="icono" value="' + esc(a.icono) + '"></div>' +
         '<div class="campo" style="flex:1"><label>Nombre</label><input type="text" data-f="nombre" value="' + esc(a.nombre) + '"></div></div>' +
         campo('Descripción', '<textarea data-f="desc" style="min-height:80px">' + esc(a.desc) + '</textarea>') +
+        '<div class="bloque" style="margin:4px 0 12px"><b style="display:block;margin-bottom:4px">🧠 Neuroventas — véndele a la mente</b><small style="color:var(--sub);font-size:12px;display:block;margin-bottom:8px">Primero el dolor y la tranquilidad que gana el cliente; después las funciones y el precio. Deja un campo vacío para no usarlo.</small>' +
+        campo('Dolor del cliente (botón de "¿Qué te quita el sueño?")', '<input type="text" data-f="dolor" value="' + esc(a.dolor || '') + '" placeholder="Ej: 💵 La caja no me cuadra">') +
+        campo('Promesa (va primero al presentar la app)', '<textarea data-f="promesa" style="min-height:60px" placeholder="Ej: Cierra el día tranquilo: sabes cuánto debe haber en caja, al peso.">' + esc(a.promesa || '') + '</textarea>') +
+        campo('Anclaje de precio (va antes de los planes)', '<textarea data-f="ancla" style="min-height:60px" placeholder="Ej: Un solo descuadre de caja suele costar más que el plan del mes.">' + esc(a.ancla || '') + '</textarea>') +
+        '</div>' +
         campo('Enlace de la app', '<input type="text" data-f="url" value="' + esc(a.url) + '">') +
         campo('Palabras con las que el cliente nombra esta app (separadas por coma)', '<input type="text" data-f="claves" data-lista="1" value="' + esc((a.claves || []).join(', ')) + '">') +
         campo('Cómo se paga', '<textarea data-f="pago" style="min-height:70px">' + esc(a.pago) + '</textarea>') +
