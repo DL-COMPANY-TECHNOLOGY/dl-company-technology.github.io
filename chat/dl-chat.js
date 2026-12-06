@@ -182,7 +182,7 @@
       desc: 'La agenda de tu consultorio o negocio: agenda citas sin cruces, ten la ficha de cada paciente o cliente, confírmales y recuérdales por WhatsApp con un toque, sabe a quién le toca su control y cuánto facturas.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 30 pacientes o clientes · agenda y horarios libres · recordatorios por WhatsApp · notas de atención · 1 profesional · datos en tu celular' },
-        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, inc: 'Pacientes o clientes ilimitados · hasta 10 profesionales con su agenda · copia en la nube · reportes de 6 meses · mensajes sin publicidad · hasta 3 celulares · se renueva cada mes' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, oferta: 'Oferta de 24 horas desde que abres los planes, pagando por Nequi o Bre-B: *el año completo por $20.000*. Después del año sigues por *$10.000 al mes* (mitad de precio).', inc: 'Pacientes o clientes ilimitados · hasta 10 profesionales con su agenda · copia en la nube · reportes de 6 meses · mensajes sin publicidad · hasta 3 celulares · se renueva cada mes' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
       activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *un mes* desde ese día; cada mes que renuevas se suma al *mismo código*.',
