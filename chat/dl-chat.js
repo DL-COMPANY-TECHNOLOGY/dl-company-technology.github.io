@@ -36,14 +36,14 @@
       nombre: 'DL FINANZAS', icono: '💰', url: WEB + 'dl-finanzas/',
       claves: ['dl finanzas', 'finanzas', 'gastos', 'presupuesto'],
       desc: 'Controla los ingresos, gastos y presupuesto de tu hogar: balance del mes, gastos por categoría, semáforo de presupuesto y tendencia de 6 meses.',
-      prueba: '🎁 Al crear tu cuenta tienes *30 días con toda la app gratis*. Después sigues gratis con 10 movimientos al mes, o compras *DL FINANZAS Completa* una sola vez.',
+      prueba: '🎁 Al crear tu cuenta tienes *30 días con toda la app gratis*. Cuando termina, tienes *24 horas* para llevarte *DL FINANZAS Completa por 1 año al precio de 1 mes*.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 10 movimientos al mes · resumen, balance y gráficas · datos en tu celular' },
-        { id: 'premium', n: 'Completa 👑', p: 20000, unico: true, usd: 7, inc: 'Movimientos ilimitados · nube en todos tus equipos · Excel y respaldos · tendencia de 6 meses · todas las actualizaciones' },
+        { id: 'premium', n: 'Completa 👑', p: 20000, usd: 7, oferta: 'Oferta de 24 horas al terminar la prueba: *el año completo por $20.000* (US$ 7). Después del año sigues por *$10.000 al mes* (mitad de precio).', inc: 'Movimientos ilimitados · nube en todos tus equipos · Excel y respaldos · tendencia de 6 meses · todas las actualizaciones' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
-      activar: 'Te enviamos tu *código* y lo escribes en el menú *⋮ → Activar membresía*. Queda activa *para siempre*, sin mensualidades y sin perder tus datos.',
-      tarjeta: '🌎 *Desde cualquier país, con tarjeta:* paga *US$ 7* una sola vez desde la app en *Planes → 💳 Pagar US$ 7 con tarjeta*. Usa el *mismo correo de tu cuenta* y DL FINANZAS Completa *se activa sola* en unos minutos, sin códigos.',
+      activar: 'Te enviamos tu *código* y lo escribes en el menú *⋮ → Activar membresía*. Con la oferta queda activa *12 meses*; sin oferta, *1 mes*. No se cobra solo: renuevas cuando quieras, sin perder tus datos.',
+      tarjeta: '🌎 *Desde cualquier país, con tarjeta:* paga *US$ 7* desde la app en *Planes*: con la oferta de 24 horas te da *1 año*; sin oferta, *1 mes*. Usa el *mismo correo de tu cuenta* y DL FINANZAS Completa *se activa sola* en unos minutos, sin códigos.',
       sinAnual: true,
       login: 'Si te registraste con *Google*, toca *continúa con Google* en vez de escribir correo y contraseña.',
       gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular. Con *DL FINANZAS Completa* quedan en la nube y los ves en todos tus equipos.',
@@ -103,13 +103,14 @@
       nombre: 'DL KIDS', icono: '🧒', url: WEB + 'DL--KIDS/',
       claves: ['dl kids', 'kids', 'ninos', 'hijos', 'misiones', 'estrellas', 'premios'],
       desc: 'Convierte las tareas y deberes de tus hijos en un juego: misiones, estrellas y premios, sin peleas ni gritos.',
+      prueba: '🎁 Empieza *gratis*. La primera vez que abres los planes tienes *24 horas* para llevarte *PRO por 1 año al precio de 1 mes*.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: '1 hijo · hasta 3 misiones y 2 premios · 2 avatares · juegos básicos' },
-        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Hijos, misiones y premios ilimitados · todos los avatares y juegos · hasta 3 celulares · para siempre' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, oferta: 'Oferta de 24 horas desde que abres los planes: *el año completo por $20.000* (US$ 7). Después del año sigues por *$10.000 al mes* (mitad de precio).', inc: 'Hijos, misiones y premios ilimitados · todos los avatares y juegos · hasta 3 celulares' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
-      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre* en ese celular.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Con la oferta queda activo *12 meses*; sin oferta, *1 mes*. No se cobra solo: renuevas cuando quieras con el mismo código.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*: con la oferta de 24 horas te da *1 año*; sin oferta, *1 mes*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       gratisLocal: 'Los datos se guardan en ese celular.',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
@@ -118,13 +119,14 @@
       nombre: 'DL FIADOS', icono: '📒', url: WEB + 'DL-fiados/',
       claves: ['dl fiados', 'fiados', 'fiado', 'deudores', 'cobrar', 'cobros', 'me deben'],
       desc: 'Anota los fiados de tus clientes, cóbrales por WhatsApp con un toque y sabe quién es buen pagador.',
+      prueba: '🎁 Empieza *gratis*. La primera vez que abres los planes tienes *24 horas* para llevarte *PRO por 1 año al precio de 1 mes*.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 10 clientes · fiados y abonos · cobros por WhatsApp · calificación de pagadores · datos en tu celular' },
-        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Clientes ilimitados · copia en la nube · reportes completos · mensajes sin publicidad · hasta 3 celulares · para siempre' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, oferta: 'Oferta de 24 horas desde que abres los planes: *el año completo por $20.000* (US$ 7). Después del año sigues por *$10.000 al mes* (mitad de precio).', inc: 'Clientes ilimitados · copia en la nube · reportes completos · mensajes sin publicidad · hasta 3 celulares' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
-      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Con la oferta queda activo *12 meses*; sin oferta, *1 mes*. No se cobra solo: renuevas cuando quieras con el mismo código.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* desde la app en *👑 Planes y precios → 💳 Pagar con tarjeta*: con la oferta de 24 horas te da *1 año*; sin oferta, *1 mes*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       gratisLocal: 'En el plan *Gratis* los datos se guardan solo en ese celular. Con *PRO* quedan en la nube y los recuperas si cambias de celular.',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
@@ -148,13 +150,14 @@
       nombre: 'DL CATÁLOGO', icono: '🛍️', url: WEB + 'DL-Catalogo/',
       claves: ['dl catalogo', 'dl catálogo', 'catalogo', 'catálogo', 'menu', 'menú', 'pedidos por whatsapp', 'tienda en linea'],
       desc: 'Tu catálogo en un enlace: tus clientes arman su pedido y te llega organizado por WhatsApp. También sirve como menú para restaurantes.',
+      prueba: '🎁 Empieza *gratis*. La primera vez que abres los planes tienes *24 horas* para llevarte *PRO por 1 año al precio de 1 mes*.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 15 productos con foto · tu enlace · pedidos ilimitados por WhatsApp · lleva el anuncio de DL CATÁLOGO' },
-        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Hasta 400 productos · catálogo sin anuncio · aviso destacado · productos destacados · hasta 3 celulares · para siempre' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, oferta: 'Oferta de 24 horas desde que abres los planes: *el año completo por $20.000* (US$ 7). Después del año sigues por *$10.000 al mes* (mitad de precio).', inc: 'Hasta 400 productos · catálogo sin anuncio · aviso destacado · productos destacados · hasta 3 celulares' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
-      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre* en tu catálogo.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Planes y precios → 🎟️ ¿Ya pagaste? Activar membresía*. Con la oferta queda activo *12 meses*; sin oferta, *1 mes*. No se cobra solo: renuevas cuando quieras con el mismo código.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*: con la oferta de 24 horas te da *1 año*; sin oferta, *1 mes*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'eliminar_cuenta', 'computador'], // no usa cuentas: entra con su enlace y clave
     },
@@ -644,9 +647,9 @@
     cuadra:   { dolor: '💵 La caja no me cuadra', promesa: 'Cierra el día tranquilo: sabes cuánto debe haber en caja, al peso.', ancla: 'Un solo descuadre de caja suele costar más que el plan del mes.' },
     fiados:   { dolor: '🙈 Me deben plata y me da pena cobrar', promesa: 'Recupera la plata que te deben sin pasar la pena de cobrar cara a cara.', ancla: 'Con recuperar un solo fiado, la app ya se pagó sola.' },
     comanda:  { dolor: '🍽️ Se pierden pedidos en la cocina', promesa: 'Clientes que comen a tiempo y vuelven: cero comandas perdidas.', ancla: 'Un plato equivocado o una mesa que se va molesta cuesta más que el plan del mes.' },
-    finanzas: { dolor: '💸 No sé a dónde se va mi plata', promesa: 'Llega a fin de mes con plata, no con dudas.', ancla: 'Con detectar un solo gasto hormiga, la app se paga sola, y la pagas una sola vez.' },
+    finanzas: { dolor: '💸 No sé a dónde se va mi plata', promesa: 'Llega a fin de mes con plata, no con dudas.', ancla: 'Con detectar un solo gasto hormiga, la app se paga sola.' },
     citas:    { dolor: '📅 Me dejan la silla vacía', promesa: 'Agenda llena y cero sillas vacías: tus pacientes llegan porque se acuerdan.', ancla: 'Una sola cita perdida vale más que el plan.' },
-    catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó, y la pagas una sola vez.' },
+    catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó.' },
     base:     { dolor: '🧮 Contar la base me toma mucho', promesa: 'Entregas y recibes turno sin discusiones: la base cuadrada en un minuto.', ancla: 'Un solo billete mal contado cuesta más que la app, y la pagas una sola vez.' },
     kids:     { dolor: '😤 Peleo con mis hijos por las tareas', promesa: 'Hijos con buenos hábitos y una casa sin gritos.', ancla: 'Cuesta menos que una salida en familia, y la pagas una sola vez.' },
     despensa: { dolor: '🥫 Boto comida y compro repetido', promesa: 'Ni comida botada ni compras repetidas: tu casa surtida y tu bolsillo cuidado.', ancla: 'Con lo que dejas de botar en un mes, la app se paga sola, y la pagas una sola vez.' },
@@ -871,7 +874,7 @@
       var precio = !p.p ? '*$0*'
         : p.unico ? '*' + dinero(p.p) + '* una sola vez' + (p.usd ? ' · *US$ ' + p.usd + '* con tarjeta' : '')
         : '*' + dinero(p.p) + '*/mes' + (p.antes ? ' (antes ' + dinero(p.antes) + ')' : '') + (p.usd ? ' · *US$ ' + p.usd + '*/mes con tarjeta' : '');
-      return '• *' + p.n + '* — ' + precio + (corto ? '' : '\n   ' + p.inc);
+      return '• *' + p.n + '* — ' + precio + (p.oferta ? '\n   🎁 ' + p.oferta : '') + (corto ? '' : '\n   ' + p.inc);
     }).join(corto ? '\n' : '\n\n');
   }
 
@@ -1076,7 +1079,7 @@
       var wl = !(anual && !a.sinAnual) && !(meses > 1) ? wompiDe(st.app, plan.id) : '';
       var chipsPlan = [CH.pedido, CH.comprobante, { t: '📋 Ver todos los planes', a: 'planes_todos' }, CH.otra];
       if (wl) chipsPlan.unshift({ t: '💳 Pagar con Wompi', a: 'abrir:' + wl });
-      return r('¡Excelente elección! 🎉\n\n*Plan ' + plan.n + ' de ' + a.nombre + '*\n' + precio + '\n✅ ' + plan.inc +
+      return r('¡Excelente elección! 🎉\n\n*Plan ' + plan.n + ' de ' + a.nombre + '*\n' + precio + (plan.oferta ? '\n🎁 ' + plan.oferta + '\nSi la cuenta regresiva de la oferta sigue en tu app, este pago te da *12 meses*; si ya terminó, te da *1 mes*.' : '') + '\n✅ ' + plan.inc +
         (wl ? '\n\n*Paga en línea con Wompi* (tarjeta, PSE, Nequi o Bancolombia): toca *💳 Pagar con Wompi*, paga *' + dinero(plan.p) + '* y envíame aquí el comprobante con el botón 📎.\nℹ️ En Wompi el pago aparece a nombre de *DL inventario inteligente*: es nuestra cuenta oficial, puedes pagar con confianza.' : '') +
         '\n\n*' + (wl ? 'O por ' : 'En Colombia (') + 'Nequi o Bre-B' + (wl ? ':*' : '):*') + '\n1. ' + a.pago + '\n2. Toca *📲 Pedir este plan* y un asesor te confirma aquí mismo.\n3. ' + a.activar +
         (conTarjeta(a, plan) ? '\n\n' + a.tarjeta : ''),
