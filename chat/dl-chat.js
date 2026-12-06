@@ -179,11 +179,11 @@
       desc: 'La agenda de tu consultorio o negocio: agenda citas sin cruces, ten la ficha de cada paciente o cliente, confírmales y recuérdales por WhatsApp con un toque, sabe a quién le toca su control y cuánto facturas.',
       planes: [
         { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 30 pacientes o clientes · agenda y horarios libres · recordatorios por WhatsApp · notas de atención · 1 profesional · datos en tu celular' },
-        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Pacientes o clientes ilimitados · hasta 10 profesionales con su agenda · copia en la nube · reportes de 6 meses · mensajes sin publicidad · hasta 3 celulares · para siempre' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, usd: 7, inc: 'Pacientes o clientes ilimitados · hasta 10 profesionales con su agenda · copia en la nube · reportes de 6 meses · mensajes sin publicidad · hasta 3 celulares · se renueva cada mes' },
       ],
       pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
-      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*, sin perder tu agenda.',
-      tarjeta: '🌎 *Con tarjeta (cualquier país):* en la app toca *👑 Ver planes → 💳 Pagar con tarjeta* y te enviamos el enlace de pago de *US$ 7*, una sola vez.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *un mes* desde ese día; cada mes que renuevas se suma al *mismo código*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* en la app toca *👑 Ver planes → 💳 Suscribirme con tarjeta* y te enviamos el enlace de pago de *US$ 7 al mes*.',
       sinAnual: true,
       gratisLocal: 'En el plan *Gratis* la agenda se guarda solo en ese celular. Con *PRO* queda en la nube y la usas en hasta 3 celulares (por ejemplo recepción y consultorio).',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
@@ -315,6 +315,7 @@
         finanzas: '*DL FINANZAS Completa es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         kids: '*DL KIDS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         fiados: '*DL FIADOS PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
+        citas: '*DL CITAS PRO* es una *suscripción mensual* de *$20.000* (o *US$ 7*): cada mes que pagas se le suma al *mismo código*, no tienes que escribir nada nuevo. *No hay cobros automáticos* por Nequi o Bre-B: si no renuevas, al vencer (con 3 días de gracia) la app vuelve al plan Gratis *sin borrar tu agenda*, y tu copia en la nube te espera para cuando renueves. Para renovar, en la app toca *👑 Ver planes → 🔄 Renovar mi PRO*.',
         despensa: '*DL DESPENSA PRO es pago único* 🙌: pagas una sola vez y queda *para siempre*. No hay mensualidades, cobros automáticos ni nada que cancelar.',
         stock: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
         cuadra: '*Pagando por Nequi o Bre-B* no hay cobros automáticos: pagas por el tiempo que elijas y, cuando vence, pagas de nuevo solo si quieres seguir.\n\n*Si pagaste Premium con tarjeta*, se renueva solo cada mes. Para cancelarlo, toca *Hablar con un asesor* y escríbenos el *correo con el que pagaste*: lo cancelamos y sigues con Premium hasta la fecha que ya pagaste.',
