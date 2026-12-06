@@ -667,7 +667,7 @@
   completarNeuro(APPS_DEF);
   function neuro(k) { return (APPS && APPS[k]) || {}; }
 
-  var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa'], problemas: PROBLEMAS_DEF };
+  var DEFECTO = { version: 1, general: GENERAL_DEF, apps: APPS_DEF, orden_apps: ['finanzas', 'stock', 'cuadra', 'comanda', 'kids', 'fiados', 'despensa', 'catalogo', 'precio', 'citas'], problemas: PROBLEMAS_DEF };
   // Enlaces de pago de Wompi (tarjeta, PSE, Nequi, Bancolombia) por app y plan, en pesos.
   // Mensuales = 1 mes. Van aquí (no en la configuración editable) para que siempre estén.
   var WOMPI = {
@@ -1431,7 +1431,7 @@
         dolores.map(function (k) { return { t: APPS[k].dolor, a: 'info:' + k }; }).concat([{ t: '📱 Ver todas las apps', a: 'apps_lista' }]));
     }
     if (a === 'apps_lista') return r('Estas son nuestras apps 📱. Todas se pueden *probar gratis*:',
-      ORDEN_APPS.map(function (k) { return { t: APPS[k].icono + ' ' + APPS[k].nombre, a: 'info:' + k }; }).concat([{ t: '🩺 Control de pacientes (pronto)', a: 'pacientes' }]));
+      ORDEN_APPS.map(function (k) { return { t: APPS[k].icono + ' ' + APPS[k].nombre, a: 'info:' + k }; }));
     if (a === 'pacientes') return pacientes();
     if (a.indexOf('info:') === 0) return infoApp(a.slice(5));
     if (a.indexOf('cambiar:') === 0) {
