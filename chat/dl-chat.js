@@ -1004,10 +1004,26 @@
 
   function r(texto, chips) { return { texto: texto, chips: chips || [] }; }
 
+  // NEUROVENTAS: ARIA le vende a la mente, no a la gente. Primero el dolor y la promesa
+  // (tranquilidad, plata, tiempo), después las funciones y el precio.
+  var NEURO = {
+    stock:    { dolor: '📦 Se me vence o se me pierde mercancía', promesa: 'Duerme tranquilo: sabes qué tienes, qué se vence y qué falta, sin contar a mano.', ancla: 'Un solo producto vencido o perdido suele costar más que el plan del mes.' },
+    cuadra:   { dolor: '💵 La caja no me cuadra', promesa: 'Cierra el día tranquilo: sabes cuánto debe haber en caja, al peso.', ancla: 'Un solo descuadre de caja suele costar más que el plan del mes.' },
+    fiados:   { dolor: '🙈 Me deben plata y me da pena cobrar', promesa: 'Recupera la plata que te deben sin pasar la pena de cobrar cara a cara.', ancla: 'Con recuperar un solo fiado, la app ya se pagó sola.' },
+    comanda:  { dolor: '🍽️ Se pierden pedidos en la cocina', promesa: 'Clientes que comen a tiempo y vuelven: cero comandas perdidas.', ancla: 'Un plato equivocado o una mesa que se va molesta cuesta más que el plan del mes.' },
+    finanzas: { dolor: '💸 No sé a dónde se va mi plata', promesa: 'Llega a fin de mes con plata, no con dudas.', ancla: 'Con detectar un solo gasto hormiga, la app se paga sola, y la pagas una sola vez.' },
+    citas:    { dolor: '📅 Me dejan la silla vacía', promesa: 'Agenda llena y cero sillas vacías: tus pacientes llegan porque se acuerdan.', ancla: 'Una sola cita perdida vale más que el plan.' },
+    catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó, y la pagas una sola vez.' },
+    base:     { dolor: '🧮 Contar la base me toma mucho', promesa: 'Entregas y recibes turno sin discusiones: la base cuadrada en un minuto.', ancla: 'Un solo billete mal contado cuesta más que la app, y la pagas una sola vez.' },
+    kids:     { dolor: '😤 Peleo con mis hijos por las tareas', promesa: 'Hijos con buenos hábitos y una casa sin gritos.', ancla: 'Cuesta menos que una salida en familia, y la pagas una sola vez.' },
+    despensa: { dolor: '🥫 Boto comida y compro repetido', promesa: 'Ni comida botada ni compras repetidas: tu casa surtida y tu bolsillo cuidado.', ancla: 'Con lo que dejas de botar en un mes, la app se paga sola, y la pagas una sola vez.' },
+  };
+  function neuro(k) { return NEURO[k] || {}; }
+
   function menuPrincipal(prefijo) {
     var a = st.app ? APPS[st.app] : null;
     var chips = st.origen === 'web' && !a
-      ? [{ t: '📱 Ver nuestras apps', a: 'apps' }, CH.planes, { t: '✨ Quiero una app a la medida', a: 'medida' }, CH.soporte]
+      ? [{ t: '😟 ¿Qué te quita el sueño?', a: 'apps' }, { t: '📱 Ver nuestras apps', a: 'apps_lista' }, CH.planes, { t: '✨ Quiero una app a la medida', a: 'medida' }, CH.soporte]
       : [{ t: '🛠️ Tengo un problema', a: 'soporte' }, { t: '📘 Aprender a usar ' + (a ? a.nombre : 'la app'), a: 'guias' }]
         // Apps 100% gratis (sin planes de pago): no se muestran planes ni códigos
         .concat(a && a.planes && !a.planes.some(function (p) { return p.p; }) ? [] : [CH.planes, { t: '🔑 Problemas con mi plan o código', a: 'problema_plan' }]);
@@ -1057,6 +1073,7 @@
     }
     nota('Preguntó por los planes de ' + a.nombre);
     return r('*Planes de ' + a.nombre + '*' + (hayLanzamiento(a) ? ' 🚀 50% de descuento de lanzamiento' : '') + '\n\n' +
+      (neuro(st.app).ancla ? '💡 ' + neuro(st.app).ancla + '\n\n' : '') +
       (a.prueba ? a.prueba + '\n\n' : '') + textoPlanes(a) +
       (a.sinAnual ? '' : '\n\n📅 Pago anual: *14 meses por el precio de 12*.') +
       (a.tarjeta ? '\n\n' + a.tarjeta : '') + '\n\n¿Cuál te interesa?',
@@ -1206,7 +1223,9 @@
   function infoApp(k) {
     st.app = k; var a = APPS[k];
     nota('Pidió información de ' + a.nombre);
-    return r(a.icono + ' *' + a.nombre + '*\n\n' + a.desc + '\n\n' + (a.prueba || 'Puedes *probarla gratis* y activar un plan cuando quieras más funciones.'),
+    var nz = neuro(k);
+    return r(a.icono + ' *' + a.nombre + '*\n\n' + (nz.promesa ? '✨ *' + nz.promesa + '*\n\n' : '') + a.desc + '\n\n' + (a.prueba || 'Puedes *probarla gratis* y activar un plan cuando quieras más funciones.') +
+      '\n\n💡 *Sin riesgo:* pruébala primero y paga solo si te sirve.',
       [{ t: '🚀 Probar gratis', a: 'abrir:' + a.url }, CH.planes, { t: '🙋 Tengo más preguntas', a: 'menu' }]);
   }
 
@@ -1391,7 +1410,12 @@
     if (a === 'guias') return guias();
     if (a === 'todo') return todo();
     if (a === 'medida') return aLaMedida();
-    if (a === 'apps') return r('Estas son nuestras apps 📱. Todas se pueden *probar gratis*:',
+    if (a === 'apps') {
+      var dolores = Object.keys(NEURO).filter(function (k) { return APPS[k]; });
+      return r('Cuéntame, ¿qué es lo que más te preocupa hoy? 🤔\n\nToca lo que te pasa y te muestro cómo dejar de sufrirlo 👇',
+        dolores.map(function (k) { return { t: NEURO[k].dolor, a: 'info:' + k }; }).concat([{ t: '📱 Ver todas las apps', a: 'apps_lista' }]));
+    }
+    if (a === 'apps_lista') return r('Estas son nuestras apps 📱. Todas se pueden *probar gratis*:',
       ORDEN_APPS.map(function (k) { return { t: APPS[k].icono + ' ' + APPS[k].nombre, a: 'info:' + k }; }).concat([{ t: '🩺 Control de pacientes (pronto)', a: 'pacientes' }]));
     if (a === 'pacientes') return pacientes();
     if (a.indexOf('info:') === 0) return infoApp(a.slice(5));
