@@ -10,7 +10,7 @@
  *   <script>window.DL_CHAT_APP='stock';</script>
  *   <script src="https://dl-company-technology.github.io/chat/dl-chat.js" async></script>
  *
- * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, base, citas, arte
+ * Valores de DL_CHAT_APP: web, finanzas, stock, cuadra, comanda, kids, fiados, despensa, catalogo, base, precio, citas, arte
  * Respuestas, precios y planes se editan en la app de administración:
  *   https://dl-company-technology.github.io/chat/admin/
  * (lo de este archivo es solo la configuración de respaldo si no hay internet).
@@ -174,6 +174,21 @@
       tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes → 💳 Pagar con tarjeta*. Al volver a la app, PRO *se activa solo*, sin códigos.',
       sinAnual: true,
       gratisLocal: 'Los conteos se guardan solo en ese celular.',
+      omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
+    },
+    precio: {
+      nombre: 'DL PRECIO JUSTO', icono: '⚖️', url: WEB + 'DL-Precio-Justo/',
+      claves: ['dl precio justo', 'precio justo', 'costos', 'costeo', 'precio de venta', 'cuanto cobrar', 'cuánto cobrar', 'calcular precio', 'ganancia'],
+      desc: 'Calcula cuánto te cuesta de verdad cada producto (ingredientes, tu tiempo, gas y empaque), a cuánto venderlo para ganar y cuántos vender al día para tu meta.',
+      planes: [
+        { id: 'gratis', n: 'Gratis', p: 0, inc: 'Hasta 3 productos y 15 insumos · costo real y precio sugerido · cuántos vender al día' },
+        { id: 'pro', n: 'PRO 👑', p: 20000, unico: true, usd: 7, inc: 'Productos e insumos ilimitados · plan de ventas para tu meta · lista de precios y ficha de costos para compartir · hasta 3 celulares · para siempre' },
+      ],
+      pago: 'Paga *$20.000* por *Nequi* al *3218641539* o por *Bre-B* a la llave *@NEQUILEN197*, y envíanos aquí la foto del *comprobante* con el botón 📎.',
+      activar: 'Te enviamos tu *código* y lo escribes en la app en *👑 Ver planes → 🎟️ ¿Ya pagaste? Activar membresía*. Queda activo *para siempre*.',
+      tarjeta: '🌎 *Con tarjeta (cualquier país):* paga *US$ 7* una sola vez desde la app en *👑 Ver planes*.',
+      sinAnual: true,
+      gratisLocal: 'Tus productos e insumos se guardan solo en ese celular.',
       omitir: ['correo_no_llega', 'login', 'crear_cuenta', 'datos', 'eliminar_cuenta', 'computador'], // no usa cuentas: los datos van en el celular
     },
     citas: {
@@ -652,6 +667,7 @@
     catalogo: { dolor: '📲 Se me revuelven los pedidos por WhatsApp', promesa: 'Tus clientes piden solos desde un enlace y a ti te llega todo en orden.', ancla: 'Con un solo pedido extra, la app ya se pagó.' },
     base:     { dolor: '🧮 Contar la base me toma mucho', promesa: 'Entregas y recibes turno sin discusiones: la base cuadrada en un minuto.', ancla: 'Un solo billete mal contado cuesta más que la app, y la pagas una sola vez.' },
     kids:     { dolor: '😤 Peleo con mis hijos por las tareas', promesa: 'Hijos con buenos hábitos y una casa sin gritos.', ancla: 'Cuesta menos que una salida en familia, y la pagas una sola vez.' },
+    precio:   { dolor: '⚖️ No sé si estoy ganando o perdiendo', promesa: 'Vende al precio que es: sabes lo que te cuesta cada producto y cuánto ganas.', ancla: 'Si dejas de perder $200 en cada venta, la app se paga sola en pocos días, y la pagas una sola vez.' },
     despensa: { dolor: '🥫 Boto comida y compro repetido', promesa: 'Ni comida botada ni compras repetidas: tu casa surtida y tu bolsillo cuidado.', ancla: 'Con lo que dejas de botar en un mes, la app se paga sola, y la pagas una sola vez.' },
   };
   // Los textos de NEURO son el valor por defecto: se editan en la administración (Apps y planes).
