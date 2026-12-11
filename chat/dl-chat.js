@@ -1006,6 +1006,12 @@
         .then(function (mid) { if (mid) { s2.vistos = s2.vistos || {}; s2.vistos[mid] = 1; } if (alCambiar) alCambiar('ok'); })
         .catch(function (e) {
           intentos++;
+          // La conversación ya no existe (p. ej. se borró desde el panel): se abre una nueva y se reintenta una vez
+          if (e === 400 && s2.convId && !s2._renovada) {
+            s2._renovada = true; s2.convId = null; s2._creando = null;
+            try { localStorage.removeItem(CLAVE_CONV); } catch (x) {}
+            return intentar();
+          }
           // error definitivo del servidor (permiso, límite): no insistir
           if (typeof e === 'number' && e >= 400 && e < 500 && e !== 408 && e !== 429) { if (alCambiar) alCambiar('error'); return; }
           if (alCambiar) alCambiar('reintento');
@@ -1262,8 +1268,10 @@
   function aLaMedida() {
     st.modo = 'detalles';
     nota('Quiere una app o página personalizada');
-    return r('¡Claro! ✨ Creamos apps y páginas *a la medida*, con tu marca y lo que tu negocio necesita, y nosotros las mantenemos. ' + (st.origen === 'web' ? '(Ejemplo: *El Arte en Tus Manos*, academia de manualidades).' : '') + '\n\n' +
-      'Para cotizarte, escríbeme aquí:\n1. ¿Qué tipo de negocio tienes?\n2. ¿Qué necesitas controlar o mostrar?\n3. ¿App, página web o ambas?\n\nCuando termines toca *📨 Enviar a un asesor* y te respondemos aquí mismo con la propuesta.',
+    return r(conNombre('¡Claro! ✨ Creamos tu app o página *con tu marca*, para que vendas aunque estés durmiendo.') + (st.origen === 'web' ? ' Ejemplo real: *El Arte en Tus Manos*, que vende sus cursos y entrega el material sola, automáticamente.' : '') + '\n\n' +
+      '💎 *Vitrina* desde $900.000: catálogo + pedidos\n🚀 *Tienda Pro* desde $1.800.000: pagos en línea, entrega automática, anuncios de Meta y panel para editar\n🛠️ *A la medida*: lo que tu negocio necesite\n\n' +
+      'Todas incluyen a *ARIA* atendiendo a tus clientes 24/7, y nosotros las mantenemos.\n\n' +
+      'Cuéntame aquí:\n1. ¿Qué negocio tienes?\n2. ¿Qué quieres vender o controlar?\n\nLuego toca *📨 Enviar a un asesor* y te respondemos aquí mismo con la propuesta.',
       [{ t: '📨 Enviar a un asesor', a: 'asesor_si' }, CH.menu]);
   }
 
