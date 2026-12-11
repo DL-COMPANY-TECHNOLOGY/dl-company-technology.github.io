@@ -148,6 +148,7 @@
   <main id="vista"></main>
   <nav>
     <button data-t="chats"><i>💬</i>Chats<span class="globo oculto" id="nChats"></span></button>
+    <button data-t="pagos"><i>💰</i>Pagos</button>
     <button data-t="respuestas" class="on"><i>📝</i>Respuestas</button>
     <button data-t="apps"><i>📱</i>Apps y planes</button>
     <button data-t="pendientes"><i>❓</i>Sin resp.<span class="globo oculto" id="nPend"></span></button>
@@ -177,6 +178,8 @@
   var convs = [], filtroChats = 'necesitan', avisosActivos = false, chatAbierto = null, mensajes = [], canal = null;
   var URL_PUSH = 'https://geesohvgkqhhlxdnovfb.supabase.co/functions/v1/push-chatbot';
   var VAPID = 'BNMIHlUAXQFENegoZu-9q-LFiOhrm6bFQPRMySD4vK9ba3dhy44BRXFNifZ9vPB-r76W-mufEVZeD6X1s7wvgrc';
+  var URL_PAGOS = 'https://bezuvyjchyyloatnwrad.supabase.co/functions/v1/historial-pagos';
+  var pagos = [], cargandoPagos = false;
 
   /* ---------------- avisos ---------------- */
   var tAviso;
@@ -369,6 +372,39 @@
     pendientes = r.data || [];
     var n = $('#nPend'); n.textContent = pendientes.length; n.classList.toggle('oculto', !pendientes.length);
   }
+  /* ---------------- pagos (Wompi) ---------------- */
+  async function cargarPagos() {
+    var ses = await sb.auth.getSession();
+    var tok = ses.data.session && ses.data.session.access_token;
+    if (!tok) { pagos = []; return; }
+    cargandoPagos = true;
+    try {
+      var r = await fetch(URL_PAGOS, { headers: { Authorization: 'Bearer ' + tok } });
+      var j = await r.json();
+      pagos = (j.ok && j.pagos) || [];
+    } catch (e) { pagos = []; }
+    cargandoPagos = false;
+  }
+  function formatoMonto(centavos, moneda) {
+    var valor = (centavos || 0) / 100;
+    if (moneda === 'COP') return '$' + Math.round(valor).toLocaleString('es-CO');
+    return valor.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (moneda || '');
+  }
+  function vistaPagos() {
+    var h = '<h2>💰 Pagos</h2><p class="ayuda">Pagos con Wompi (Nequi, PSE, Bancolombia o tarjeta) en todas las apps. Se activan solos; aquí ves el historial.</p>';
+    if (cargandoPagos && !pagos.length) return h + '<div class="vacio">Cargando…</div>';
+    if (!pagos.length) return h + '<div class="vacio">Todavía no hay pagos registrados.</div>';
+    h += '<div class="lista">';
+    pagos.forEach(function (p) {
+      var f = new Date(p.creado).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      var estadoTxt = p.estado === 'aprobado' ? '✅ Aprobado' : (p.estado === 'pendiente' ? '⏳ Pendiente' : esc(p.estado));
+      h += '<div class="bloque" style="margin:0">' +
+        '<div class="fila" style="justify-content:space-between"><b>' + esc(nombreApp(p.app) || p.app) + ' · ' + esc(p.plan) + '</b><b>' + esc(formatoMonto(p.monto, p.moneda)) + '</b></div>' +
+        '<small style="color:var(--sub);font-size:12px;display:block;margin-top:3px">' + estadoTxt + ' · ' + esc(f) + (p.cuenta ? ' · ' + esc(p.cuenta) : '') + '</small>' +
+        '</div>';
+    });
+    return h + '</div>';
+  }
   function validar() {
     var g = draft.general;
     if (String(g.whatsapp || '').replace(/\D/g, '').length < 10) return 'El número de WhatsApp debe tener indicativo y número (ej. 573218641539).';
@@ -409,7 +445,11 @@
 
   /* ---------------- navegación ---------------- */
   document.querySelectorAll('nav button').forEach(function (b) {
-    b.onclick = function () { irA(b.dataset.t); if (b.dataset.t === 'chats') cargarChats().then(function () { if (tab === 'chats' && !chatAbierto) pintar(); }); };
+    b.onclick = function () {
+      irA(b.dataset.t);
+      if (b.dataset.t === 'chats') cargarChats().then(function () { if (tab === 'chats' && !chatAbierto) pintar(); });
+      if (b.dataset.t === 'pagos') { pintar(); cargarPagos().then(function () { if (tab === 'pagos') pintar(); }); }
+    };
   });
   // Aviso grande y en todas las pestañas cuando las notificaciones están apagadas en este celular
   var avisosRevisados = false;
@@ -427,6 +467,7 @@
   function pintar() {
     var v = $('#vista');
     if (tab === 'chats') v.innerHTML = bloqueAvisos() + vistaChats();
+    if (tab === 'pagos') v.innerHTML = bloqueAvisos() + vistaPagos();
     if (tab === 'respuestas') v.innerHTML = bloqueAvisos() + vistaRespuestas();
     if (tab === 'apps') v.innerHTML = bloqueAvisos() + vistaApps();
     if (tab === 'pendientes') v.innerHTML = bloqueAvisos() + vistaPendientes();
