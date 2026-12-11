@@ -515,8 +515,9 @@ function abrirPlanes(){
 function pintarPago(pais){
   const box=$('pagoBox');if(!box)return;
   if(pais==='Colombia'){
-    box.innerHTML=`<a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${pesos(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${pesos(CFG.PRECIO_PRO)} COP</a>
-      <p class="ph" style="font-size:12.5px;margin-top:8px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+    box.innerHTML=`<button class="btn wa" type="button" id="payWompi">🇨🇴 Quiero PRO · $${pesos(CFG.PRECIO_PRO)} COP</button>
+      <p class="ph" style="font-size:12.5px;margin-top:8px"><b>💳 ¿Cómo pagas desde Colombia?</b> Con <b>Nequi</b>, <b>PSE</b>, <b>Bancolombia</b> o <b>tarjeta</b>. Toca el botón y paga: tu código de activación se genera y se activa solo, sin escribir a nadie.</p>`;
+    $('payWompi').onclick=pagarConWompi;
   }else{
     box.innerHTML=`<button class="btn card" type="button" id="payDodo">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais!=='Otro país'?' desde '+esc(pais):''}</button>
       <p class="ph" style="font-size:12.5px;margin-top:8px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
@@ -553,6 +554,22 @@ function pagoRef(nuevo){
   let r=load(PAGO_REF_KEY,null);
   if(nuevo&&(!r||!r.ref||Date.now()-r.ts>30*864e5)){const a=new Uint8Array(18);crypto.getRandomValues(a);r={ref:Array.from(a,b=>b.toString(16).padStart(2,'0')).join(''),ts:Date.now()};store(PAGO_REF_KEY,r)}
   return r||{ref:''};
+}
+const WOMPI_FN='https://bezuvyjchyyloatnwrad.supabase.co/functions/v1/wompi-pagos';
+async function pagarConWompi(){
+  const ref=pagoRef(true).ref;
+  try{
+    const r=await fetch(`${WOMPI_FN}?app=base&plan=pro&ref=${encodeURIComponent(ref)}`);
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'No se pudo generar el pago');
+    const url='https://checkout.wompi.co/p/?public-key='+encodeURIComponent(j.public_key)
+      +'&currency='+encodeURIComponent(j.currency)
+      +'&amount-in-cents='+j.amount_in_cents
+      +'&reference='+encodeURIComponent(j.reference)
+      +'&signature:integrity='+encodeURIComponent(j.signature)
+      +'&redirect-url='+encodeURIComponent(URL_APP+'?pago=ok');
+    window.open(url,'_blank','noopener');
+  }catch(e){toast('⚠️ No se pudo iniciar el pago. Intenta de nuevo.')}
 }
 let buscandoPago=false;
 async function buscarPagoTarjeta(n){
